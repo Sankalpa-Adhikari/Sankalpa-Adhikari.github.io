@@ -1,0 +1,67 @@
+---
+/**
+ * A headline number in the site's stat style: mono value,
+ * small uppercase mono label, optional note and source marker.
+ */
+interface Props {
+	value: string;
+	label: string;
+	note?: string;
+	source?: number | number[];
+	dark?: boolean;
+}
+
+const { value, label, note, source, dark = false } = Astro.props;
+const sources = source === undefined ? [] : [source].flat();
+---
+
+<div
+  class:list={[
+    "space-y-1 border-t pt-4",
+    dark ? "border-white/15" : "border-black/10",
+  ]}
+  data-reveal
+>
+  <p class="font-mono text-3xl font-medium tracking-tight md:text-5xl">
+    {value}
+    {
+      sources.length > 0 && (
+        <sup
+          class:list={[
+            "align-super font-mono text-xs",
+            dark ? "text-white/50" : "text-black/50",
+          ]}
+        >
+          {sources.map((s, i) => (
+            <>
+              {i > 0 && ","}
+              <a href={`#source-${s}`} class="hover:underline">
+                {s}
+              </a>
+            </>
+          ))}
+        </sup>
+      )
+    }
+  </p>
+  <p
+    class:list={[
+      "font-mono text-[10px] uppercase tracking-widest md:text-xs",
+      dark ? "text-white/60" : "text-black/60",
+    ]}
+  >
+    {label}
+  </p>
+  {
+    note && (
+      <p
+        class:list={[
+          "pt-1 text-xs leading-relaxed md:text-sm",
+          dark ? "text-white/60" : "text-black/60",
+        ]}
+      >
+        {note}
+      </p>
+    )
+  }
+</div>

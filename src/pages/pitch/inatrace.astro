@@ -1,0 +1,1994 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import agstackLogo from "@/assets/images/pitch/inatrace/agstack.png";
+import bmzLogo from "@/assets/images/pitch/inatrace/bmz.jpg";
+import gizLogo from "@/assets/images/pitch/inatrace/giz.jpg";
+import inaLogo from "@/assets/images/pitch/inatrace/ina.jpg";
+import coverImg from "@/assets/images/pitch/inatrace/inatrace-landing.jpg";
+import inatraceLogo from "@/assets/images/pitch/inatrace/inatrace-logo.png";
+import lfLogo from "@/assets/images/pitch/inatrace/linux-foundation.svg";
+import askImg from "@/assets/images/services/525-1920x1080.jpg";
+import PitchSection from "@/components/pitch/pitch-section.astro";
+import PitchStat from "@/components/pitch/pitch-stat.astro";
+import PitchTeam, { type Member } from "@/components/pitch/pitch-team.astro";
+import {
+	LAKH,
+	npr,
+	type Source,
+	sectionIndex,
+	usdK,
+} from "@/components/pitch/pitch-utils";
+import PitchLayout from "@/layout/PitchLayout.astro";
+
+// Section order: numbers and the total are derived from this list.
+const { idx, total: TOTAL } = sectionIndex([
+	"cover",
+	"contents",
+	"problems",
+	"why",
+	"eudr",
+	"overview",
+	"origin",
+	"giants",
+	"solution",
+	"orders",
+	"story",
+	"due-diligence",
+	"different",
+	"v3",
+	"business-model",
+	"infrastructure",
+	"financials",
+	"team",
+	"risks",
+	"ask",
+]);
+
+/* ------------------------------------------------------------------ */
+/* Sources                                                            */
+/* ------------------------------------------------------------------ */
+const sources: Source[] = [
+	{
+		n: 1,
+		label:
+			"INATrace backend README: funded by BMZ, implemented by GIZ, MPL-2.0; copyright Anteja ECG, GIZ and Sunesis.",
+		href: "https://github.com/agstack/inatrace-backend",
+	},
+	{
+		n: 2,
+		label:
+			"INA. INA in Rwanda: blockchain solution enables digital traceability for coffee grown by women.",
+		href: "https://nachhaltige-agrarlieferketten.org/en/success-stories/ina-in-rwanda-blockchain-solution-enables-digital-traceability-for-coffee-grown-by-women",
+	},
+	{
+		n: 3,
+		label:
+			"Anteja ECG. Enhancing transparency and sustainability of coffee value chains in Rwanda (Part 2).",
+		href: "https://anteja-ecg.com/portfolio-items/enhancing-transparency-and-sustainability-of-coffee-value-chains-in-rwanda-part-2/",
+	},
+	{
+		n: 4,
+		label:
+			"Safer Rwanda (2023). Report on implementation and scaling of the open-source traceability system.",
+		href: "https://saferrwanda.org/wp-content/uploads/2023/11/Final-Report-INATrace-1.pdf",
+	},
+	{
+		n: 5,
+		label:
+			"Digital Coffee Future. Implementing coffee traceability tools: navigating challenges and opportunities (Honduras).",
+		href: "https://www.digitalcoffeefuture.com/magazineen/implementing-coffee-traceability-tools-navigating-challenges-and-opportunities",
+	},
+	{
+		n: 6,
+		label:
+			"European Commission, International Partnerships. EU due diligence navigator for partner countries: INATrace.",
+		href: "https://international-partnerships.ec.europa.eu/eu-due-diligence-navigator-partner-countries/inatrace_en",
+	},
+	{
+		n: 7,
+		label:
+			"INATrace on GitHub: the project has joined the Linux Foundation's AgStack community.",
+		href: "https://github.com/INATrace",
+	},
+	{
+		n: 8,
+		label:
+			"Linux Foundation (May 2021). Linux Foundation launches open source digital infrastructure project for agriculture (AgStack).",
+		href: "https://www.linuxfoundation.org/press/press-release/linux-foundation-launches-open-source-digital-infrastructure-project-for-agriculture-enables-global-collaboration-among-industry-government-and-academia",
+	},
+	{
+		n: 9,
+		label:
+			"European Commission. Regulation on deforestation-free products (EUDR): scope and application dates.",
+		href: "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en",
+	},
+	{
+		n: 10,
+		label: "FAO GeoID registry of plot boundaries.",
+		href: "https://data.apps.fao.org/geoid",
+	},
+	{
+		n: 11,
+		label:
+			"FAO (2021). COP26: Agricultural expansion drives almost 90 percent of global deforestation (FRA 2020 remote sensing survey, 2000–2018).",
+		href: "https://www.fao.org/newsroom/detail/cop26-agricultural-expansion-drives-almost-90-percent-of-global-deforestation/en",
+	},
+	{
+		n: 12,
+		label:
+			"Regulation (EU) 2024/3015 prohibiting products made with forced labour: applies from 14 December 2027.",
+		href: "https://eucrim.eu/news/new-regulation-will-ban-products-made-with-forced-labour-from-union-market/",
+	},
+	{
+		n: 13,
+		label:
+			"Clifford Chance (2026). Omnibus I: the EU concludes CSDDD and CSRD reforms; CSDDD applies from 26 July 2029.",
+		href: "https://www.cliffordchance.com/insights/resources/blogs/business-and-human-rights-insights/2026/02/omnibus-i-the-european-union-concludes-csddd-and-csrd-reforms.html",
+	},
+	{
+		n: 14,
+		label:
+			"US Federal Register (2025). Food traceability rule (FSMA 204): compliance date extended to 20 July 2028.",
+		href: "https://www.federalregister.gov/documents/2025/08/07/2025-14967/requirements-for-additional-traceability-records-for-certain-foods-compliance-date-extension",
+	},
+	{
+		n: 15,
+		label:
+			"BAFA. Germany's Supply Chain Due Diligence Act (LkSG), in force since 1 January 2023.",
+		href: "https://www.bafa.de/EN/Supply_Chain_Act/supply_chain_act_node.html",
+	},
+	{
+		n: 16,
+		label:
+			"Légifrance. Loi n° 2017-399 relative au devoir de vigilance (France's Duty of Vigilance law, 2017).",
+		href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034290626",
+	},
+	{
+		n: 17,
+		label:
+			"OECD & FAO (2016). OECD-FAO Guidance for Responsible Agricultural Supply Chains.",
+		href: "https://www.oecd.org/en/publications/oecd-fao-guidance-for-responsible-agricultural-supply-chains_9789264251052-en.html",
+	},
+	{
+		n: 18,
+		label:
+			"United Nations (2011). Guiding Principles on Business and Human Rights.",
+		href: "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf",
+	},
+	{
+		n: 19,
+		label:
+			"United Nations. Sustainable Development Goal 12: responsible consumption and production.",
+		href: "https://sdgs.un.org/goals/goal12",
+	},
+];
+const sup = (n: number) => `#source-${n}`;
+
+/* ------------------------------------------------------------------ */
+/* Slide content                                                      */
+/* ------------------------------------------------------------------ */
+const contents = [
+	["Problems to solve", "Paper ledgers in a regulated market", "problems"],
+	["Why traceability", "Laws, global standards and sustainability", "why"],
+	["EUDR", "Deadlines that turn traceability into market access", "eudr"],
+	["Overview", "Open traceability from farm plot to buyer", "overview"],
+	["Origin & reach", "From a GIZ pilot in Rwanda to four continents", "origin"],
+	[
+		"On the shoulders of giants",
+		"Linux Foundation, AgStack, GIZ, BMZ",
+		"giants",
+	],
+	["Proposed solution", "What INATrace does for a cooperative", "solution"],
+	["Order placement", "Buyers order against traceable stock", "orders"],
+	[
+		"Scan to story",
+		"A QR code that tells the story, not just the data",
+		"story",
+	],
+	[
+		"EUDR due diligence",
+		"From walked plot to GeoJSON dossier",
+		"due-diligence",
+	],
+	["How it is different", "Open, cooperative-first, EUDR-ready", "different"],
+	["V3 & roadmap", "Blueberry Labs' contribution to the V3 beta", "v3"],
+	[
+		"Business model & costs",
+		"Who pays, infrastructure and the plan",
+		"business-model",
+	],
+	["Team, risks & the ask", "Who builds it, what could go wrong", "team"],
+].map(([title, desc, id], i) => ({
+	n: String(i + 1).padStart(2, "0"),
+	title,
+	desc,
+	href: `#${id}`,
+}));
+
+const produce = [
+	{ name: "Coffee", note: "Where INATrace started", start: true },
+	{ name: "Cocoa" },
+	{ name: "Tea" },
+	{ name: "Large cardamom" },
+	{ name: "Ginger" },
+	{ name: "Honey" },
+	{ name: "Spices & herbs" },
+	{ name: "Fruit & vegetables" },
+	{ name: "Nuts & grains" },
+	{ name: "Rubber, palm & soya" },
+];
+
+const glance = [
+	{
+		k: "What",
+		v: "Open-source traceability for agricultural supply chains, from smallholder plot to final product",
+	},
+	{
+		k: "Produce",
+		v: "Any agricultural value chain: products, units, processing steps and facilities are configured per chain. Coffee was the first.",
+	},
+	{
+		k: "Users",
+		v: "Cooperatives, collectors, processors, exporters, importers and buyers",
+	},
+	{
+		k: "Clients",
+		v: "Web app, Android app for field collection, public QR product pages",
+	},
+	{
+		k: "Compliance",
+		v: "Plot polygons, GeoJSON export, FAO GeoID and Whisp checks for EUDR",
+	},
+	{
+		k: "Licence",
+		v: "MPL-2.0, governed in the Linux Foundation's AgStack community",
+	},
+];
+
+const timeline = [
+	{
+		when: "2020",
+		title: "Born at GIZ",
+		body: "Built for INA, the Initiative for Sustainable Agricultural Supply Chains, implemented by GIZ and funded by Germany's BMZ.",
+		source: 1,
+	},
+	{
+		when: "2020",
+		title: "Rwanda pilot",
+		body: "Women's coffee cooperatives with RWASHOSCCO: every farmer gets a digital ID, every bag a QR code.",
+		source: 2,
+	},
+	{
+		when: "2021–23",
+		title: "Scaled in Rwanda",
+		body: "More cooperatives and buyers added with Safer Rwanda, refined from user feedback.",
+		source: 4,
+	},
+	{
+		when: "2023",
+		title: "Honduras to Europe",
+		body: "Three Honduran producer organisations linked to exporters and buyers in Germany and the UK.",
+		source: 5,
+	},
+	{
+		when: "EUDR era",
+		title: "EU-recognised",
+		body: "Listed in the EU's due-diligence navigator for partner countries; plot mapping and GeoJSON export added for EUDR.",
+		source: 6,
+	},
+	{
+		when: "AgStack",
+		title: "A Linux Foundation home",
+		body: "INATrace joins the Linux Foundation's AgStack community, with open, vendor-neutral governance.",
+		source: 7,
+	},
+	{
+		when: "Sep 2026",
+		title: "Blueberry Labs joins",
+		body: "Blueberry Labs starts contributing to INATrace V3: the new web app, backend hardening, tests and documentation.",
+	},
+	{
+		when: "Dec 2026",
+		title: "V3 beta",
+		body: "A new web app and a hardened backend, with contributions from Blueberry Labs.",
+	},
+];
+
+const countries = [
+	{
+		name: "Rwanda",
+		role: "First pilot: women's coffee cooperatives",
+		source: 2,
+	},
+	{
+		name: "Honduras",
+		role: "Producer organisations exporting coffee",
+		source: 5,
+	},
+	{ name: "Germany", role: "Buyers, and home of GIZ and BMZ", source: 5 },
+	{ name: "United Kingdom", role: "Buyers of traced coffee", source: 5 },
+	{ name: "Ecuador", role: "Deployment" },
+	{ name: "France", role: "Deployment" },
+	{ name: "Nepal", role: "Next: Blueberry Labs' pilot", next: true },
+];
+
+const giants = [
+	{
+		logo: lfLogo,
+		name: "Linux Foundation",
+		role: "Home of AgStack and of the open-source infrastructure the world runs on",
+		source: 8,
+	},
+	{
+		logo: agstackLogo,
+		name: "AgStack",
+		role: "INATrace's open-source home: code, releases, docs and governance",
+		source: 7,
+	},
+	{
+		logo: gizLogo,
+		name: "GIZ",
+		role: "Implemented INATrace and its first pilots",
+		source: 1,
+	},
+	{
+		logo: bmzLogo,
+		name: "BMZ",
+		role: "Funded INATrace through German development cooperation",
+		source: 1,
+	},
+	{
+		logo: inaLogo,
+		name: "INA",
+		role: "The supply-chain initiative INATrace was built for",
+		source: 2,
+	},
+];
+
+const problems = [
+	{
+		title: "Paper ledgers",
+		body: "Deliveries, weights and payments to farmers live in notebooks, so a cooperative cannot prove what it bought, from whom, or what it paid.",
+	},
+	{
+		title: "Lost provenance",
+		body: "Once lots are blended and processed, the link back to farmers and plots is gone, along with any premium for quality or sustainability.",
+	},
+	{
+		title: "No plot maps",
+		body: "The EUDR needs the geolocation of every plot behind a shipment. Most smallholder plots have never been mapped.",
+	},
+	{
+		title: "Expensive tools",
+		body: "Proprietary traceability platforms charge per farmer or per user, priced for multinationals, not for a 300-member cooperative.",
+	},
+	{
+		title: "Locked-in data",
+		body: "Data held in a buyer's or vendor's system leaves with them, and cooperatives cannot reuse it for the next buyer.",
+	},
+	{
+		title: "Stories never reach the cup",
+		body: "Consumers never meet the farmer, and farmers never see how their harvest sold. The story that earns a premium is lost on the way.",
+	},
+];
+
+// Why traceability: the rules and standards that ask for it.
+const laws = [
+	{
+		when: "2017",
+		where: "France",
+		name: "Duty of Vigilance law",
+		asks: "Large companies map and prevent human-rights and environmental harm in their supply chains",
+		source: 16,
+	},
+	{
+		when: "2023",
+		where: "Germany",
+		name: "Supply Chain Act (LkSG)",
+		asks: "Risk analysis and due diligence on direct and indirect suppliers",
+		source: 15,
+	},
+	{
+		when: "Dec 2026",
+		where: "European Union",
+		name: "Deforestation Regulation (EUDR)",
+		asks: "Geolocation of every plot and proof of no deforestation after 2020",
+		source: 9,
+	},
+	{
+		when: "Dec 2027",
+		where: "European Union",
+		name: "Forced Labour Regulation",
+		asks: "Products made with forced labour are banned from the EU market",
+		source: 12,
+	},
+	{
+		when: "Jul 2028",
+		where: "United States",
+		name: "Food Traceability Rule (FSMA 204)",
+		asks: "Lot-level records of where listed foods were grown, packed and shipped",
+		source: 14,
+	},
+	{
+		when: "Jul 2029",
+		where: "European Union",
+		name: "Corporate Sustainability Due Diligence (CSDDD)",
+		asks: "The largest companies carry out human-rights and environmental due diligence across their chains",
+		source: 13,
+	},
+];
+
+const frameworks = [
+	{
+		name: "UN Guiding Principles on Business and Human Rights",
+		note: "Companies must know and show the human-rights impact of their supply chains.",
+		source: 18,
+	},
+	{
+		name: "OECD-FAO Guidance for Responsible Agricultural Supply Chains",
+		note: "A due-diligence model for agriculture, from tenure and labour to environment.",
+		source: 17,
+	},
+	{
+		name: "UN Sustainable Development Goal 12",
+		note: "Responsible consumption and production, which starts with knowing where things come from.",
+		source: 19,
+	},
+];
+
+// What a regulator or buyer asks, and which INATrace record answers it.
+const readiness = [
+	{
+		ask: "Where was it grown? Was forest cleared?",
+		record: "Plot polygons, GeoID, Whisp check",
+	},
+	{
+		ask: "Who grew it, and were they paid fairly?",
+		record: "Farmer profiles, deliveries and payments",
+	},
+	{
+		ask: "Which lot went where?",
+		record: "Stock, processing and transfer history per lot",
+	},
+	{
+		ask: "Can you prove it to the next buyer?",
+		record: "Exports, QR codes and public product pages",
+	},
+];
+
+const eudrCommodities = [
+	"Cattle",
+	"Cocoa",
+	"Coffee",
+	"Oil palm",
+	"Rubber",
+	"Soya",
+	"Wood",
+];
+
+const features = [
+	{
+		tag: "Farmers & plots",
+		items: [
+			"Farmer profiles with QR cards and bank details",
+			"Plots as GeoJSON points or polygons, area computed",
+			"FAO GeoID lookup and Whisp deforestation view",
+			"Import from KoboToolbox and spreadsheets",
+		],
+	},
+	{
+		tag: "Stock & processing",
+		items: [
+			"Deliveries from farmers and collectors",
+			"Processing actions with inputs, outputs and evidence",
+			"Stock by facility, never losing the farm link",
+			"Dashboard of deliveries and processing yield",
+		],
+	},
+	{
+		tag: "Payments",
+		items: [
+			"Payments to farmers and collectors",
+			"Bulk payments and per-farmer history",
+			"Excel, PDF and CSV exports",
+			"Multiple currencies",
+		],
+	},
+	{
+		tag: "Orders & products",
+		items: [
+			"Buyers place orders against traceable stock",
+			"QR codes on every order item",
+			"Public product page: producers, fair prices, quality",
+			"Beyco coffee marketplace integration",
+		],
+	},
+];
+
+const orderSteps = [
+	{
+		n: "01",
+		who: "Buyer",
+		title: "Places an order",
+		body: "An importer or roaster orders a product from an exporter it is linked to on that product.",
+	},
+	{
+		n: "02",
+		who: "Exporter",
+		title: "Fills it from stock",
+		body: "The exporter allocates traced stock, or orders from producer cooperatives in turn.",
+	},
+	{
+		n: "03",
+		who: "Cooperative",
+		title: "Processes & ships",
+		body: "Processing and transfer actions move the lots, keeping every link to farmers and plots.",
+	},
+	{
+		n: "04",
+		who: "Everyone",
+		title: "Scans the QR",
+		body: "Each order item carries a QR code that opens its story: farmers, plots, prices paid and quality.",
+	},
+];
+
+// Planned: what a consumer sees after scanning a QR code.
+const storyChapters = [
+	{
+		n: "01",
+		title: "Meet the farmer",
+		body: "A portrait, a short voice or video note in their own language, and how long the family has farmed.",
+	},
+	{
+		n: "02",
+		title: "See the plot",
+		body: "The mapped plot on a satellite view: altitude, variety, harvest month and a deforestation-free check.",
+	},
+	{
+		n: "03",
+		title: "Follow the journey",
+		body: "Delivery, pulping, drying, export and roasting, each with its date and place, animated as you scroll.",
+	},
+	{
+		n: "04",
+		title: "The fair price",
+		body: "What the farmer was paid against the market price, and any premium your purchase added.",
+	},
+	{
+		n: "05",
+		title: "Your turn",
+		body: "Reorder, share the story, or send a thank-you note that reaches the farmer through the cooperative.",
+	},
+];
+
+const storyFor = [
+	{
+		who: "For buyers & brands",
+		items: [
+			"A story editor: pick photos, quotes and the chapters to show",
+			"Their own brand, colours and languages",
+			"Analytics: scans, countries, chapters read and clicks to buy",
+			"Embeddable on their web shop and packaging",
+		],
+	},
+	{
+		who: "For cooperatives & farmers",
+		items: [
+			"Written from data INATrace already holds: no extra data entry",
+			"Farmers choose what is shown about them",
+			"Thank-you notes and scan counts reach the cooperative",
+			"A reason for buyers to pay, and to come back",
+		],
+	},
+];
+
+const ddSteps = [
+	{
+		n: "01",
+		title: "Map the plots",
+		body: "Walk the boundary in the field app, or import points and polygons. Areas are computed in hectares.",
+	},
+	{
+		n: "02",
+		title: "Check the risk",
+		body: "Register each plot's FAO GeoID and open it in Whisp to check deforestation risk after the 2020 cut-off.",
+	},
+	{
+		n: "03",
+		title: "Link deliveries",
+		body: "Every delivery is tied to the farmer, and so to the plots it came from.",
+	},
+	{
+		n: "04",
+		title: "Keep the chain",
+		body: "Processing and blending keep the links, so a lot always knows its plots.",
+	},
+	{
+		n: "05",
+		title: "Export the dossier",
+		body: "One click exports the GeoJSON of every plot behind a shipment, ready for the buyer's due-diligence statement.",
+	},
+];
+
+const comparison = [
+	{
+		k: "Cost",
+		inatrace: "Open source; no per-farmer or per-user fees",
+		saas: "Licences per farmer, user or volume",
+		paper: "Free, but no proof",
+	},
+	{
+		k: "Data ownership",
+		inatrace: "Self-host or hosted; export everything, leave any time",
+		saas: "Held by the vendor or buyer",
+		paper: "Scattered across notebooks",
+	},
+	{
+		k: "Cooperative operations",
+		inatrace: "Deliveries, processing, stock and farmer payments built in",
+		saas: "Often traceability only",
+		paper: "Manual",
+	},
+	{
+		k: "EUDR",
+		inatrace: "Plot polygons, GeoJSON export, FAO GeoID, Whisp",
+		saas: "Often a paid add-on",
+		paper: "Not possible",
+	},
+	{
+		k: "Orders & consumers",
+		inatrace:
+			"Buyer orders, QR order items, product pages; interactive stories planned",
+		saas: "Varies by vendor",
+		paper: "None",
+	},
+	{
+		k: "Governance",
+		inatrace: "Vendor-neutral, in the Linux Foundation's AgStack",
+		saas: "One company's roadmap",
+		paper: "—",
+	},
+];
+
+const v3Work = [
+	{
+		title: "A new web app",
+		body: "React 19 and Refine replace the Angular frontend: faster, accessible, and easier for new contributors to extend.",
+	},
+	{
+		title: "Trustworthy plot data",
+		body: "GeoJSON validation, correct hectare areas, and FAO GeoID resolution on farmer import.",
+	},
+	{
+		title: "Reliability",
+		body: "Concurrency fixes for stock and transactions, property and mutation tests, a safe database upgrade path.",
+	},
+	{
+		title: "Security",
+		body: "Route-by-route authorisation tests and a documented roles-and-permissions model.",
+	},
+	{
+		title: "Documentation",
+		body: "Getting-started, configuration and API guides, published on docs.agstack.org.",
+	},
+	{
+		title: "Releases",
+		body: "A versioned release pipeline publishing official container images.",
+	},
+];
+
+const roadmap = [
+	{
+		when: "Since Sep 2026",
+		title: "Contributing to V3",
+		body: "Frontend, backend hardening, tests and documentation, upstream in AgStack.",
+	},
+	{
+		when: "End Dec 2026",
+		title: "V3 beta",
+		body: "Public beta of the new web app and backend; large EUDR operators are in scope from 30 December.",
+	},
+	{
+		when: "Q1 2027",
+		title: "Nepal pilot",
+		body: "Coffee first, then tea and cardamom: cooperatives and one exporter map plots, record deliveries, ship with a GeoJSON dossier, and launch the first scan-to-story pages.",
+	},
+	{
+		when: "Jun 2027",
+		title: "Small operators",
+		body: "EUDR reaches micro and small operators; onboard more cooperatives and value chains.",
+	},
+	{
+		when: "2028",
+		title: "Programmes & abroad",
+		body: "A programme instance in Nepal and implementations for partners in other countries.",
+	},
+];
+
+/* ------------------------------------------------------------------ */
+/* Business model, costs and plan (proposals, NPR)                    */
+/* ------------------------------------------------------------------ */
+const plans = [
+	{
+		tag: "Farmers",
+		value: "NPR 0",
+		unit: "Always free",
+		who: "No one: farmers never pay",
+		body: "A QR farmer card, a record of every delivery and payment, and a product page that shows their work.",
+	},
+	{
+		tag: "Cooperative",
+		value: "NPR 12,000",
+		unit: "per year · unlimited farmers",
+		who: "Cooperatives & collectors",
+		body: "Hosted INATrace with farmers, plots, deliveries, processing, payments and backups.",
+	},
+	{
+		tag: "Exporter",
+		value: "NPR 50,000",
+		unit: "per year",
+		who: "Processors, exporters & traders",
+		body: "Orders, QR labels, interactive story pages, several facilities and linked cooperatives.",
+		highlight: true,
+	},
+	{
+		tag: "EUDR dossier",
+		value: "NPR 2,000",
+		unit: "per shipment",
+		who: "Exporters shipping to the EU",
+		body: "Plot GeoJSON, GeoID and risk review for every plot behind a shipment, ready for the buyer's statement.",
+	},
+	{
+		tag: "Programme",
+		value: "NPR 25 lakh",
+		unit: "setup + NPR 12 lakh a year",
+		who: "Ministries, donors, commodity boards",
+		body: "A dedicated instance with value chains configured, training of trainers and support.",
+	},
+	{
+		tag: "Implementation",
+		value: "US$5,000+",
+		unit: "per project abroad",
+		who: "Partners in other countries",
+		body: "Setup, configuration and training for INATrace deployments, through the AgStack community.",
+	},
+];
+
+const infra = [
+	{
+		k: "Hosting",
+		v: npr(8_000),
+		note: "a month: one VM (4 vCPU, 8 GB) runs the backend, MySQL and web app for a national pilot",
+	},
+	{
+		k: "Maps",
+		v: "NPR 0",
+		note: "OpenStreetMap tiles; satellite view on a free tier",
+	},
+	{
+		k: "GeoID & Whisp",
+		v: "NPR 0",
+		note: "Public FAO GeoID registry and the Whisp risk tool",
+	},
+	{ k: "Messaging", v: "NPR 0", note: "Email and QR codes; no SMS needed" },
+	{ k: "Licence", v: "NPR 0", note: "MPL-2.0; no per-farmer or per-user fees" },
+];
+
+const year1 = [
+	{
+		k: "Developer",
+		note: "Half of Sankalpa's time, shared with Blueberry CHC",
+		v: 300_000,
+	},
+	{
+		k: "Cooperative onboarding officer",
+		note: "NPR 20,000 a month",
+		v: 240_000,
+	},
+	{ k: "AI coding agent", note: "One Claude plan at US$20 a month", v: 33_600 },
+	{ k: "Infrastructure", note: "One VM at NPR 8,000 a month", v: 96_000 },
+	{
+		k: "Cooperative training",
+		note: "Plot mapping, deliveries and payments workshops",
+		v: 400_000,
+	},
+];
+const year1Sub = year1.reduce((a, r) => a + r.v, 0);
+const contingency = Math.round(year1Sub * 0.1);
+const year1Total = year1Sub + contingency;
+
+// NPR lakh
+const projection = [
+	{
+		year: "2027",
+		stage: "Nepal pilot",
+		customers:
+			"10 cooperatives · 3 exporters · 100 dossiers · 1 project abroad",
+		revenue: 11.7,
+		cost: year1Total / LAKH,
+	},
+	{
+		year: "2028",
+		stage: "Programme",
+		customers:
+			"40 cooperatives · 10 exporters · 500 dossiers · 1 programme · 2 projects abroad",
+		revenue: 58.8,
+		cost: 28.1,
+	},
+	{
+		year: "2029",
+		stage: "Scale",
+		customers:
+			"100 cooperatives · 25 exporters · 1,500 dossiers · programme renewal · 4 projects abroad",
+		revenue: 94.5,
+		cost: 40,
+	},
+];
+let running = 0;
+const projectionRows = projection.map((r) => {
+	const net = r.revenue - r.cost;
+	running += net;
+	return { ...r, net, cumulative: running };
+});
+
+const ASK = 12; // NPR lakh: the year-one budget, so revenue can build
+
+const team: Member[] = [
+	{
+		initials: "SA",
+		name: "Sankalpa Adhikari",
+		role: "Founder · INATrace contributor",
+		body: "Contributing to INATrace V3 in the AgStack community since September 2026: the new web app, backend reliability and documentation. Leads Blueberry Labs' traceability work for Nepal.",
+		tags: ["INATrace V3", "React & Refine", "Spring & MySQL", "EUDR"],
+	},
+	{
+		initials: "AI",
+		name: "Claude",
+		role: "AI coding agent · by Anthropic",
+		body: "Pairs on code, tests, reviews and documentation across the INATrace frontend and backend. Every change is reviewed by a person and goes upstream through normal pull requests.",
+		tags: ["Code & tests", "Reviews", "Docs", "Human-reviewed"],
+	},
+];
+
+const risks = [
+	{
+		risk: "EUDR rules keep moving: two delays and a simplification review",
+		answer:
+			"Exports follow the published format; we track Commission guidance through AgStack and the EU",
+	},
+	{
+		risk: "Cooperatives lack staff, devices or connectivity",
+		answer:
+			"An onboarding officer, spreadsheet and KoboToolbox import, and training of trainers",
+	},
+	{
+		risk: "Plot data quality: GPS errors, overlaps, bad polygons",
+		answer:
+			"Geometry validation, computed areas, GeoID registration and a Whisp review before export",
+	},
+	{
+		risk: "Nepal's EU-bound volumes are small",
+		answer:
+			"Serve every produce and every market: tea, cardamom and spices for domestic, Indian and other buyers, and implement abroad",
+	},
+	{
+		risk: "Upstream direction changes",
+		answer:
+			"We contribute to V3 directly; MPL-2.0 keeps the code open to us whatever happens",
+	},
+	{
+		risk: "Farmer data privacy",
+		answer:
+			"Consent records, a chosen hosting region, and Nepal's Privacy Act 2075",
+	},
+];
+---
+
+<PitchLayout
+  title="INATrace · Investor pitch | blueberrylabs"
+  description="INATrace: open-source traceability for smallholder supply chains, from farm plot to buyer, with order placement and EUDR due diligence. Blueberry Labs has contributed to INATrace V3 since September 2026."
+  image={coverImg}
+>
+  <!-- COVER ------------------------------------------------------------ -->
+  <section
+    id="cover"
+    data-pitch-section
+    data-pitch-index={idx("cover")}
+    data-pitch-title="INATrace"
+    class="relative min-h-screen overflow-hidden bg-neutral-950 text-white"
+  >
+    <Image
+      src={coverImg}
+      alt="A world map of connected supply chains"
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div
+      class="relative z-10 flex min-h-screen flex-col justify-between gap-12 px-6 pt-32 pb-24 md:px-12"
+    >
+      <div class="space-y-8">
+        <p
+          class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/80 md:text-xs"
+        >
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          Investor pitch · Supply-chain traceability
+        </p>
+        <h1
+          class="flex flex-col text-5xl font-light leading-none tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl"
+        >
+          <span>Every harvest</span>
+          <span class="ml-[8%] md:ml-[12%]">has a story.</span>
+          <span class="ml-[16%] md:ml-[24%]">Few can prove it.</span>
+        </h1>
+        <p class="max-w-xl text-base font-light leading-relaxed md:text-lg">
+          Smallholders grow the coffee, tea, cocoa and spices the world buys, yet
+          their deliveries, plots and payments live on paper, and from 30 December 2026 the EU will not buy
+          what cannot be mapped. <span class="font-medium">INATrace</span> turns that
+          record into proof, and into a story buyers can scan. Blueberry Labs has
+          contributed to it since September 2026 and is bringing it to Nepal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <dl
+          class="grid grid-cols-3 gap-4 font-mono text-[10px] uppercase tracking-widest md:text-xs lg:col-span-5"
+        >
+          <div class="space-y-1">
+            <dt class="text-white/50">Status</dt>
+            <dd>Confidential · Investor deck</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Prepared by</dt>
+            <dd>Sankalpa Adhikari · blueberrylabs</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Edition</dt>
+            <dd>v1.0 · December 2026</dd>
+          </div>
+        </dl>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
+          {
+            [
+              { n: "01", t: "Traceability", d: "Farmers, plots, deliveries and processing" },
+              { n: "02", t: "Scan to story", d: "Orders and QR codes that tell the farmer's story" },
+              { n: "03", t: "EUDR due diligence", d: "Plot GeoJSON for every shipment" },
+            ].map((c) => (
+              <div class="rounded-2xl border border-white/15 bg-neutral-950/60 p-4 backdrop-blur-xl">
+                <p class="font-mono text-xs text-white/50">{c.n}</p>
+                <p class="mt-2 font-medium">{c.t}</p>
+                <p class="mt-1 text-xs leading-relaxed text-white/70">{c.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENTS --------------------------------------------------------- -->
+  <PitchSection
+    id="contents"
+    index={idx("contents")}
+    total={TOTAL}
+    eyebrow="Table of contents"
+    title="Contents"
+    lead="How an open-source tool born in German development cooperation becomes market access for Nepal's smallholders."
+  >
+    <ol class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+      {
+        contents.map((c) => (
+          <li data-reveal>
+            <a
+              href={c.href}
+              class="group flex items-baseline gap-4 border-t border-black/20 py-4 md:py-5"
+            >
+              <span class="font-mono text-sm text-black/50">{c.n}</span>
+              <span class="flex-1">
+                <span class="block text-lg md:text-xl">{c.title}</span>
+                <span class="block text-sm text-black/60">{c.desc}</span>
+              </span>
+              <Icon
+                name="heroicons:arrow-small-right-20-solid"
+                class="size-5 shrink-0 text-black/40 transition-transform group-hover:translate-x-1 group-hover:text-black"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- PROBLEMS --------------------------------------------------------- -->
+  <PitchSection
+    id="problems"
+    index={idx("problems")}
+    total={TOTAL}
+    eyebrow="Why traceability stalls"
+    title="Problems to solve"
+    lead="Smallholders grow much of the produce the world trades, from coffee and cocoa to tea and spices, but the proof that buyers and regulators now demand is kept on paper, or not at all."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        problems.map((p, i) => (
+          <article
+            class="flex flex-col gap-4 rounded-2xl bg-foreground p-6 text-black"
+            data-reveal
+          >
+            <span class="inline-flex size-10 items-center justify-center rounded-full border border-current text-lg">
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold lg:text-2xl">{p.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70 md:text-base">
+              {p.body}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- WHY TRACEABILITY ---------------------------------------------- -->
+  <PitchSection
+    id="why"
+    index={idx("why")}
+    total={TOTAL}
+    eyebrow="Why traceability, why now"
+    title="Why traceability"
+    lead="Traceability is becoming the price of entry to global markets. International standards set the expectation, laws in Europe and the United States now enforce it, and the planet needs it. The EUDR is only the first deadline."
+  >
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        [
+          { tag: "Laws", title: "Compliance is spreading", body: "Due-diligence, deforestation, forced-labour and food-safety laws now reach back to the farm, whatever the produce." },
+          { tag: "Global standards", title: "The UN, OECD and FAO set the bar", body: "Buyers follow international frameworks that expect them to know who grew their produce, where, and under what conditions." },
+          { tag: "Sustainability", title: "Farming drives deforestation", body: "Agricultural expansion drove almost 90% of global deforestation from 2000 to 2018. Proving clean supply protects forests and premiums.", source: 11 },
+        ].map((c) => (
+          <article class="flex flex-col gap-3 rounded-2xl bg-foreground p-6 text-black" data-reveal>
+            <p class="font-mono text-xs uppercase tracking-widest text-black/60">{c.tag}</p>
+            <h3 class="text-2xl font-semibold">
+              {c.title}
+              {c.source && (
+                <sup class="font-mono text-xs text-black/50">
+                  <a href={sup(c.source)}>{c.source}</a>
+                </sup>
+              )}
+            </h3>
+            <p class="text-sm leading-relaxed text-black/70">{c.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="mb-2 text-lg font-medium">The rules are arriving, one after another</p>
+        <ol class="overflow-hidden rounded-2xl border border-black/10">
+          {
+            laws.map((l) => (
+              <li class="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-black/10 px-5 py-4 first:border-t-0 md:grid-cols-[7rem_1fr]">
+                <span class="font-mono text-sm">{l.when}</span>
+                <span>
+                  <span class="block font-medium">
+                    {l.name}
+                    <sup class="font-mono text-xs text-black/50">
+                      <a href={sup(l.source)}>{l.source}</a>
+                    </sup>
+                  </span>
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-black/50">
+                    {l.where}
+                  </span>
+                  <span class="mt-1 block text-sm leading-relaxed text-black/70">{l.asks}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-3 text-xs leading-relaxed text-black/50">
+          Dates are when each rule applies. The UK has passed a forest-risk commodities law
+          (Environment Act 2021) whose rules are still to come, and more countries are
+          drafting their own.
+        </p>
+      </div>
+
+      <div class="space-y-6 lg:col-span-5">
+        <div data-reveal>
+          <p class="mb-2 text-lg font-medium">International frameworks</p>
+          <ul class="divide-y divide-black/10 border-y border-black/10">
+            {
+              frameworks.map((fw) => (
+                <li class="py-3">
+                  <p class="text-sm font-medium">
+                    {fw.name}
+                    <sup class="font-mono text-xs text-black/50">
+                      <a href={sup(fw.source)}>{fw.source}</a>
+                    </sup>
+                  </p>
+                  <p class="text-sm text-black/70">{fw.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-background p-6 text-foreground" data-reveal>
+          <p class="font-mono text-xs uppercase tracking-widest text-foreground/60">
+            Ready for what comes next
+          </p>
+          <p class="mt-3 text-xl leading-snug">
+            Every law asks the same few questions.{" "}
+            <span class="text-primary">Record the farm once, answer any of them.</span>
+          </p>
+          <dl class="mt-4 divide-y divide-white/10">
+            {
+              readiness.map((r) => (
+                <div class="grid grid-cols-2 gap-4 py-2 text-sm">
+                  <dt class="text-foreground/70">{r.ask}</dt>
+                  <dd>{r.record}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- EUDR ------------------------------------------------------------- -->
+  <PitchSection
+    id="eudr"
+    index={idx("eudr")}
+    total={TOTAL}
+    eyebrow="Market dynamics"
+    title="EUDR turns proof into market access"
+    lead="From 30 December 2026, seven commodities, from coffee and cocoa to soya and wood, can only enter the EU with the geolocation of every plot they came from and proof of no deforestation after 2020."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-7">
+        <PitchStat dark value="30 Dec 2026" label="Large & medium operators" note="EUDR applies to them from this date" source={9} />
+        <PitchStat dark value="30 Jun 2027" label="Micro & small operators" note="Later date for qualifying small operators" source={9} />
+        <PitchStat dark value="7" label="Commodities in scope" note="Plus products made from them, such as roasted coffee" source={9} />
+        <PitchStat dark value="31 Dec 2020" label="Deforestation cut-off" note="Land cleared after this date disqualifies the product" source={9} />
+      </div>
+      <div class="space-y-6 lg:col-span-5" data-reveal>
+        <div>
+          <p
+            class="mb-3 font-mono text-xs uppercase tracking-widest text-white/60"
+          >
+            Commodities in scope
+          </p>
+          <ul class="flex flex-wrap gap-2">
+            {
+              eudrCommodities.map((c) => (
+                <li
+                  class:list={[
+                    "rounded-full px-3 py-1 text-sm",
+                    c === "Coffee"
+                      ? "bg-primary text-black"
+                      : "border border-white/20 text-white/80",
+                  ]}
+                >
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-background p-6 text-foreground">
+          <p
+            class="font-mono text-xs uppercase tracking-widest text-foreground/60"
+          >
+            Key insight
+          </p>
+          <p class="mt-3 text-2xl leading-snug">
+            Buyers will not risk a shipment they cannot map. <span
+              class="text-primary">The cooperative with plot data gets the contract.</span
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- OVERVIEW --------------------------------------------------------- -->
+  <PitchSection
+    id="overview"
+    index={idx("overview")}
+    total={TOTAL}
+    eyebrow="Executive summary"
+    title="Overview"
+    lead="One open record from the farmer's plot to the buyer's warehouse."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div
+        class="space-y-5 text-base leading-relaxed text-black/80 md:text-lg lg:col-span-7"
+        data-reveal
+      >
+        <p>
+          INATrace began as a German development-cooperation project: funded by
+          BMZ and implemented by GIZ to improve the economic position of
+          smallholder farmers by making global supply chains traceable<sup
+            class="font-mono text-xs text-black/50"><a href={sup(1)}>1</a></sup
+          >. It is now an open-source project in the Linux Foundation's AgStack
+          community<sup class="font-mono text-xs text-black/50"
+            ><a href={sup(7)}>7</a></sup
+          >.
+        </p>
+        <p>
+          A cooperative uses it to run its day: register farmers and map their
+          plots, record deliveries and processing, and pay farmers. Exporters and
+          buyers use it to place orders against that traced stock, print QR
+          labels, and export the plot geolocation the EU Deforestation Regulation
+          demands.
+        </p>
+        <p>
+          Blueberry Labs has contributed to INATrace V3 since September 2026,
+          ahead of its beta at the end of December 2026, and is bringing it to Nepal's cooperatives and
+          exporters, with implementation support for partners abroad.
+        </p>
+      </div>
+
+      <div
+        class="rounded-2xl bg-background p-6 text-foreground md:p-8 lg:col-span-5"
+        data-reveal
+      >
+        <Image
+          src={inatraceLogo}
+          alt="INATrace"
+          class="mb-6 h-14 w-auto rounded-lg bg-white p-2"
+        />
+        <p
+          class="mb-4 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-foreground/60"
+        >
+          System at a glance
+        </p>
+        <dl class="divide-y divide-white/10">
+          {
+            glance.map((g) => (
+              <div class="grid grid-cols-3 gap-4 py-3">
+                <dt class="font-mono text-[10px] uppercase tracking-widest text-primary md:text-xs">
+                  {g.k}
+                </dt>
+                <dd class="col-span-2 text-sm leading-relaxed">{g.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- ORIGIN ----------------------------------------------------------- -->
+  <PitchSection
+    id="origin"
+    index={idx("origin")}
+    total={TOTAL}
+    eyebrow="How it started"
+    title="Origin & reach"
+    lead="Born from German development cooperation, proven with women coffee farmers in Rwanda, recognised by the EU, and now governed in the open. Coffee was the first value chain, not the last."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <ol class="lg:col-span-7">
+        {
+          timeline.map((t) => (
+            <li
+              class="grid grid-cols-[6rem_1fr] gap-4 border-t border-white/15 py-4 md:grid-cols-[8rem_1fr]"
+              data-reveal
+            >
+              <span class="font-mono text-xs uppercase tracking-widest text-primary md:text-sm">
+                {t.when}
+              </span>
+              <span>
+                <span class="block text-lg font-medium">
+                  {t.title}
+                  {t.source && (
+                    <sup class="font-mono text-xs text-white/50">
+                      <a href={sup(t.source)}>{t.source}</a>
+                    </sup>
+                  )}
+                </span>
+                <span class="block text-sm leading-relaxed text-white/70">
+                  {t.body}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="lg:col-span-5" data-reveal>
+        <p
+          class="mb-4 border-b border-white/15 pb-3 font-mono text-xs uppercase tracking-widest text-white/60"
+        >
+          Where it is used
+        </p>
+        <ul class="divide-y divide-white/10">
+          {
+            countries.map((c) => (
+              <li class="flex items-baseline justify-between gap-4 py-3">
+                <span class:list={["text-xl", c.next && "text-primary"]}>
+                  {c.name}
+                  {c.source && (
+                    <sup class="font-mono text-xs text-white/50">
+                      <a href={sup(c.source)}>{c.source}</a>
+                    </sup>
+                  )}
+                </span>
+                <span class="text-right text-sm text-white/60">{c.role}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- GIANTS ----------------------------------------------------------- -->
+  <PitchSection
+    id="giants"
+    index={idx("giants")}
+    total={TOTAL}
+    eyebrow="Ecosystem"
+    title="On the shoulders of giants"
+    lead="INATrace is not a start-up's bet. It is public-interest software built with German development funding and governed by the foundation behind Linux."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        giants.map((g) => (
+          <article
+            class="flex flex-col gap-4 rounded-2xl border border-black/10 p-6"
+            data-reveal
+          >
+            <div class="flex h-24 items-center justify-center rounded-xl bg-white">
+              <Image
+                src={g.logo}
+                alt={`${g.name} logo`}
+                class="max-h-20 w-auto max-w-[80%] object-contain"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-medium">
+                {g.name}
+                <sup class="font-mono text-xs text-black/50">
+                  <a href={sup(g.source)}>{g.source}</a>
+                </sup>
+              </h3>
+              <p class="mt-1 text-sm leading-relaxed text-black/70">{g.role}</p>
+            </div>
+          </article>
+        ))
+      }
+      <article
+        class="flex flex-col gap-4 rounded-2xl border border-black/10 p-6"
+        data-reveal
+      >
+        <div
+          class="flex h-24 items-center justify-center rounded-xl bg-white font-mono text-2xl tracking-widest text-black/80"
+        >
+          MANIBA TECH
+        </div>
+        <div>
+          <h3 class="text-xl font-medium">Maniba Tech</h3>
+          <p class="mt-1 text-sm leading-relaxed text-black/70">
+            Partner in the INATrace ecosystem.
+          </p>
+        </div>
+      </article>
+    </div>
+  </PitchSection>
+
+  <!-- SOLUTION --------------------------------------------------------- -->
+  <PitchSection
+    id="solution"
+    index={idx("solution")}
+    total={TOTAL}
+    eyebrow="Product"
+    title="Proposed solution"
+    lead="INATrace runs a cooperative's day and keeps the evidence as a by-product: every delivery, process and payment stays linked to the farmer and the plot."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        features.map((f, i) => (
+          <article
+            class="rounded-2xl border border-black/10 p-6"
+            data-reveal
+          >
+            <div class="flex items-center justify-between border-b border-black/10 pb-3">
+              <span class="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-wider text-black">
+                {f.tag}
+              </span>
+              <span class="font-mono text-xs text-black/50">0{i + 1}</span>
+            </div>
+            <ul class="mt-4 space-y-2">
+              {f.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-black/80">
+                  <Icon
+                    name="heroicons:check-circle-20-solid"
+                    class="mt-0.5 size-4 shrink-0 text-emerald-600"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div
+      class="mt-8 grid grid-cols-1 gap-6 rounded-2xl bg-background p-6 text-foreground md:p-8 lg:grid-cols-12 lg:items-center"
+      data-reveal
+    >
+      <div class="space-y-2 lg:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-primary">
+          Every produce
+        </p>
+        <p class="text-2xl leading-snug">
+          Coffee is where it started, not where it stops.
+        </p>
+        <p class="text-sm leading-relaxed text-foreground/70">
+          Value chains are configuration, not code: each one sets its own
+          products, units, processing steps, evidence and facilities. A cocoa,
+          tea or honey chain runs on the same farmers, plots and records.
+        </p>
+      </div>
+      <ul class="flex flex-wrap gap-2 lg:col-span-7">
+        {
+          produce.map((p) => (
+            <li
+              class:list={[
+                "rounded-full px-4 py-2 text-sm",
+                p.start
+                  ? "bg-primary text-black"
+                  : "border border-white/20 text-foreground/80",
+              ]}
+            >
+              {p.name}
+              {p.note && <span class="opacity-60"> · {p.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </PitchSection>
+
+  <!-- ORDERS ----------------------------------------------------------- -->
+  <PitchSection
+    id="orders"
+    index={idx("orders")}
+    total={TOTAL}
+    eyebrow="Order placement"
+    title="Orders on traceable stock"
+    lead="Buyers don't just receive a certificate. They place orders inside the same system, and what they receive carries its own history."
+  >
+    <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        orderSteps.map((s) => (
+          <li
+            class="group flex flex-col gap-3 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-foreground"
+            data-reveal
+          >
+            <span class="font-mono text-4xl font-medium tracking-tight text-black/20 transition-colors group-hover:text-black">
+              {s.n}
+            </span>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-black/50 md:text-xs">
+              {s.who}
+            </p>
+            <h3 class="text-xl font-semibold">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p
+      class="mt-8 rounded-2xl bg-background px-6 py-4 text-sm leading-relaxed text-foreground"
+      data-reveal
+    >
+      <span class="text-primary">Who can order from whom</span> is set per
+      product: a buyer orders from the product's exporters, and an exporter from
+      its producers. Coffee orders can also be sent to the Beyco marketplace.
+    </p>
+  </PitchSection>
+
+  <!-- STORY ------------------------------------------------------------ -->
+  <PitchSection
+    id="story"
+    index={idx("story")}
+    total={TOTAL}
+    eyebrow="Planned feature · Scan to story"
+    title="From scan to story"
+    lead="Today a QR code opens a page of facts. Next, it opens a story: an interactive journey from the farmer to the cup that proves where it came from and sells the next bag."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="flex justify-center lg:col-span-5" data-reveal>
+        <div
+          class="w-full max-w-xs rounded-[2.5rem] border-8 border-black bg-background p-4 text-foreground shadow-2xl"
+        >
+          <div class="mx-auto mb-4 h-1.5 w-16 rounded-full bg-white/20"></div>
+          <p
+            class="font-mono text-[10px] uppercase tracking-widest text-primary"
+          >
+            Scanned · Lot 2027-014 · Illustrative
+          </p>
+          <p class="mt-2 text-2xl leading-tight">
+            The story of what's in your hands
+          </p>
+          <ol class="mt-4 space-y-2">
+            {
+              storyChapters.map((c, i) => (
+                <li
+                  class:list={[
+                    "rounded-2xl p-3",
+                    i === 0 ? "bg-primary text-black" : "bg-white/5",
+                  ]}
+                >
+                  <p class="font-mono text-[10px] uppercase tracking-widest opacity-60">
+                    Chapter {c.n}
+                  </p>
+                  <p class="text-sm font-medium">{c.title}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <div
+            class="mt-4 flex items-center justify-between rounded-full bg-primary py-1 pr-1 pl-4 text-sm text-black"
+          >
+            <span>Start the story</span>
+            <span
+              class="flex size-7 items-center justify-center rounded-full bg-white"
+            >
+              <Icon class="size-4" name="heroicons:arrow-small-right-20-solid" />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-10 lg:col-span-7">
+        <ol class="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+          {
+            storyChapters.map((c) => (
+              <li class="space-y-1 border-t border-white/15 py-4" data-reveal>
+                <p class="font-mono text-xs uppercase tracking-widest text-primary">
+                  {c.n} · {c.title}
+                </p>
+                <p class="text-sm leading-relaxed text-white/70">{c.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            storyFor.map((g) => (
+              <div class="rounded-2xl bg-background p-5 text-foreground" data-reveal>
+                <p class="mb-3 font-mono text-xs uppercase tracking-widest text-foreground/60">
+                  {g.who}
+                </p>
+                <ul class="space-y-2">
+                  {g.items.map((item) => (
+                    <li class="flex items-start gap-2 text-sm">
+                      <Icon
+                        name="heroicons:check-circle-20-solid"
+                        class="mt-0.5 size-4 shrink-0 text-primary"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- DUE DILIGENCE ---------------------------------------------------- -->
+  <PitchSection
+    id="due-diligence"
+    index={idx("due-diligence")}
+    total={TOTAL}
+    eyebrow="EUDR due diligence"
+    title="From walked plot to dossier"
+    lead="The EU operator files the due-diligence statement. INATrace gives the cooperative and exporter everything that statement needs, already linked to the shipment."
+    tone="dark"
+  >
+    <ol class="grid grid-cols-1 gap-4 md:grid-cols-5">
+      {
+        ddSteps.map((s, i) => (
+          <li class="relative space-y-3 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                i === ddSteps.length - 1 ? "bg-primary" : "bg-white/40",
+              ]}
+            />
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {s.n}
+            </p>
+            <h3 class="text-xl">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-white/70">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <PitchStat dark value="GeoJSON" label="Export format" note="Points and polygons, with each plot's GeoID" />
+      <PitchStat dark value="FAO GeoID" label="Plot registry" note="Resolved on farmer import" source={10} />
+      <PitchStat dark value="Whisp" label="Risk check" note="Open a plot in Whisp to review deforestation risk" />
+    </div>
+  </PitchSection>
+
+  <!-- DIFFERENT -------------------------------------------------------- -->
+  <PitchSection
+    id="different"
+    index={idx("different")}
+    total={TOTAL}
+    eyebrow="Competitive landscape"
+    title="How it is different"
+    lead="Most traceability tools are built for the buyer at the end of the chain. INATrace is built for the cooperative at the start of it."
+  >
+    <div class="overflow-x-auto" data-reveal>
+      <table class="w-full min-w-[44rem] text-left text-sm">
+        <thead>
+          <tr
+            class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs"
+          >
+            <th class="rounded-l-xl px-4 py-3 font-normal"></th>
+            <th class="px-4 py-3 font-normal text-primary">INATrace</th>
+            <th class="px-4 py-3 font-normal">Proprietary traceability SaaS</th>
+            <th class="rounded-r-xl px-4 py-3 font-normal">Paper & spreadsheets</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparison.map((r) => (
+              <tr class="border-b border-black/10 align-top">
+                <td class="px-4 py-4 font-medium">{r.k}</td>
+                <td class="bg-primary/25 px-4 py-4">{r.inatrace}</td>
+                <td class="px-4 py-4 text-black/70">{r.saas}</td>
+                <td class="px-4 py-4 text-black/70">{r.paper}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </PitchSection>
+
+  <!-- V3 --------------------------------------------------------------- -->
+  <PitchSection
+    id="v3"
+    index={idx("v3")}
+    total={TOTAL}
+    eyebrow="Blueberry Labs × INATrace"
+    title="V3 & roadmap"
+    lead="Blueberry Labs has been contributing to INATrace V3 since September 2026. The beta is due at the end of December 2026. The work goes upstream, so every user of INATrace benefits."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        v3Work.map((w) => (
+          <div class="space-y-2 border-t border-black/20 pt-4" data-reveal>
+            <p class="text-lg font-medium">{w.title}</p>
+            <p class="text-sm leading-relaxed text-black/70">{w.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-neutral-900 p-6 text-white md:p-10" data-reveal>
+      <p class="mb-8 font-mono text-xs uppercase tracking-widest text-white/60">
+        Roadmap
+      </p>
+      <ol class="grid grid-cols-1 gap-4 md:grid-cols-5">
+        {
+          roadmap.map((r, i) => (
+            <li class="relative space-y-3 border-t-2 border-white/15 pt-4">
+              <span
+                class:list={[
+                  "absolute -top-[7px] left-0 size-3 rounded-full",
+                  i === 0 ? "bg-primary" : "bg-white/40",
+                ]}
+              />
+              <p class="font-mono text-xs uppercase tracking-widest text-primary">
+                {r.when}
+              </p>
+              <h3 class="text-xl">{r.title}</h3>
+              <p class="text-sm leading-relaxed text-white/70">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </PitchSection>
+
+  <!-- BUSINESS MODEL --------------------------------------------------- -->
+  <PitchSection
+    id="business-model"
+    index={idx("business-model")}
+    total={TOTAL}
+    eyebrow="How we charge, and whom"
+    title="Business model"
+    lead="The software is free and open. Blueberry Labs earns from hosting, onboarding, EUDR dossiers and implementation. Farmers never pay. Prices are proposals to test with the pilot."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        plans.map((p) => (
+          <article
+            class:list={[
+              "flex flex-col gap-3 rounded-2xl p-6 text-black",
+              p.highlight ? "bg-primary" : "bg-foreground",
+            ]}
+            data-reveal
+          >
+            <p class="font-mono text-xs uppercase tracking-widest text-black/60">
+              {p.tag}
+            </p>
+            <p class="font-mono text-3xl font-medium tracking-tight">
+              {p.value}
+            </p>
+            <p class="text-sm font-medium">{p.unit}</p>
+            <p class="border-t border-black/10 pt-3 font-mono text-[10px] uppercase tracking-widest text-black/60">
+              Paid by · {p.who}
+            </p>
+            <p class="text-sm leading-relaxed text-black/70">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- INFRASTRUCTURE --------------------------------------------------- -->
+  <PitchSection
+    id="infrastructure"
+    index={idx("infrastructure")}
+    total={TOTAL}
+    eyebrow="Cost of infrastructure"
+    title="Cheap to run"
+    lead="No licence fees, no SMS and free public geospatial services. One virtual machine runs a national pilot."
+    tone="dark"
+  >
+    <dl class="divide-y divide-white/10" data-reveal>
+      {
+        infra.map((c) => (
+          <div class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[12rem_10rem_1fr] md:gap-6">
+            <dt class="font-mono text-xs uppercase tracking-widest text-white/60">
+              {c.k}
+            </dt>
+            <dd class="font-mono text-xl text-primary">{c.v}</dd>
+            <dd class="text-sm text-white/70">{c.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PitchSection>
+
+  <!-- FINANCIALS ------------------------------------------------------- -->
+  <PitchSection
+    id="financials"
+    index={idx("financials")}
+    total={TOTAL}
+    eyebrow="Financial plan"
+    title="Financial plan"
+    lead="Lean by design: one shared developer, one onboarding officer and an AI coding agent. Implementation work abroad carries the first year."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="mb-2 text-lg font-medium">Year-one budget (2027)</p>
+        <div class="overflow-hidden rounded-2xl border border-black/10">
+          {
+            [...year1, { k: "Contingency", note: "10%", v: contingency }].map(
+              (r) => (
+                <div class="flex items-baseline justify-between gap-4 border-t border-black/10 px-5 py-3 first:border-t-0">
+                  <div>
+                    <p class="text-sm font-medium">{r.k}</p>
+                    <p class="text-xs text-black/60">{r.note}</p>
+                  </div>
+                  <p class="shrink-0 font-mono text-sm">{npr(r.v)}</p>
+                </div>
+              ),
+            )
+          }
+          <div
+            class="flex items-baseline justify-between gap-4 bg-background px-5 py-3 text-foreground"
+          >
+            <p class="text-sm font-semibold uppercase tracking-wide">Total</p>
+            <p class="font-mono">{npr(year1Total)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto lg:col-span-7" data-reveal>
+        <p class="mb-2 text-lg font-medium">Three-year projection · NPR lakh</p>
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr
+              class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs"
+            >
+              <th class="rounded-l-xl px-4 py-3 font-normal">Year</th>
+              <th class="px-4 py-3 font-normal">Customers</th>
+              <th class="px-4 py-3 text-right font-normal">Revenue</th>
+              <th class="px-4 py-3 text-right font-normal">Costs</th>
+              <th class="rounded-r-xl px-4 py-3 text-right font-normal">Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              projectionRows.map((r) => (
+                <tr class="border-b border-black/10 align-top">
+                  <td class="px-4 py-4">
+                    <span class="block font-mono">{r.year}</span>
+                    <span class="block text-xs text-black/60">{r.stage}</span>
+                  </td>
+                  <td class="px-4 py-4 text-black/70">{r.customers}</td>
+                  <td class="px-4 py-4 text-right font-mono">
+                    {r.revenue.toFixed(1)}
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono">
+                    {r.cost.toFixed(1)}
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono font-medium">
+                    {r.net < 0 ? "−" : "+"}
+                    {Math.abs(r.net).toFixed(1)}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="mt-4 text-xs leading-relaxed text-black/50">
+          Assumptions: prices exclude VAT; US$1 ≈ NPR 140; an implementation abroad
+          is worth about NPR 7 lakh; the developer is shared with Blueberry CHC;
+          later years add onboarding officers and training as cooperatives grow.
+          A planning scenario, not a forecast.
+        </p>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- TEAM ------------------------------------------------------------- -->
+  <PitchSection
+    id="team"
+    index={idx("team")}
+    total={TOTAL}
+    eyebrow="The people behind it"
+    title="Team"
+    lead="A contributor inside the INATrace community, an AI coding agent, and room for the people who will take it to cooperatives."
+  >
+    <PitchTeam
+      members={team}
+      openBody="If you have walked a farm plot, run a cooperative's books or shipped to Europe, and want smallholders to keep the value of their own data, we'd like to hear from you."
+    />
+  </PitchSection>
+
+  <!-- RISKS ------------------------------------------------------------ -->
+  <PitchSection
+    id="risks"
+    index={idx("risks")}
+    total={TOTAL}
+    eyebrow="Risk register"
+    title="Risks & mitigations"
+    lead="Regulation, data quality and adoption are the real risks. Each has a plan."
+  >
+    <div class="overflow-hidden rounded-2xl border border-black/10">
+      <div
+        class="hidden grid-cols-2 bg-background px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground md:grid"
+      >
+        <span>Risk</span>
+        <span>How we handle it</span>
+      </div>
+      {
+        risks.map((r) => (
+          <div
+            class="grid grid-cols-1 gap-2 border-t border-black/10 px-6 py-4 first-of-type:border-t-0 md:grid-cols-2 md:gap-8"
+            data-reveal
+          >
+            <p class="font-medium">{r.risk}</p>
+            <p class="text-sm leading-relaxed text-black/70">{r.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- ASK -------------------------------------------------------------- -->
+  <section
+    id="ask"
+    data-pitch-section
+    data-pitch-index={idx("ask")}
+    data-pitch-title="The ask"
+    class="relative mx-4 mt-24 scroll-mt-24 overflow-hidden rounded-2xl bg-neutral-950 text-white"
+  >
+    <Image
+      src={askImg}
+      alt="Farmland"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div
+      class="relative z-10 flex min-h-[80vh] flex-col justify-between gap-12 p-6 md:p-12"
+    >
+      <div
+        class="flex items-center justify-between border-t border-white/15 pt-4 font-mono text-[10px] uppercase tracking-widest text-white/70 md:text-xs"
+      >
+        <span class="inline-flex items-center gap-2">
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          The ask · Pilot financing or programme partner
+        </span>
+        <span>{idx("ask")} / {TOTAL}</span>
+      </div>
+
+      <div class="space-y-8" data-reveal>
+        <h2
+          class="text-6xl font-light leading-none tracking-tighter md:text-8xl lg:text-9xl"
+        >
+          Thank you.
+        </h2>
+        <p class="max-w-3xl text-lg font-light leading-relaxed md:text-2xl">
+          Raising <span class="font-medium text-primary"
+            >{usdK(ASK * LAKH)} (≈ {npr(ASK * LAKH)})</span
+          >, or a programme partner, to ship INATrace V3 to Nepal's first
+          cooperatives and exporters in Q1 2027, in time for the EUDR.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      >
+        <p class="max-w-md text-sm leading-relaxed text-white/80">
+          Open software, owned by the people who produce the data: the plot, the
+          farmer and the cooperative.
+        </p>
+        <a
+          href="/contacts"
+          class="group inline-flex w-fit items-center gap-3 rounded-full bg-primary py-1.5 pr-1.5 pl-5 text-base text-black transition-all hover:brightness-110"
+        >
+          <span>Talk to blueberrylabs</span>
+          <span
+            class="flex size-8 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:translate-x-0.5"
+          >
+            <Icon class="size-5" name="heroicons:arrow-up-right-20-solid" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES ---------------------------------------------------------- -->
+  <section id="sources" class="mt-16 px-4">
+    <div class="space-y-2 border-t border-black/10 pt-4">
+      <h2 class="font-mono text-xs uppercase tracking-widest text-black/60">
+        Sources
+      </h2>
+      <ol class="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
+        {
+          sources.map((s) => (
+            <li
+              id={`source-${s.n}`}
+              class="flex scroll-mt-24 gap-3 text-xs leading-relaxed text-black/70"
+            >
+              <span class="font-mono text-black/50">{s.n}</span>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-black hover:underline"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="pt-2 text-xs text-black/50">
+        Logos belong to their owners and are shown to describe INATrace's history
+        and governance, not to imply endorsement of Blueberry Labs. Product
+        features are taken from the INATrace source code and documentation.
+      </p>
+    </div>
+  </section>
+</PitchLayout>

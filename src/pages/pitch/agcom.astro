@@ -1,0 +1,1935 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import coverImg from "@/assets/images/pitch/agcom/kanyam-tea-garden-ilam.jpg";
+import askImg from "@/assets/images/pitch/agcom/kanyam-tea-road-ilam.jpg";
+import PitchPhotoCredits, {
+	type PhotoCredit,
+} from "@/components/pitch/pitch-photo-credits.astro";
+import PitchSection from "@/components/pitch/pitch-section.astro";
+import PitchStat from "@/components/pitch/pitch-stat.astro";
+import PitchTeam, { type Member } from "@/components/pitch/pitch-team.astro";
+import {
+	LAKH,
+	NPR_PER_USD,
+	npr,
+	type Source,
+	sectionIndex,
+	usdK,
+} from "@/components/pitch/pitch-utils";
+import PitchLayout from "@/layout/PitchLayout.astro";
+
+const photoCredits: PhotoCredit[] = [
+	{
+		title: "Kanyam Tea Garden, Illam",
+		author: "Robic Upadhayay",
+		page: "https://commons.wikimedia.org/wiki/File:Kanyam_Tea_Garden,_Illam.jpg",
+		license: "CC BY-SA 4.0",
+		licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+	},
+	{
+		title: "Kanyam Tea Garden, ILLAM",
+		author: "Ssantosh Bbastola",
+		page: "https://commons.wikimedia.org/wiki/File:Kanyam_Tea_Garden,_ILLAM.jpg",
+		license: "CC BY-SA 4.0",
+		licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+	},
+];
+
+// Section order: numbers and the total are derived from this list.
+const { idx, total: TOTAL } = sectionIndex([
+	"cover",
+	"tea-story",
+	"contents",
+	"problems",
+	"evidence",
+	"why-now",
+	"overview",
+	"audience",
+	"solution",
+	"collaborate",
+	"renewals",
+	"process",
+	"value-chains",
+	"different",
+	"built",
+	"roadmap",
+	"business-model",
+	"infrastructure",
+	"financials",
+	"ecosystem",
+	"team",
+	"risks",
+	"ask",
+]);
+
+/* ------------------------------------------------------------------ */
+/* Sources                                                            */
+/* ------------------------------------------------------------------ */
+const sources: Source[] = [
+	{
+		n: 1,
+		label:
+			"eKantipur (30 Apr 2026). Industrialists and farmers allege India's undeclared blockade on Nepali tea.",
+		href: "https://ekantipur.com/business/2026/04/30/en/industrialists-and-farmers-allege-indias-undeclared-blockade-on-nepali-tea-urges-diplomatic-initiatives-08-11.html",
+	},
+	{
+		n: 2,
+		label:
+			"The Kathmandu Post (14 Jun 2026). Nepal tea factories to shut as India tightens export rules, shipments stuck.",
+		href: "https://kathmandupost.com/national/2026/06/14/nepal-tea-factories-to-shut-as-india-tightens-export-rules-shipments-stuck",
+	},
+	{
+		n: 3,
+		label:
+			"The Kathmandu Post (22 Jun 2026). Tea industry shutdown puts 60,000 workers at risk after India tightens export rules.",
+		href: "https://kathmandupost.com/national/2026/06/22/tea-industry-shutdown-puts-60-000-workers-at-risk-after-india-tightens-export-rules",
+	},
+	{
+		n: 4,
+		label:
+			"The Kathmandu Post (27 Jun 2026). Tea exports to India to ease as it softens quality inspection rules (FSSAI 20% random sampling).",
+		href: "https://kathmandupost.com/national/2026/06/27/tea-exports-to-india-to-ease-as-it-softens-quality-inspection-rules",
+	},
+	{
+		n: 5,
+		label:
+			"ITC (2017). Navigating non-tariff measures: insights from a business survey in Nepal.",
+		href: "https://intracen.org/fr/media/2735",
+	},
+	{
+		n: 6,
+		label:
+			"ADB, SAWTEE & SEJON (2026). Constraints and enablers for Nepal's exports (technical assistance report).",
+		href: "https://www.adb.org/sites/default/files/project-documents/54146/54146-001-tacr-1182266-en.pdf",
+	},
+	{
+		n: 7,
+		label:
+			"The Kathmandu Post (27 Jul 2026). Food is now Nepal's next biggest dependency after fuel (agri imports Rs 434.26 bn).",
+		href: "https://kathmandupost.com/money/2026/07/27/food-is-now-nepal-s-next-biggest-dependency-after-fuel",
+	},
+	{
+		n: 8,
+		label:
+			"eKantipur (16 Aug 2026). Cardamom production and export are increasing (record Rs 12.64 bn).",
+		href: "https://ekantipur.com/business/2026/08/16/en/cardamom-production-and-export-are-increasing-the-main-challenge-is-branding-and-marketing-39-56.html",
+	},
+	{
+		n: 9,
+		label:
+			"The Kathmandu Post (6 Jul 2026). Unlocking the shackles of tea export (87% of tea exports go to India).",
+		href: "https://kathmandupost.com/columns/2026/07/06/unlocking-the-shackles-of-tea-export",
+	},
+	{
+		n: 10,
+		label:
+			"CBIC Circular 29/2025-Customs: SWIFT 2.0, mandatory from 1 Dec 2025 (EEPC copy).",
+		href: "https://info.eepcindia.org/files/1764138510.pdf",
+	},
+	{
+		n: 11,
+		label: "Law Commission of Nepal. Customs Act 2082.",
+		href: "https://www.lawcommission.gov.np/content/13544/customs-act--2082/",
+	},
+	{
+		n: 12,
+		label: "UNEP LEAP. Food Hygiene and Quality Act 2081 (Act No. 1 of 2024).",
+		href: "https://leap.unep.org/en/countries/np/national-legislation/food-hygiene-and-quality-act-2081-act-no-1-2024",
+	},
+	{
+		n: 13,
+		label:
+			"The Kathmandu Post (30 Oct 2026). UN extends Nepal's LDC graduation preparatory period until November 2029.",
+		href: "https://kathmandupost.com/national/2026/10/30/un-extends-nepal-s-ldc-graduation-preparatory-period-until-november-2029",
+	},
+	{
+		n: 14,
+		label:
+			"UNESCAP. Nepal's international trade (India takes about 67% of Nepal's goods exports).",
+		href: "https://www.unescap.org/sites/default/d8files/event-documents/Session%20VII_International%20Trade_ESCAP.pdf",
+	},
+];
+const sup = (n: number) => `#source-${n}`;
+
+/* ------------------------------------------------------------------ */
+/* Slide content                                                      */
+/* ------------------------------------------------------------------ */
+const contents = [
+	[
+		"Problems to solve",
+		"Four rulebooks, no single source of truth",
+		"problems",
+	],
+	["Evidence", "It's the procedure that fails, not the produce", "evidence"],
+	["Why now", "Laws rewritten, deadlines stacking up", "why-now"],
+	["Overview & audience", "What AgCom is, and who pays", "overview"],
+	["Proposed solution", "Two engines on one versioned rule base", "solution"],
+	[
+		"A shared workspace",
+		"Your lawyers, auditors and agents, in the loop",
+		"collaborate",
+	],
+	["Never miss a renewal", "Early warnings, then escalation", "renewals"],
+	[
+		"Process & value chains",
+		"From farm record to border-ready dossier",
+		"process",
+	],
+	[
+		"How it is different",
+		"Nepal's rules, Nepal's calendar, farm data",
+		"different",
+	],
+	["Built & roadmap", "What exists today, and what ships next", "built"],
+	[
+		"Business model & costs",
+		"Who pays, infrastructure and the plan",
+		"business-model",
+	],
+	["Ecosystem & team", "INATrace, agencies, donors and people", "ecosystem"],
+	["Risks & the ask", "What could go wrong, and what we need", "risks"],
+].map(([title, desc, id], i) => ({
+	n: String(i + 1).padStart(2, "0"),
+	title,
+	desc,
+	href: `#${id}`,
+}));
+
+// The 2026 India tea episode, as reported in the press.
+const teaTimeline = [
+	{
+		when: "10 Feb 2026",
+		title: "A new directive",
+		body: "A Tea Board of India procedure introduces a new control regime for imported tea.",
+		source: 1,
+	},
+	{
+		when: "1 May 2026",
+		title: "Every consignment tested",
+		body: "Samples go to Kolkata. Results take weeks, and a failed sample costs Rs 15,000 to re-test. Trucks wait.",
+		source: 1,
+	},
+	{
+		when: "Mid-June",
+		title: "Factories shut",
+		body: "83 factories in Ilam and Jhapa stop fully or partly. Storage is full, so they stop buying green leaf from farmers.",
+		source: 2,
+	},
+	{
+		when: "23 Jun 2026",
+		title: "Rules ease, partly",
+		body: "FSSAI moves to random sampling of 20% of tea consignments.",
+		source: 4,
+	},
+	{
+		when: "July 2026",
+		title: "And change again",
+		body: "Rules on blending shift once more. Exporters doubt the relief will last.",
+		source: 4,
+	},
+];
+
+const problems = [
+	{
+		title: "Identity & domestic rules",
+		body: "Registration, PAN/VAT, tax clearance, EXIM code and NNSW account, plus Food Act 2081 licences, MRP labels, input rules and NepalGAP.",
+	},
+	{
+		title: "6 to 8 import gates",
+		body: "Plant and animal quarantine, DFTQC food import certificates, pesticide-residue screening, labelling, LPCO quotas and NRB foreign-exchange rules.",
+	},
+	{
+		title: "Split export paperwork",
+		body: "Phytosanitary and origin certificates, DFTQC inspection, organic certification and forest/CITES permits, each with its own renewal cycle.",
+	},
+	{
+		title: "Fast-moving foreign rules",
+		body: "India (SWIFT 2.0, FSSAI, Tea Board), China, the EU (EUDR), the US and Japan change faster than Nepali law does.",
+	},
+];
+
+const lawShifts = [
+	{
+		when: "Oct 2025",
+		title: "Customs Act 2082",
+		body: "A new customs law; tariffs switch every budget day (Jestha 15).",
+		source: 11,
+	},
+	{
+		when: "Dec 2025",
+		title: "India's SWIFT 2.0",
+		body: "71 data fields for plant quarantine and FSSAI, filed by the Indian importer, created by the Nepali exporter.",
+		source: 10,
+	},
+	{
+		when: "2024–26",
+		title: "Food Act 2081",
+		body: "New food hygiene and quality law, MRP label enforcement and new input regulations.",
+		source: 12,
+	},
+	{
+		when: "Feb–Jul 2026",
+		title: "India's tea rules",
+		body: "Four rule states in five months.",
+		source: 4,
+	},
+	{
+		when: "Dec 2026",
+		title: "EUDR & WTO single window",
+		body: "Plot geolocation for EU buyers; Nepal's single-window commitment.",
+	},
+	{
+		when: "Mar 2027",
+		title: "NFFRL recognition",
+		body: "India's recognition of Nepal's food lab comes up for renewal.",
+	},
+	{
+		when: "Nov 2029",
+		title: "LDC graduation",
+		body: "Trade preferences change for Nepal's exports.",
+		source: 13,
+	},
+];
+
+const glance = [
+	{
+		k: "What",
+		v: "Compliance for Nepal's agricultural trade: at home, at the border and abroad",
+	},
+	{
+		k: "Engine",
+		v: "Rules keyed on 8-digit HS code, direction, route, end-use and date, in both BS and AD",
+	},
+	{
+		k: "First mile",
+		v: "Farm and lot records from INATrace, over its API, without forking it",
+	},
+	{
+		k: "Built today",
+		v: "Assurance engine, six frameworks, 246-point NepalGAP, evidence vault, agent access",
+	},
+	{
+		k: "People",
+		v: "A shared workspace: staff, lawyers, auditors and customs agents, each with their own access",
+	},
+	{ k: "Languages", v: "Nepali and English, in the app and in every PDF" },
+];
+
+const segments = [
+	{
+		n: "01",
+		title: "Importers & edible-oil refiners",
+		body: "Largest by value: 6–8 gates and NRB LC rules on every shipment.",
+	},
+	{
+		n: "02",
+		title: "Exporters & cooperatives",
+		body: "Tea, large cardamom, coffee, ginger and herbs facing volatile foreign testing rules.",
+	},
+	{
+		n: "03",
+		title: "Customs agents & forwarders",
+		body: "The channel: one agent brings 20 to 50 active traders.",
+	},
+	{
+		n: "04",
+		title: "Farms & producer groups",
+		body: "NepalGAP self-assessment at NPR 0, co-funded by cooperatives, donors or buyers.",
+	},
+	{
+		n: "05",
+		title: "Food processors & retailers",
+		body: "Food Act 2081 licences, MRP and bilingual labels, batch recall.",
+	},
+];
+
+const questions = [
+	{
+		q: "What do I need?",
+		title: "Consignment rules engine",
+		items: [
+			"Every permit, certificate, lab test and label for this HS code, route and date",
+			"Hard blockers (bans, CITES) flagged apart from fixable gaps",
+			"Every rule cites its source and verification status",
+			"Open consignments re-checked when a rule changes",
+		],
+	},
+	{
+		q: "Am I still compliant?",
+		title: "Continuous assurance",
+		items: [
+			"Licences and certificates on a Bikram Sambat calendar, warned 30 days ahead",
+			"Frameworks: NepalGAP, organic ICS, Food Act, trade registration",
+			"Controls checked daily and whenever evidence changes",
+			"Upload evidence once; it counts for every framework",
+		],
+	},
+	{
+		q: "Can I prove it?",
+		title: "Evidence vault & dossiers",
+		items: [
+			"Pre-validated India SWIFT 2.0 data (36 plant + 35 FSSAI fields)",
+			"EUDR GeoJSON from INATrace plots",
+			"Tamper-proof vault (write-once, SHA-256)",
+			"Bilingual readiness PDFs and a public trust page for buyers",
+		],
+	},
+];
+
+// Human in the loop: who works in the space, and what they do there.
+const people = [
+	{
+		who: "Your team",
+		role: "Owner, admin, compliance officer, operator",
+		body: "Each person sees what their role allows. One compliance owner is accountable, and every action is logged.",
+	},
+	{
+		who: "Your lawyer",
+		role: "Invited by email",
+		body: "Reviews policies, contracts and rule interpretations in place, instead of chasing PDFs over email.",
+	},
+	{
+		who: "Your auditor",
+		role: "Auditor workspace",
+		body: "Works through evidence and records findings inside the platform; each finding becomes a task with an owner and a date.",
+	},
+	{
+		who: "Your customs agent",
+		role: "Delegated access",
+		body: "Works across their clients' consignments in one view, and gets the file complete before filing.",
+	},
+	{
+		who: "Your buyers",
+		role: "Trust centre",
+		body: "See a public page of what you comply with, and request the documents behind it.",
+	},
+];
+
+const guidance = [
+	{
+		n: "01",
+		title: "Pick your frameworks",
+		body: "Required laws, suggested standards such as NepalGAP, and the regimes your buyers ask for.",
+	},
+	{
+		n: "02",
+		title: "Answer the checklist",
+		body: "Large requirements broken into plain questions, in Nepali or English: 246 for NepalGAP alone.",
+	},
+	{
+		n: "03",
+		title: "Close the gaps",
+		body: "Every gap becomes a task with an owner and a due date, with what evidence will close it.",
+	},
+	{
+		n: "04",
+		title: "Review in pairs",
+		body: "Drafts are published only after a second person approves them: four eyes, every time.",
+	},
+	{
+		n: "05",
+		title: "Stay ready",
+		body: "Controls re-check daily and whenever evidence changes; a failing one reopens its task.",
+	},
+];
+
+const reminderMilestones = [
+	{ when: "30 days", note: "First warning" },
+	{ when: "14 days", note: "Second warning" },
+	{ when: "7 days", note: "One week left" },
+	{ when: "1 day", note: "Last call" },
+	{ when: "Due", note: "On the day" },
+	{
+		when: "Overdue",
+		note: "Weekly, escalated to the compliance owner",
+		alert: true,
+	},
+];
+
+const steps = [
+	{
+		n: "01",
+		title: "Capture the first mile",
+		body: "Cooperatives and factories record farmers, plots, spray logs, harvests and lots in INATrace. Importers start in AgCom directly.",
+	},
+	{
+		n: "02",
+		title: "Evaluate the rules",
+		body: "AgCom matches HS code, direction and route against dated rules, and tracks permits, lab reports, quotas and renewals in BS and AD.",
+	},
+	{
+		n: "03",
+		title: "Freeze the dossier",
+		body: "Before the truck moves or the auditor arrives: pre-validated SWIFT 2.0, EUDR or NepalGAP packs, stored in the vault.",
+	},
+];
+
+const packs = [
+	{
+		chain: "Vegetables & fruit",
+		input: "Spray logs, harvest intervals",
+		pack: "NepalGAP, Food Act 2081, residue limits",
+		status: "Built",
+	},
+	{
+		chain: "Coffee (HS 0901)",
+		input: "Plot polygons, harvest dates",
+		pack: "EUDR GeoJSON, FDA, organic",
+		status: "Q1 2027",
+	},
+	{
+		chain: "Tea (HS 0902)",
+		input: "Factory, grade, end-use",
+		pack: "Tea Board, NFFRL, FSSAI 20%, SWIFT 2.0",
+		status: "Q2 2027",
+	},
+	{
+		chain: "Large cardamom",
+		input: "Lot origin, drying, grade",
+		pack: "Phyto, origin, DFTQC, Bangladesh duty, Gulf limits",
+		status: "2027",
+	},
+	{
+		chain: "Herbs & NTFPs",
+		input: "Scientific name, wild or cultivated",
+		pack: "CITES and DPR screening, China herb protocol",
+		status: "2028",
+	},
+];
+
+const comparison = [
+	{
+		alt: "Customs agents & consultants",
+		does: "File case by case",
+		missing: "Knowledge stays in heads; no early warning or reusable evidence",
+	},
+	{
+		alt: "Nepal National Single Window",
+		does: "Accepts permit applications",
+		missing:
+			"Doesn't tell you what you need or check you're ready; Nepal's side only",
+	},
+	{
+		alt: "Global trade-compliance software",
+		does: "Tariffs and screening for multinationals",
+		missing:
+			"No Nepali rules, BS calendar or farm data; priced for multinationals",
+	},
+	{
+		alt: "Traceability platforms",
+		does: "Farm-to-buyer traceability, EUDR",
+		missing:
+			"Stop at the farm and buyer; don't model Nepal's agencies or India's border",
+	},
+	{
+		alt: "Paper & spreadsheets",
+		does: "Free",
+		missing: "No sources, no versions, no reminders",
+	},
+];
+
+const built = [
+	{
+		title: "Web app in Nepali and English",
+		body: "Organisations, credentials and a renewal calendar on the Bikram Sambat calendar.",
+	},
+	{
+		title: "Rule packs with golden tests",
+		body: "Every rule tested against known cases, with four-eyes review before publishing.",
+	},
+	{
+		title: "Consignments & evidence vault",
+		body: "Evidence stored once, reused across consignments and frameworks.",
+	},
+	{
+		title: "Continuous assurance",
+		body: "Six frameworks including 246-point NepalGAP, policies, risks, supplier checks and an auditor workspace.",
+	},
+	{
+		title: "A shared workspace",
+		body: "Roles and invitations for staff, lawyers and auditors; customs agents work across their clients' consignments.",
+	},
+	{
+		title: "Trust centre & PDFs",
+		body: "A public page for buyers and bilingual readiness reports.",
+	},
+];
+
+const roadmap = [
+	{
+		when: "Now",
+		title: "Core built",
+		body: "Assurance engine, frameworks and NepalGAP self-assessment, demo-ready.",
+	},
+	{
+		when: "Q1 2027",
+		title: "Phase 1 live",
+		body: "BS/AD calendar, HS rules engine and the coffee pack with EUDR GeoJSON, with the first design partners.",
+	},
+	{
+		when: "Q2 2027",
+		title: "Tea & India",
+		body: "The tea pack: Tea Board, NFFRL and FSSAI rules, with pre-validated India SWIFT 2.0 dossiers.",
+	},
+	{
+		when: "H2 2027",
+		title: "Imports & China",
+		body: "The import-gate orchestrator for refiners and traders, plus China's registration and label rules.",
+	},
+	{
+		when: "2028",
+		title: "Global schemes",
+		body: "GlobalG.A.P., HACCP, ISO 22000 and EU, Japan and Gulf residue benchmarks.",
+	},
+	{
+		when: "Nov 2029",
+		title: "LDC transition",
+		body: "New preferences modelled; GI-ready producer registries on INATrace.",
+	},
+];
+
+/* ------------------------------------------------------------------ */
+/* Business model, costs and plan (proposals, NPR)                    */
+/* ------------------------------------------------------------------ */
+const prices = {
+	trader: 15_000, // per organisation per year
+	consignment: 500, // per consignment checked or dossier built
+	agent: 30_000, // per customs agent per year
+	coop: 5_000, // per cooperative per year, co-funded
+	programme: 1_000_000, // per donor or agency programme per year
+};
+
+const plans = [
+	{
+		tag: "Farms",
+		value: "NPR 0",
+		unit: "Always free",
+		who: "No one: farms never pay",
+		body: "NepalGAP self-assessment, spray logs and harvest records. No PAN needed.",
+	},
+	{
+		tag: "Cooperative",
+		value: npr(prices.coop),
+		unit: "per year · co-funded",
+		who: "Cooperatives, donors or buyers",
+		body: "Frameworks, evidence and member records for producer groups, with INATrace for the first mile.",
+	},
+	{
+		tag: "Trader",
+		value: npr(prices.trader),
+		unit: "per organisation per year",
+		who: "Exporters, importers & processors",
+		body: "Renewal calendar, rules engine, evidence vault, frameworks and the trust page.",
+		highlight: true,
+	},
+	{
+		tag: "Per consignment",
+		value: npr(prices.consignment),
+		unit: "per consignment",
+		who: "Traders, when they ship",
+		body: "A rules check and a pre-validated dossier: SWIFT 2.0, EUDR GeoJSON, phyto and origin data.",
+	},
+	{
+		tag: "Agent workspace",
+		value: npr(prices.agent),
+		unit: "per agent per year",
+		who: "Customs agents & forwarders",
+		body: "Work across every client's consignments, with their consignment fees billed to the client.",
+	},
+	{
+		tag: "Programme",
+		value: npr(prices.programme),
+		unit: "per year",
+		who: "Donors, agencies, chambers",
+		body: "Onboarding of a value chain or district, training, and reports for the programme.",
+	},
+];
+
+const infra = [
+	{
+		k: "Hosting",
+		v: npr(10_000),
+		note: "a month: one VM runs Django, PostgreSQL with PostGIS, Keycloak and the workers",
+	},
+	{
+		k: "Evidence storage",
+		v: npr(1_500),
+		note: "a month: S3-compatible object storage with versioning for the vault",
+	},
+	{
+		k: "Email",
+		v: "NPR 0",
+		note: "Renewal warnings by email on a free tier; no SMS",
+	},
+	{
+		k: "Maps & INATrace",
+		v: "NPR 0",
+		note: "OpenStreetMap, and INATrace on the same machine",
+	},
+	{ k: "Licences", v: "NPR 0", note: "Open-source stack throughout" },
+];
+
+const year1 = [
+	{
+		k: "Developer",
+		note: "Half of Sankalpa's time, shared across Blueberry Labs products",
+		v: 300_000,
+	},
+	{
+		k: "Regulatory analyst",
+		note: "NPR 30,000 a month: rule packs, sources, agency checks",
+		v: 360_000,
+	},
+	{
+		k: "Field researcher",
+		note: "NPR 20,000 a month: traders, agents and cooperatives",
+		v: 240_000,
+	},
+	{
+		k: "AI coding agent",
+		note: "One Claude plan at US$20 a month",
+		v: 20 * NPR_PER_USD * 12,
+	},
+	{ k: "Infrastructure", note: "VM and evidence storage", v: 11_500 * 12 },
+	{
+		k: "Pilots & training",
+		note: "Workshops for traders, agents and cooperatives",
+		v: 300_000,
+	},
+];
+const year1Sub = year1.reduce((a, r) => a + r.v, 0);
+const contingency = Math.round(year1Sub * 0.1);
+const year1Total = year1Sub + contingency;
+
+type Mix = {
+	traders: number;
+	agents: number;
+	consignments: number;
+	coops: number;
+	programmes: number;
+};
+const revenueOf = (m: Mix) =>
+	(m.traders * prices.trader +
+		m.agents * prices.agent +
+		m.consignments * prices.consignment +
+		m.coops * prices.coop +
+		m.programmes * prices.programme) /
+	LAKH;
+const describe = (m: Mix) =>
+	[
+		`${m.traders} traders`,
+		`${m.agents} agents`,
+		`${m.consignments.toLocaleString("en-IN")} consignments`,
+		`${m.coops} cooperatives`,
+		m.programmes
+			? `${m.programmes} programme${m.programmes > 1 ? "s" : ""}`
+			: "",
+	]
+		.filter(Boolean)
+		.join(" · ");
+
+const projection = [
+	{
+		year: "2027",
+		stage: "Phase 1",
+		mix: {
+			traders: 20,
+			agents: 2,
+			consignments: 1_000,
+			coops: 10,
+			programmes: 0,
+		},
+		cost: year1Total / LAKH,
+	},
+	{
+		year: "2028",
+		stage: "Imports",
+		mix: {
+			traders: 80,
+			agents: 8,
+			consignments: 6_000,
+			coops: 50,
+			programmes: 1,
+		},
+		cost: 32,
+	},
+	{
+		year: "2029",
+		stage: "Scale",
+		mix: {
+			traders: 200,
+			agents: 20,
+			consignments: 15_000,
+			coops: 150,
+			programmes: 2,
+		},
+		cost: 58,
+	},
+].map((r) => {
+	const revenue = revenueOf(r.mix);
+	return { ...r, customers: describe(r.mix), revenue, net: revenue - r.cost };
+});
+
+const ASK = Math.ceil(year1Total / LAKH); // NPR lakh: the year-one budget
+
+const ecosystem = [
+	{
+		title: "Pilot partners",
+		sub: "Demand & paying cohorts",
+		items: [
+			"Tea factories in Ilam and Jhapa",
+			"Large cardamom exporters",
+			"An EU-bound coffee cooperative",
+			"A NepalGAP vegetable group",
+			"An edible-oil refiner or importer",
+		],
+	},
+	{
+		title: "Government & agencies",
+		sub: "Reference alignment",
+		items: [
+			"NNSW and Department of Customs",
+			"DFTQC: NepalGAP, food import and lab recognition",
+			"PQPMC: plant quarantine permits",
+			"FNCCI district chambers for origin certificates",
+		],
+	},
+	{
+		title: "Open source & donors",
+		sub: "Co-funding & upstream work",
+		items: [
+			"INATrace in AgStack, where Blueberry Labs contributes",
+			"FAO and donor GAP programmes",
+			"GIZ and FAO–ADB trade programmes",
+			"Supermarkets buying verified local supply",
+		],
+	},
+];
+
+const team: Member[] = [
+	{
+		initials: "SA",
+		name: "Sankalpa Adhikari",
+		role: "Founder · Product & engineering",
+		body: "Built AgCom's platform: rules engine, assurance, vault and bilingual web app. Contributes to INATrace V3 in AgStack, so knows the first-mile data stack from the inside.",
+		tags: ["Django & PostGIS", "React & Refine", "INATrace", "Rules engines"],
+	},
+	{
+		initials: "AI",
+		name: "Claude",
+		role: "AI coding agent · by Anthropic",
+		body: "Pairs on code, tests and documentation. It never decides what a consignment needs: that is a deterministic, versioned engine, and every change is reviewed by a person.",
+		tags: ["Code & tests", "Reviews", "Docs", "Human-reviewed"],
+	},
+];
+
+const risks = [
+	{
+		risk: "Traders won't pay",
+		answer:
+			"Design partners with a paid conversion as the pilot's exit test; farms free and co-funded tiers as a second line",
+	},
+	{
+		risk: "Rules change faster than we can follow",
+		answer:
+			"Change watch on FSSAI, Tea Board, DGFT, CBIC, NRB and Nepali gazettes; every rule dated and sourced",
+	},
+	{
+		risk: "Fees, validity and procedures are mostly unpublished",
+		answer:
+			"A verification status on every rule (primary, secondary, press); regular desk checks with agencies",
+	},
+	{
+		risk: "No public NNSW or plant-quarantine API",
+		answer:
+			"Document preparation and status tracking first; an MoU or donor route for integration",
+	},
+	{
+		risk: "We get a rule wrong",
+		answer:
+			"Golden test cases, four-eyes review, and output presented as preparation; the filing stays with the trader and agent",
+	},
+	{
+		risk: "Farmer data privacy and INATrace licence wording",
+		answer:
+			"Consent under the Privacy Act 2075, a chosen hosting region, a strict API boundary and written AgStack confirmation",
+	},
+];
+---
+
+<PitchLayout
+  title="AgCom · Investor pitch | blueberrylabs"
+  description="AgCom: compliance rails for Nepal's agricultural trade. Rules, renewals and border-ready dossiers for traders, agents, cooperatives and farms."
+  image={coverImg}
+>
+  <!-- COVER ------------------------------------------------------------ -->
+  <section
+    id="cover"
+    data-pitch-section
+    data-pitch-index={idx("cover")}
+    data-pitch-title="AgCom"
+    class="relative min-h-screen overflow-hidden bg-neutral-950 text-white"
+  >
+    <Image
+      src={coverImg}
+      alt="Tea gardens at Kanyam, Ilam, in eastern Nepal"
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <div
+      class="relative z-10 flex min-h-screen flex-col justify-between gap-12 px-6 pt-32 pb-24 md:px-12"
+    >
+      <div class="space-y-8">
+        <p
+          class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/80 md:text-xs"
+        >
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          Investor pitch · Agri-trade compliance
+        </p>
+        <h1
+          class="flex flex-col text-5xl font-light leading-none tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl"
+        >
+          <span>Good tea.</span>
+          <span class="ml-[8%] md:ml-[12%]">Wrong or missing paperwork.</span>
+          <span class="ml-[16%] md:ml-[24%] text-primary">Stuck at the border.</span>
+        </h1>
+        <p class="max-w-xl text-base font-light leading-relaxed md:text-lg">
+          In 2026, India changed its tea rules four times in five months. Over a
+          million kilograms of Nepali tea sat unsold, 83 factories shut and
+          60,000 workers' livelihoods were at risk. <span class="font-medium"
+            >AgCom</span
+          > is compliance rails for Nepal's agriculture: a shared workspace where
+          your team, lawyers, auditors and agents are guided step by step through
+          every requirement, warned before every renewal, and ready to prove it,
+          at home, at the border and abroad.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <dl
+          class="grid grid-cols-3 gap-4 font-mono text-[10px] uppercase tracking-widest md:text-xs lg:col-span-5"
+        >
+          <div class="space-y-1">
+            <dt class="text-white/50">Status</dt>
+            <dd>Confidential · Investor deck</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Prepared by</dt>
+            <dd>Sankalpa Adhikari · blueberrylabs</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Edition</dt>
+            <dd>v1.0 · December 2026</dd>
+          </div>
+        </dl>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
+          {
+            [
+              { n: "01", t: "Domestic market", d: "Food Act 2081, MRP labels, 246-point NepalGAP" },
+              { n: "02", t: "Import gates", d: "Quarantine, food certificates, quotas and FX rules" },
+              { n: "03", t: "Export dossiers", d: "India SWIFT 2.0, EUDR GeoJSON, phyto & origin" },
+            ].map((c) => (
+              <div class="rounded-2xl border border-white/15 bg-neutral-950/60 p-4 backdrop-blur-xl">
+                <p class="font-mono text-xs text-white/50">{c.n}</p>
+                <p class="mt-2 font-medium">{c.t}</p>
+                <p class="mt-1 text-xs leading-relaxed text-white/70">{c.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEA STORY -------------------------------------------------------- -->
+  <PitchSection
+    id="tea-story"
+    index={idx("tea-story")}
+    total={TOTAL}
+    eyebrow="The problem, in one season"
+    title="The tea story"
+    lead="It wasn't bad tea. The rules changed, again and again, and most exporters heard about each change from the news, or from a truck that didn't come back."
+    tone="dark"
+  >
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      <PitchStat dark value="4" label="Rule changes" note="in five months, February to July 2026" source={4} />
+      <PitchStat dark value="1M+ kg" label="Tea unsold" note="in Nepali factories, plus 300,000 kg at Indian warehouses" source={2} />
+      <PitchStat dark value="83" label="Factories shut" note="53 in Ilam and 30 in Jhapa, fully or partly" source={2} />
+      <PitchStat dark value="60,000" label="Workers at risk" note="as factories stopped buying green leaf" source={3} />
+    </div>
+
+    <ol class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-5">
+      {
+        teaTimeline.map((t, i) => (
+          <li class="relative space-y-3 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                i === 2 ? "bg-red-400" : "bg-primary",
+              ]}
+            />
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {t.when}
+            </p>
+            <h3 class="text-xl">
+              {t.title}
+              <sup class="font-mono text-xs text-white/50">
+                <a href={sup(t.source)}>{t.source}</a>
+              </sup>
+            </h3>
+            <p class="text-sm leading-relaxed text-white/70">{t.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <blockquote
+      class="mt-12 rounded-2xl bg-background p-6 text-foreground md:p-10"
+      data-reveal
+    >
+      <p class="text-2xl leading-snug md:text-4xl">
+        Nepal's produce often meets the standard.{" "}
+        <span class="text-primary">What fails is the procedure.</span>
+      </p>
+      <p class="mt-4 text-sm text-foreground/60">
+        And tea isn't special. Every agricultural consignment that leaves or
+        enters Nepal runs the same gauntlet.
+      </p>
+    </blockquote>
+  </PitchSection>
+
+  <!-- CONTENTS --------------------------------------------------------- -->
+  <PitchSection
+    id="contents"
+    index={idx("contents")}
+    total={TOTAL}
+    eyebrow="Table of contents"
+    title="Contents"
+    lead="How one season of stranded tea shows what every Nepali agri business is up against, and how AgCom turns scattered rules into software."
+  >
+    <ol class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+      {
+        contents.map((c) => (
+          <li data-reveal>
+            <a
+              href={c.href}
+              class="group flex items-baseline gap-4 border-t border-black/20 py-4 md:py-5"
+            >
+              <span class="font-mono text-sm text-black/50">{c.n}</span>
+              <span class="flex-1">
+                <span class="block text-lg md:text-xl">{c.title}</span>
+                <span class="block text-sm text-black/60">{c.desc}</span>
+              </span>
+              <Icon
+                name="heroicons:arrow-small-right-20-solid"
+                class="size-5 shrink-0 text-black/40 transition-transform group-hover:translate-x-1 group-hover:text-black"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- PROBLEMS --------------------------------------------------------- -->
+  <PitchSection
+    id="problems"
+    index={idx("problems")}
+    total={TOTAL}
+    eyebrow="Regulatory fragmentation"
+    title="Problems to solve"
+    lead="Every agri business in Nepal answers to several rulebooks at once, run by different agencies, each with its own renewal cycle and its own way to fail. Today they're tracked on paper, by phone and through agents."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        problems.map((p, i) => (
+          <article
+            class="flex flex-col gap-4 rounded-2xl bg-foreground p-6 text-black"
+            data-reveal
+          >
+            <span class="inline-flex size-10 items-center justify-center rounded-full border border-current text-lg">
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold lg:text-2xl">{p.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3" data-reveal>
+      {
+        [
+          ["Nobody tells you", "When a rule changes or a licence lapses, traders find out at the border."],
+          ["Knowledge in heads", "What a consignment needs lives with one agent or one clerk."],
+          ["Proof is missing", "Without spray logs or plot maps, good farms can't prove good practice."],
+        ].map(([t, d]) => (
+          <div class="border-t border-black/20 pt-4">
+            <p class="text-lg font-medium">{t}</p>
+            <p class="text-sm text-black/70">{d}</p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- EVIDENCE --------------------------------------------------------- -->
+  <PitchSection
+    id="evidence"
+    index={idx("evidence")}
+    total={TOTAL}
+    eyebrow="Empirical evidence"
+    title="It's the procedure"
+    lead="Surveys a decade apart say the same thing: Nepali agri exporters lose to tests, certificates and paperwork, most of it before the goods leave Nepal."
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-7">
+        <PitchStat value="77%" label="Agri exporters" note="face burdensome non-tariff measures, against 42% of manufacturers" source={5} />
+        <PitchStat value="~70%" label="Conformity assessment" note="of agri cases are tests, certificates and inspections" source={5} />
+        <PitchStat value="2 / 3" label="Inside Nepal" note="of procedural obstacles happen before the border" source={5} />
+        <PitchStat value="63%" label="Quality & standards" note="of exporters cite it as an obstacle; 62% cite customs (2026)" source={6} />
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <div class="rounded-2xl bg-background p-6 text-foreground md:p-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-foreground/60">
+            Key insight
+          </p>
+          <p class="mt-3 text-2xl leading-snug">
+            The product is fine. <span class="text-primary"
+              >The paperwork, the timing and the proof are not.</span
+            >
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-foreground/70">
+            That's a software problem: dated rules, early warnings and evidence
+            collected once.
+          </p>
+        </div>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- WHY NOW ---------------------------------------------------------- -->
+  <PitchSection
+    id="why-now"
+    index={idx("why-now")}
+    total={TOTAL}
+    eyebrow="Market dynamics"
+    title="Why now"
+    lead="Between 2024 and 2026 Nepal rewrote its customs and food laws while India digitised its border. More deadlines are stacked up to 2029. Versioning is the product, not a feature."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <ol class="lg:col-span-7">
+        {
+          lawShifts.map((l) => (
+            <li
+              class="grid grid-cols-[7rem_1fr] gap-4 border-t border-white/15 py-4 md:grid-cols-[9rem_1fr]"
+              data-reveal
+            >
+              <span class="font-mono text-xs uppercase tracking-widest text-primary md:text-sm">
+                {l.when}
+              </span>
+              <span>
+                <span class="block text-lg font-medium">
+                  {l.title}
+                  {l.source && (
+                    <sup class="font-mono text-xs text-white/50">
+                      <a href={sup(l.source)}>{l.source}</a>
+                    </sup>
+                  )}
+                </span>
+                <span class="block text-sm leading-relaxed text-white/70">
+                  {l.body}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="grid grid-cols-2 content-start gap-x-6 gap-y-8 lg:col-span-5">
+        <PitchStat dark value="Rs 434 bn" label="Agri imports" note="FY 2082/83; crude edible oil alone Rs 168 bn" source={7} />
+        <PitchStat dark value="67%" label="Exports to India" note="of Nepal's goods exports" source={14} />
+        <PitchStat dark value="87%" label="Tea to India" note="of Nepal's tea exports" source={9} />
+        <PitchStat dark value="Rs 12.6 bn" label="Large cardamom" note="record exports in FY 2082/83" source={8} />
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- OVERVIEW --------------------------------------------------------- -->
+  <PitchSection
+    id="overview"
+    index={idx("overview")}
+    total={TOTAL}
+    eyebrow="Executive summary"
+    title="Overview"
+    lead="One versioned compliance platform for selling in Nepal, importing and exporting, fed by farm records from INATrace."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div
+        class="space-y-5 text-base leading-relaxed text-black/80 md:text-lg lg:col-span-7"
+        data-reveal
+      >
+        <p>
+          AgCom tells a trader exactly what a consignment needs for its HS code,
+          route and date, warns before any licence or certificate lapses, and
+          builds the border-ready file. Every rule carries its source, its dates
+          in Bikram Sambat and AD, and how well it has been verified.
+        </p>
+        <p>
+          It works alongside INATrace, the open-source traceability platform
+          Blueberry Labs contributes to. INATrace records farmers, plots and lots
+          once; AgCom turns that record into the paperwork every market asks for:
+          the shelf at home, the gate at the border and the buyer abroad.
+        </p>
+        <a
+          href="/pitch/inatrace"
+          class="group inline-flex w-fit items-center gap-3 rounded-full bg-primary py-1.5 pr-1.5 pl-5 text-sm text-black transition-all hover:brightness-110"
+        >
+          <span>See the INATrace pitch</span>
+          <span
+            class="flex size-8 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:translate-x-0.5"
+          >
+            <Icon class="size-5" name="heroicons:arrow-small-right-20-solid" />
+          </span>
+        </a>
+      </div>
+
+      <div
+        class="rounded-2xl bg-background p-6 text-foreground md:p-8 lg:col-span-5"
+        data-reveal
+      >
+        <p
+          class="mb-4 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-foreground/60"
+        >
+          System at a glance
+        </p>
+        <dl class="divide-y divide-white/10">
+          {
+            glance.map((g) => (
+              <div class="grid grid-cols-3 gap-4 py-3">
+                <dt class="font-mono text-[10px] uppercase tracking-widest text-primary md:text-xs">
+                  {g.k}
+                </dt>
+                <dd class="col-span-2 text-sm leading-relaxed">{g.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- AUDIENCE --------------------------------------------------------- -->
+  <PitchSection
+    id="audience"
+    index={idx("audience")}
+    total={TOTAL}
+    eyebrow="Customer segments"
+    title="Target audience"
+    lead="A few hundred serious traders carry Nepal's agri trade. They pay for depth; farms join free and bring the farm data with them."
+  >
+    <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        segments.map((s) => (
+          <li
+            class="group flex flex-col gap-3 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-foreground"
+            data-reveal
+          >
+            <span class="font-mono text-4xl font-medium tracking-tight text-black/20 transition-colors group-hover:text-black">
+              {s.n}
+            </span>
+            <h3 class="text-lg font-semibold">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- SOLUTION --------------------------------------------------------- -->
+  <PitchSection
+    id="solution"
+    index={idx("solution")}
+    total={TOTAL}
+    eyebrow="Product"
+    title="Proposed solution"
+    lead="Tell us what you ship and where. We tell you exactly what that border needs, keep you compliant between shipments, and build the file."
+  >
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {
+        questions.map((q, i) => (
+          <article
+            class:list={[
+              "flex flex-col gap-4 rounded-2xl p-6",
+              i === 0 ? "bg-primary text-black" : "border border-black/10",
+            ]}
+            data-reveal
+          >
+            <p class="font-mono text-xs uppercase tracking-widest opacity-60">
+              0{i + 1} · {q.title}
+            </p>
+            <h3 class="text-3xl font-medium tracking-tight">“{q.q}”</h3>
+            <ul class="space-y-2">
+              {q.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm">
+                  <Icon
+                    name="heroicons:check-circle-20-solid"
+                    class="mt-0.5 size-4 shrink-0 text-emerald-700"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p
+      class="mt-8 rounded-2xl bg-background px-6 py-4 text-sm leading-relaxed text-foreground"
+      data-reveal
+    >
+      <span class="text-primary">No AI decides what you need.</span> A deterministic,
+      versioned engine does, so agencies and auditors get answers they can reproduce.
+      AI is only used to suggest fields from uploaded documents, for a person to confirm.
+    </p>
+  </PitchSection>
+
+  <!-- COLLABORATE ---------------------------------------------------- -->
+  <PitchSection
+    id="collaborate"
+    index={idx("collaborate")}
+    total={TOTAL}
+    eyebrow="Human in the compliance loop"
+    title="A shared workspace"
+    lead="Compliance isn't one person's job, and it shouldn't be one machine's decision. AgCom brings your team, your lawyers, your auditors and your agents into one space, and guides them step by step through even the largest requirement."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        people.map((p, i) => (
+          <article
+            class:list={[
+              "flex flex-col gap-3 rounded-2xl p-6",
+              i === 0 ? "bg-background text-foreground" : "border border-black/10",
+            ]}
+            data-reveal
+          >
+            <span class="flex size-12 items-center justify-center rounded-full bg-primary font-mono text-sm text-black">
+              0{i + 1}
+            </span>
+            <h3 class="text-xl font-semibold">{p.who}</h3>
+            <p class="font-mono text-[10px] uppercase tracking-widest opacity-60">
+              {p.role}
+            </p>
+            <p class="text-sm leading-relaxed opacity-80">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-12" data-reveal>
+      <p class="mb-4 text-lg font-medium">Step-by-step guidance</p>
+      <ol class="grid grid-cols-1 gap-4 md:grid-cols-5">
+        {
+          guidance.map((g) => (
+            <li class="space-y-2 border-t-2 border-black/15 pt-4">
+              <p class="font-mono text-xs uppercase tracking-widest text-black/50">
+                {g.n}
+              </p>
+              <h3 class="text-lg font-medium">{g.title}</h3>
+              <p class="text-sm leading-relaxed text-black/70">{g.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p
+      class="mt-8 rounded-2xl bg-background px-6 py-4 text-sm leading-relaxed text-foreground"
+      data-reveal
+    >
+      <span class="text-primary">Software does the tracking; people make the calls.</span>
+      AgCom finds what's needed and what's missing. A person reviews, approves and
+      signs off, and the audit trail shows who did what and when.
+    </p>
+  </PitchSection>
+
+  <!-- RENEWALS --------------------------------------------------------- -->
+  <PitchSection
+    id="renewals"
+    index={idx("renewals")}
+    total={TOTAL}
+    eyebrow="Renewal calendar"
+    title="Never miss a renewal"
+    lead="EXIM codes, tax clearance, food licences, permits, lab recognitions, certificates: every one sits on a calendar in Bikram Sambat and AD, and AgCom warns you long before it lapses."
+    tone="dark"
+  >
+    <ol class="grid grid-cols-2 gap-4 md:grid-cols-6">
+      {
+        reminderMilestones.map((m, i) => (
+          <li class="relative space-y-2 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                m.alert ? "bg-red-400" : i === 0 ? "bg-primary" : "bg-white/40",
+              ]}
+            />
+            <p
+              class:list={[
+                "font-mono text-2xl md:text-3xl",
+                m.alert ? "text-red-300" : "text-primary",
+              ]}
+            >
+              {m.when}
+            </p>
+            <p class="text-sm text-white/70">{m.note}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        [
+          { t: "Early, not every day", d: "Reminders go out at milestones, so warnings get read instead of ignored." },
+          { t: "Never lost", d: "If a reminder job misses a day, the warning still goes out the next day, late rather than never." },
+          { t: "Someone is accountable", d: "Overdue items escalate to the organisation's compliance owner, whatever their notification settings." },
+        ].map((c) => (
+          <div class="rounded-2xl bg-background p-6 text-foreground" data-reveal>
+            <p class="text-lg font-medium">{c.t}</p>
+            <p class="mt-2 text-sm leading-relaxed text-foreground/70">{c.d}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-sm text-white/60" data-reveal>
+      Fiscal and budget dates are built in too: tariffs switch on Jestha 15, the
+      fiscal year rolls over on Shrawan 1, and the EXIM renewal campaign runs every
+      June–July.
+    </p>
+  </PitchSection>
+
+  <!-- PROCESS ---------------------------------------------------------- -->
+  <PitchSection
+    id="process"
+    index={idx("process")}
+    total={TOTAL}
+    eyebrow="End-to-end workflow"
+    title="Process"
+    lead="One lot record in, every border's paperwork out."
+    tone="dark"
+  >
+    <ol class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        steps.map((s, i) => (
+          <li class="relative space-y-3 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                i === steps.length - 1 ? "bg-primary" : "bg-white/40",
+              ]}
+            />
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {s.n}
+            </p>
+            <h3 class="text-2xl">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-white/70">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- VALUE CHAINS ----------------------------------------------------- -->
+  <PitchSection
+    id="value-chains"
+    index={idx("value-chains")}
+    total={TOTAL}
+    eyebrow="Modular rule packs"
+    title="Value-chain packs"
+    lead="A new value chain is an INATrace configuration plus a versioned rule pack, not new software."
+  >
+    <div class="overflow-x-auto" data-reveal>
+      <table class="w-full min-w-[44rem] text-left text-sm">
+        <thead>
+          <tr
+            class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs"
+          >
+            <th class="rounded-l-xl px-4 py-3 font-normal">Value chain</th>
+            <th class="px-4 py-3 font-normal">From INATrace</th>
+            <th class="px-4 py-3 font-normal">Compliance pack</th>
+            <th class="rounded-r-xl px-4 py-3 text-right font-normal">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            packs.map((p) => (
+              <tr class="border-b border-black/10 align-top">
+                <td class="px-4 py-4 font-medium">{p.chain}</td>
+                <td class="px-4 py-4 text-black/70">{p.input}</td>
+                <td class="px-4 py-4 text-black/70">{p.pack}</td>
+                <td class="px-4 py-4 text-right">
+                  <span
+                    class:list={[
+                      "rounded-full px-3 py-1 font-mono text-xs",
+                      p.status === "Built"
+                        ? "bg-primary text-black"
+                        : "border border-black/20",
+                    ]}
+                  >
+                    {p.status}
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </PitchSection>
+
+  <!-- DIFFERENT -------------------------------------------------------- -->
+  <PitchSection
+    id="different"
+    index={idx("different")}
+    total={TOTAL}
+    eyebrow="Competitive landscape"
+    title="How it is different"
+    lead="Nobody else combines Nepal's rules, the Nepali calendar and farm-level data."
+  >
+    <div class="overflow-x-auto" data-reveal>
+      <table class="w-full min-w-[44rem] text-left text-sm">
+        <thead>
+          <tr
+            class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs"
+          >
+            <th class="rounded-l-xl px-4 py-3 font-normal">Alternative</th>
+            <th class="px-4 py-3 font-normal">What it does</th>
+            <th class="rounded-r-xl px-4 py-3 font-normal">What's missing for a Nepali trader</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparison.map((r) => (
+              <tr class="border-b border-black/10 align-top">
+                <td class="px-4 py-4 font-medium">{r.alt}</td>
+                <td class="px-4 py-4 text-black/70">{r.does}</td>
+                <td class="px-4 py-4 text-black/70">{r.missing}</td>
+              </tr>
+            ))
+          }
+          <tr class="align-top">
+            <td class="rounded-l-xl bg-primary/40 px-4 py-4 font-medium">AgCom</td>
+            <td class="bg-primary/40 px-4 py-4">
+              Rules, renewals, evidence and dossiers in one place
+            </td>
+            <td class="rounded-r-xl bg-primary/40 px-4 py-4">
+              Nepal's rules by HS code and date, the BS calendar, farm data from
+              INATrace, Nepali throughout, priced for Nepal
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </PitchSection>
+
+  <!-- BUILT ------------------------------------------------------------ -->
+  <PitchSection
+    id="built"
+    index={idx("built")}
+    total={TOTAL}
+    eyebrow="Traction"
+    title="What's already built"
+    lead="This isn't a slide-ware idea. The platform runs today, with a demo you can click through."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        built.map((b) => (
+          <div class="space-y-2 border-t border-black/20 pt-4" data-reveal>
+            <p class="flex items-center gap-2 text-lg font-medium">
+              <Icon
+                name="heroicons:check-circle-20-solid"
+                class="size-5 shrink-0 text-emerald-700"
+              />
+              {b.title}
+            </p>
+            <p class="text-sm leading-relaxed text-black/70">{b.body}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
+      <PitchStat value="246" label="NepalGAP checkpoints" note="in Nepali and English" />
+      <PitchStat value="6" label="Frameworks" note="controls shared across them" />
+      <PitchStat value="71" label="SWIFT 2.0 fields" note="36 plant quarantine + 35 FSSAI" source={10} />
+      <PitchStat value="2" label="Languages" note="app and PDFs" />
+    </div>
+  </PitchSection>
+
+  <!-- ROADMAP ---------------------------------------------------------- -->
+  <PitchSection
+    id="roadmap"
+    index={idx("roadmap")}
+    total={TOTAL}
+    eyebrow="Execution roadmap"
+    title="Roadmap"
+    lead="Sequenced by trade value and fixed deadlines, not headlines."
+    tone="dark"
+  >
+    <ol class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
+      {
+        roadmap.map((r, i) => (
+          <li class="relative space-y-3 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                i === 0 ? "bg-primary" : "bg-white/40",
+              ]}
+            />
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {r.when}
+            </p>
+            <h3 class="text-xl">{r.title}</h3>
+            <p class="text-sm leading-relaxed text-white/70">{r.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- BUSINESS MODEL --------------------------------------------------- -->
+  <PitchSection
+    id="business-model"
+    index={idx("business-model")}
+    total={TOTAL}
+    eyebrow="How we charge, and whom"
+    title="Business model"
+    lead="Traders pay a small yearly fee plus a fee per consignment, so revenue grows with trade. Farms never pay. One held consignment costs more than years of AgCom. Prices are proposals to test with design partners."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        plans.map((p) => (
+          <article
+            class:list={[
+              "flex flex-col gap-3 rounded-2xl p-6 text-black",
+              p.highlight ? "bg-primary" : "bg-foreground",
+            ]}
+            data-reveal
+          >
+            <p class="font-mono text-xs uppercase tracking-widest text-black/60">
+              {p.tag}
+            </p>
+            <p class="font-mono text-3xl font-medium tracking-tight">
+              {p.value}
+            </p>
+            <p class="text-sm font-medium">{p.unit}</p>
+            <p class="border-t border-black/10 pt-3 font-mono text-[10px] uppercase tracking-widest text-black/60">
+              Paid by · {p.who}
+            </p>
+            <p class="text-sm leading-relaxed text-black/70">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- INFRASTRUCTURE --------------------------------------------------- -->
+  <PitchSection
+    id="infrastructure"
+    index={idx("infrastructure")}
+    total={TOTAL}
+    eyebrow="Cost of infrastructure"
+    title="Cheap to run"
+    lead="An open-source stack on one machine. The real cost is keeping rules current, which is why an analyst is in the budget from day one."
+    tone="dark"
+  >
+    <dl class="divide-y divide-white/10" data-reveal>
+      {
+        infra.map((c) => (
+          <div class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[12rem_10rem_1fr] md:gap-6">
+            <dt class="font-mono text-xs uppercase tracking-widest text-white/60">
+              {c.k}
+            </dt>
+            <dd class="font-mono text-xl text-primary">{c.v}</dd>
+            <dd class="text-sm text-white/70">{c.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PitchSection>
+
+  <!-- FINANCIALS ------------------------------------------------------- -->
+  <PitchSection
+    id="financials"
+    index={idx("financials")}
+    total={TOTAL}
+    eyebrow="Financial plan"
+    title="Financial plan"
+    lead="Lean by design: a shared developer, one regulatory analyst, one field researcher and an AI coding agent."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="mb-2 text-lg font-medium">Year-one budget (2027)</p>
+        <div class="overflow-hidden rounded-2xl border border-black/10">
+          {
+            [...year1, { k: "Contingency", note: "10%", v: contingency }].map(
+              (r) => (
+                <div class="flex items-baseline justify-between gap-4 border-t border-black/10 px-5 py-3 first:border-t-0">
+                  <div>
+                    <p class="text-sm font-medium">{r.k}</p>
+                    <p class="text-xs text-black/60">{r.note}</p>
+                  </div>
+                  <p class="shrink-0 font-mono text-sm">{npr(r.v)}</p>
+                </div>
+              ),
+            )
+          }
+          <div
+            class="flex items-baseline justify-between gap-4 bg-background px-5 py-3 text-foreground"
+          >
+            <p class="text-sm font-semibold uppercase tracking-wide">Total</p>
+            <p class="font-mono">{npr(year1Total)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto lg:col-span-7" data-reveal>
+        <p class="mb-2 text-lg font-medium">Three-year projection · NPR lakh</p>
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr
+              class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs"
+            >
+              <th class="rounded-l-xl px-4 py-3 font-normal">Year</th>
+              <th class="px-4 py-3 font-normal">Customers</th>
+              <th class="px-4 py-3 text-right font-normal">Revenue</th>
+              <th class="px-4 py-3 text-right font-normal">Costs</th>
+              <th class="rounded-r-xl px-4 py-3 text-right font-normal">Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              projection.map((r) => (
+                <tr class="border-b border-black/10 align-top">
+                  <td class="px-4 py-4">
+                    <span class="block font-mono">{r.year}</span>
+                    <span class="block text-xs text-black/60">{r.stage}</span>
+                  </td>
+                  <td class="px-4 py-4 text-black/70">{r.customers}</td>
+                  <td class="px-4 py-4 text-right font-mono">
+                    {r.revenue.toFixed(1)}
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono">
+                    {r.cost.toFixed(1)}
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono font-medium">
+                    {r.net < 0 ? "−" : "+"}
+                    {Math.abs(r.net).toFixed(1)}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="mt-4 text-xs leading-relaxed text-black/50">
+          Revenue is computed from the prices on the business-model slide.
+          Assumptions: prices exclude VAT; US$1 ≈ NPR 140; the developer is shared
+          with other Blueberry Labs products; later years add analysts and field
+          staff as packs and customers grow. A planning scenario, not a forecast.
+        </p>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- ECOSYSTEM -------------------------------------------------------- -->
+  <PitchSection
+    id="ecosystem"
+    index={idx("ecosystem")}
+    total={TOTAL}
+    eyebrow="Go-to-market"
+    title="Ecosystem & partnerships"
+    lead="Three groups launch Phase 1. Customs agents and chambers are the multiplier: each brings dozens of traders."
+  >
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        ecosystem.map((e, i) => (
+          <article class="rounded-2xl border border-black/10 p-6" data-reveal>
+            <p class="font-mono text-xs text-black/50">0{i + 1}</p>
+            <h3 class="mt-2 text-2xl font-medium">{e.title}</h3>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-black/50 md:text-xs">
+              {e.sub}
+            </p>
+            <ul class="mt-4 space-y-2">
+              {e.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-black/80">
+                  <span class="mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p
+      class="mt-8 rounded-2xl bg-background px-6 py-4 text-sm leading-relaxed text-foreground"
+      data-reveal
+    >
+      <span class="text-primary">Open by default.</span> Donors and government prefer
+      open source, and anyone can see how a rule was evaluated. Customers pay for
+      the hosted service, rule freshness, dossiers and support.
+    </p>
+  </PitchSection>
+
+  <!-- TEAM ------------------------------------------------------------- -->
+  <PitchSection
+    id="team"
+    index={idx("team")}
+    total={TOTAL}
+    eyebrow="The people behind it"
+    title="Team"
+    lead="The builder of the platform, an AI coding agent, and room for the people who know Nepal's borders from the inside."
+  >
+    <PitchTeam
+      members={team}
+      openSub="Regulatory analysis · Trade operations · Partnerships"
+      openBody="If you've filed a pragyapan patra, chased a phyto certificate or watched a truck wait at Kakarbhitta, and want to fix it for every trader, we'd like to hear from you."
+    />
+  </PitchSection>
+
+  <!-- RISKS ------------------------------------------------------------ -->
+  <PitchSection
+    id="risks"
+    index={idx("risks")}
+    total={TOTAL}
+    eyebrow="Risk register"
+    title="Risks & mitigations"
+    lead="Regulatory unknowns are modelled openly, never hidden behind guessed defaults. Regulatory change itself isn't a risk; it's the reason to buy."
+  >
+    <div class="overflow-hidden rounded-2xl border border-black/10">
+      <div
+        class="hidden grid-cols-2 bg-background px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground md:grid"
+      >
+        <span>Risk</span>
+        <span>How we handle it</span>
+      </div>
+      {
+        risks.map((r) => (
+          <div
+            class="grid grid-cols-1 gap-2 border-t border-black/10 px-6 py-4 first-of-type:border-t-0 md:grid-cols-2 md:gap-8"
+            data-reveal
+          >
+            <p class="font-medium">{r.risk}</p>
+            <p class="text-sm leading-relaxed text-black/70">{r.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- ASK -------------------------------------------------------------- -->
+  <section
+    id="ask"
+    data-pitch-section
+    data-pitch-index={idx("ask")}
+    data-pitch-title="The ask"
+    class="relative mx-4 mt-24 scroll-mt-24 overflow-hidden rounded-2xl bg-neutral-950 text-white"
+  >
+    <Image
+      src={askImg}
+      alt="A road winding through the tea estates of Kanyam, Ilam"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div
+      class="relative z-10 flex min-h-[80vh] flex-col justify-between gap-12 p-6 md:p-12"
+    >
+      <div
+        class="flex items-center justify-between border-t border-white/15 pt-4 font-mono text-[10px] uppercase tracking-widest text-white/70 md:text-xs"
+      >
+        <span class="inline-flex items-center gap-2">
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          The ask · Seed / Phase 1 financing
+        </span>
+        <span>{idx("ask")} / {TOTAL}</span>
+      </div>
+
+      <div class="space-y-8" data-reveal>
+        <h2
+          class="text-6xl font-light leading-none tracking-tighter md:text-8xl lg:text-9xl"
+        >
+          Thank you.
+        </h2>
+        <p class="max-w-3xl text-lg font-light leading-relaxed md:text-2xl">
+          Raising <span class="font-medium text-primary"
+            >{usdK(ASK * LAKH)} (≈ {npr(ASK * LAKH)})</span
+          > to ship the BS calendar, HS rules engine and coffee EUDR in Q1 2027,
+          and tea with India SWIFT 2.0 in Q2, with three design partners, so the next rule
+          change is caught before the truck leaves.
+        </p>
+        <p class="max-w-3xl text-sm leading-relaxed text-white/70">
+          Besides money: introductions to the Department of Customs, NNSW, DFTQC
+          and plant quarantine; to GIZ, FAO and ADB programmes; and to tea,
+          cardamom and coffee exporters.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      >
+        <p class="max-w-md text-sm leading-relaxed text-white/80">
+          One farm record and one rule base for every market: the shelf at home,
+          the gate at the border and the buyer abroad.
+        </p>
+        <a
+          href="/contacts"
+          class="group inline-flex w-fit items-center gap-3 rounded-full bg-primary py-1.5 pr-1.5 pl-5 text-base text-black transition-all hover:brightness-110"
+        >
+          <span>Talk to blueberrylabs</span>
+          <span
+            class="flex size-8 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:translate-x-0.5"
+          >
+            <Icon class="size-5" name="heroicons:arrow-up-right-20-solid" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES ---------------------------------------------------------- -->
+  <section id="sources" class="mt-16 px-4">
+    <div class="space-y-2 border-t border-black/10 pt-4">
+      <h2 class="font-mono text-xs uppercase tracking-widest text-black/60">
+        Sources
+      </h2>
+      <ol class="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
+        {
+          sources.map((s) => (
+            <li
+              id={`source-${s.n}`}
+              class="flex scroll-mt-24 gap-3 text-xs leading-relaxed text-black/70"
+            >
+              <span class="font-mono text-black/50">{s.n}</span>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-black hover:underline"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="pt-2 text-xs text-black/50">
+        The 2026 tea timeline is reconstructed from press reports, not primary
+        texts; figures vary between reports. Product capabilities are taken from
+        the AgCom source code and documentation.
+      </p>
+      <PitchPhotoCredits credits={photoCredits} />
+    </div>
+  </section>
+</PitchLayout>

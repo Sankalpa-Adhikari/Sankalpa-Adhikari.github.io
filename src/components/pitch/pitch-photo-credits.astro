@@ -1,0 +1,51 @@
+---
+/**
+ * Attribution for openly licensed photos (CC BY / CC BY-SA require the
+ * author, the licence and a link, and a note that the image was changed).
+ */
+export interface PhotoCredit {
+	title: string;
+	author: string;
+	page: string;
+	license: string;
+	licenseUrl: string;
+}
+
+interface Props {
+	credits: PhotoCredit[];
+}
+
+const { credits } = Astro.props;
+---
+
+<div class="pt-4">
+  <h3 class="font-mono text-xs uppercase tracking-widest text-black/60">
+    Photo credits
+  </h3>
+  <ul class="mt-2 space-y-1 text-xs leading-relaxed text-black/60">
+    {
+      credits.map((c) => (
+        <li>
+          <a
+            href={c.page}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-black hover:underline"
+          >
+            “{c.title}”
+          </a>{" "}
+          by {c.author}, via Wikimedia Commons,{" "}
+          <a
+            href={c.licenseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-black hover:underline"
+          >
+            {c.license}
+          </a>
+          . Cropped and darkened.
+        </li>
+      ))
+    }
+  </ul>
+</div>

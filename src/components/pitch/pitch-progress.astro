@@ -1,0 +1,147 @@
+---
+/**
+ * Floating "slide" counter for pitch pages. Tracks the section in view,
+ * shows "NN / TT · Title", and steps between sections with the buttons
+ * or the ← / → keys.
+ */
+import { Icon } from "astro-icon/components";
+---
+
+<nav
+  id="pitch-progress"
+  aria-label="Pitch sections"
+  class="fixed bottom-4 left-1/2 z-4000 flex -translate-x-1/2 items-center gap-1 rounded-full bg-background p-1.5 text-foreground shadow-md"
+>
+  <button
+    type="button"
+    data-pitch-prev
+    aria-label="Previous section"
+    class="flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/10 disabled:cursor-default disabled:opacity-30"
+  >
+    <Icon name="heroicons:arrow-small-left-20-solid" class="size-5" />
+  </button>
+
+  <div class="relative min-w-44 overflow-hidden px-2 text-center md:min-w-64">
+    <p
+      class="truncate font-mono text-[10px] uppercase tracking-widest md:text-xs"
+    >
+      <span data-pitch-counter>01</span>
+      <span class="text-foreground/50"> · </span>
+      <span data-pitch-current class="text-foreground/80">Cover</span>
+    </p>
+    <div class="mt-1 h-px w-full bg-white/15">
+      <div
+        data-pitch-bar
+        class="h-full w-full origin-left bg-primary"
+        style="transform: scaleX(0);"
+      >
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    data-pitch-next
+    aria-label="Next section"
+    class="flex size-8 cursor-pointer items-center justify-center rounded-full bg-primary text-black transition-all hover:brightness-110 disabled:cursor-default disabled:opacity-30"
+  >
+    <Icon name="heroicons:arrow-small-right-20-solid" class="size-5" />
+  </button>
+</nav>
+
+<script>
+  let teardown: (() => void) | undefined;
+
+  function initPitchProgress() {
+    teardown?.();
+
+    const nav = document.querySelector<HTMLElement>("#pitch-progress");
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-pitch-section]"),
+    );
+    if (!nav || sections.length === 0) return;
+
+    const counter = nav.querySelector<HTMLElement>("[data-pitch-counter]");
+    const current = nav.querySelector<HTMLElement>("[data-pitch-current]");
+    const bar = nav.querySelector<HTMLElement>("[data-pitch-bar]");
+    const prev = nav.querySelector<HTMLButtonElement>("[data-pitch-prev]");
+    const next = nav.querySelector<HTMLButtonElement>("[data-pitch-next]");
+    const total = sections.length;
+
+    let active = 0;
+
+    // The active section is the last one whose top has passed 35% of the viewport.
+    function findActive(): number {
+      const line = window.innerHeight * 0.35;
+      let idx = 0;
+      sections.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= line) idx = i;
+      });
+      return idx;
+    }
+
+    function render() {
+      active = findActive();
+      const s = sections[active];
+      if (counter)
+        counter.textContent = `${s.dataset.pitchIndex ?? active + 1} / ${String(total).padStart(2, "0")}`;
+      if (current) current.textContent = s.dataset.pitchTitle ?? "";
+      if (bar)
+        bar.style.transform = `scaleX(${total > 1 ? active / (total - 1) : 1})`;
+      if (prev) prev.disabled = active === 0;
+      if (next) next.disabled = active === total - 1;
+    }
+
+    function go(delta: number) {
+      const target = sections[Math.min(total - 1, Math.max(0, active + delta))];
+      const top = target.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    function onKey(e: KeyboardEvent) {
+      const el = e.target as HTMLElement | null;
+      if (el && el.closest("input, textarea, select, [contenteditable]"))
+        return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(-1);
+      }
+    }
+
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        render();
+        ticking = false;
+      });
+    }
+
+    const onPrev = () => go(-1);
+    const onNext = () => go(1);
+
+    prev?.addEventListener("click", onPrev);
+    next?.addEventListener("click", onNext);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("keydown", onKey);
+    render();
+
+    teardown = () => {
+      prev?.removeEventListener("click", onPrev);
+      next?.removeEventListener("click", onNext);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("keydown", onKey);
+      teardown = undefined;
+    };
+  }
+
+  document.addEventListener("astro:page-load", initPitchProgress);
+  document.addEventListener("astro:before-swap", () => teardown?.());
+</script>

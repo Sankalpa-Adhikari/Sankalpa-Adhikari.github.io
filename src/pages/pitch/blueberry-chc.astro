@@ -1,0 +1,2116 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import askImg from "@/assets/images/pitch/chc/combine-harvester.jpg";
+import coverImg from "@/assets/images/pitch/chc/farmer-tractor-chitwan.jpg";
+import PitchPhotoCredits, {
+	type PhotoCredit,
+} from "@/components/pitch/pitch-photo-credits.astro";
+import PitchSection from "@/components/pitch/pitch-section.astro";
+import PitchStat from "@/components/pitch/pitch-stat.astro";
+import PitchTeam from "@/components/pitch/pitch-team.astro";
+import PitchLayout from "@/layout/PitchLayout.astro";
+
+const photoCredits: PhotoCredit[] = [
+	{
+		title: "Farmer manish",
+		author: "Manisamg",
+		page: "https://commons.wikimedia.org/wiki/File:Farmer_manish.JPG",
+		license: "CC BY-SA 3.0",
+		licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+	},
+	{
+		title: "Crop Harvesting Machine 2",
+		author: "Fotokannan",
+		page: "https://commons.wikimedia.org/wiki/File:Crop_Harvesting_Machine_2.JPG",
+		license: "CC BY 3.0",
+		licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+	},
+];
+
+// Section order: numbers and the total are derived from this list.
+const order = [
+	"cover",
+	"contents",
+	"overview",
+	"problems",
+	"objective",
+	"market",
+	"chcs-in-nepal",
+	"evidence",
+	"audience",
+	"solution",
+	"fit",
+	"process",
+	"deliverables",
+	"business-model",
+	"infrastructure",
+	"financials",
+	"roadmap",
+	"ecosystem",
+	"open-source",
+	"team",
+	"risks",
+	"ask",
+];
+const idx = (id: string) => {
+	const i = order.indexOf(id);
+	if (i < 0) throw new Error(`Unknown pitch section: ${id}`);
+	return String(i + 1).padStart(2, "0");
+};
+const TOTAL = String(order.length);
+
+/* ------------------------------------------------------------------ */
+/* Sources: numbered, cited inline as superscripts                    */
+/* ------------------------------------------------------------------ */
+const sources = [
+	{
+		n: 1,
+		label:
+			"FAO (2021). Review of and recommendations for Custom Hiring Centers for mechanization in Nepal and the Asian region. Rome.",
+		href: "https://doi.org/10.4060/cb7964en",
+	},
+	{
+		n: 2,
+		label:
+			"National Statistics Office (2023). National Sample Census of Agriculture 2021/22, national report.",
+		href: "https://data.nsonepal.gov.np/dataset/1454fffe-5d2d-461d-bcc8-fcd4bb95edfe/resource/4e4f528e-a1d1-413c-8008-c5810f06ac13/download/national-sample-census-of-agriculture-national-report.pdf",
+	},
+	{
+		n: 3,
+		label:
+			"The Kathmandu Post (8 Sep 2023). Census coverage: 4.13 million farm holdings; average holding 0.55 ha.",
+		href: "https://kathmandupost.com/money/2023/09/08/patriarchal-nepal-sees-steep-rise-in-female-headed-households",
+	},
+	{
+		n: 4,
+		label:
+			"New Business Age. 40 percent of farmers use tractors in Nepal (census 2021/22 coverage).",
+		href: "https://www.newbusinessage.com/MagazineArticles/view/4129",
+	},
+	{
+		n: 5,
+		label:
+			"C.N. Dangol, PMAMP (June 2021). Role of PMAMP in agricultural mechanization in Nepal. CSISA presentation.",
+		href: "https://csisa.org/wp-content/uploads/sites/2/2021/08/210621-C.N.-Dangol-PMAMP-Presentation.pdf",
+	},
+	{
+		n: 6,
+		label:
+			"Amar Nepal. Agricultural machinery subsidy in Nepal: PMAMP grants & CHCs (citing the June 2024 PMAMP review; secondary source).",
+		href: "https://amarnepal.com/topics/agricultural-machinery-subsidy-in-nepal-pmamp-mechanization-grants",
+	},
+	{
+		n: 7,
+		label:
+			"The Kathmandu Post (4 Dec 2016). Government to launch farm equipment rental service.",
+		href: "https://kathmandupost.com/money/2016/12/04/government-to-launch-farm-equipment-rental-service",
+	},
+	{
+		n: 8,
+		label:
+			"The Kathmandu Post (25 Oct 2025). Mechanisation transforms farming in eastern Tarai.",
+		href: "https://kathmandupost.com/money/2025/10/25/mechanisation-transforms-farming-in-eastern-tarai",
+	},
+	{
+		n: 9,
+		label:
+			"DNA India. Govt launches mobile app for farmers to buy, rent agricultural machinery (CHC Farm Machinery / FARMS).",
+		href: "https://www.dnaindia.com/india/report-govt-launches-mobile-app-for-farmers-to-buy-rent-agricultural-machinery-2792106",
+	},
+	{
+		n: 10,
+		label:
+			"Hetzner. Cloud server pricing (CPX31: 4 vCPU, 8 GB) and the June 2026 price adjustment.",
+		href: "https://www.hetzner.com/cloud/regular-performance",
+	},
+	{
+		n: 11,
+		label:
+			"sent.dm. Nepal SMS pricing: NTC, Ncell and local gateway rates per message.",
+		href: "https://www.sent.dm/resources/nepal-sms-pricing",
+	},
+	{
+		n: 12,
+		label: "Payscale. Average software engineer salary in Nepal.",
+		href: "https://payscale.com/research/NP/Job=Software_Engineer/Salary",
+	},
+];
+
+/* ------------------------------------------------------------------ */
+/* Slide content                                                      */
+/* ------------------------------------------------------------------ */
+const contents = [
+	{
+		n: "01",
+		title: "Overview",
+		desc: "One operating system for machinery hire",
+		href: "#overview",
+	},
+	{
+		n: "02",
+		title: "Problems to solve",
+		desc: "Why subsidised CHCs stall after the ribbon is cut",
+		href: "#problems",
+	},
+	{
+		n: "03",
+		title: "Project objective",
+		desc: "Records, evidence and reports, by default",
+		href: "#objective",
+	},
+	{
+		n: "04",
+		title: "Market & evidence",
+		desc: "4.13M holdings, 599 PMAMP CHCs, a regional record",
+		href: "#market",
+	},
+	{
+		n: "05",
+		title: "Target audience",
+		desc: "Five provider, farmer and funder segments",
+		href: "#audience",
+	},
+	{
+		n: "06",
+		title: "Proposed solution",
+		desc: "A console and two Android apps on one core",
+		href: "#solution",
+	},
+	{
+		n: "07",
+		title: "Process & deliverables",
+		desc: "From booking to bill, and what is built today",
+		href: "#process",
+	},
+	{
+		n: "08",
+		title: "Business model",
+		desc: "Who pays, how much, and why",
+		href: "#business-model",
+	},
+	{
+		n: "09",
+		title: "Costs & financial plan",
+		desc: "Infrastructure, unit economics and a 3-year plan",
+		href: "#infrastructure",
+	},
+	{
+		n: "10",
+		title: "Vision & roadmap",
+		desc: "Discovery and pilot in Q1 2027, marketplace in 2028",
+		href: "#roadmap",
+	},
+	{
+		n: "11",
+		title: "Ecosystem & open source",
+		desc: "Partners, AGPL licensing and self-hosting",
+		href: "#ecosystem",
+	},
+	{
+		n: "12",
+		title: "Team, risks & the ask",
+		desc: "Who builds it, what could go wrong, what we need",
+		href: "#team",
+	},
+];
+
+const glance = [
+	{
+		k: "Scope",
+		v: "Agricultural machinery hire: tractors, tillers, harvesters, threshers, implements",
+	},
+	{
+		k: "Users",
+		v: "CHCs, cooperatives, private hire businesses and one-tractor owners",
+	},
+	{
+		k: "Clients",
+		v: "Web console, provider Android app (owner & operator), farmer Android app",
+	},
+	{
+		k: "Local fit",
+		v: "Nepali & English, Bikram Sambat dates, bigha / kattha / ropani, NPR",
+	},
+	{
+		k: "Licence",
+		v: "Open source: AGPL-3.0 server, Apache-2.0 apps; self-hostable on one VM",
+	},
+];
+
+const problems = [
+	{
+		title: "No records, no accounts",
+		body: "Many CHCs keep little or no accounting of hours, revenue or costs. Without it, no money accrues for servicing or replacing worn-out machines.",
+	},
+	{
+		title: "The driver runs dispatch",
+		body: "Scheduling is often done by the driver, not the management committee. Machines lose hours travelling between badly planned jobs.",
+	},
+	{
+		title: "Leakage in the field",
+		body: "Operators over-report fuel, punctures and repair bills, and some jobs are done but never reported back to the owner or committee.",
+	},
+	{
+		title: "Maintenance gets skipped",
+		body: "Insufficient budget, missing spare parts and inflated repair bills mean machines are not serviced before the peak season.",
+	},
+	{
+		title: "Prices set low and frozen",
+		body: "Member rates often cannot cover a good operator's wage and repairs, and fixed rules do not react when diesel prices move.",
+	},
+	{
+		title: "Idle machines, invisible demand",
+		body: "Farmers outside the cooperative often don't know the service exists. Some subsidised machines have no demand at all, and most sit idle off-season.",
+	},
+];
+
+const pillars = [
+	{
+		n: "01",
+		title: "One operational record",
+		body: "Fleet, prices, bookings, jobs, operators, usage, bills and payments live in one place, so a CHC's year can be read, audited and planned from.",
+	},
+	{
+		n: "02",
+		title: "Evidence-backed billing",
+		body: "Hour-meter photos, GPS field area and farmer completion codes back every bill. Prices freeze when a booking is agreed, so disputes have an answer.",
+	},
+	{
+		n: "03",
+		title: "Programme-grade reporting",
+		body: "Utilisation, area covered, farmers served and money owed come out of daily work, not end-of-year surveys, for owners and funders alike.",
+	},
+];
+
+const timeline = [
+	{
+		when: "c. 2000",
+		title: "First CHC",
+		body: "Krishi Company, Morang, set up through a Buddha Air CSR initiative.",
+	},
+	{
+		when: "2006–07",
+		title: "DoAEngg pilots",
+		body: "Directorate of Agricultural Engineering funds community post-harvest service centres.",
+	},
+	{
+		when: "2013–14",
+		title: "Community CHCs",
+		body: "Pilot CHCs with workshop, machine shed and training hall, via cooperatives and private firms.",
+	},
+	{
+		when: "2017",
+		title: "PMAMP takes over",
+		body: "PMAMP absorbs CHC establishment and most central machinery subsidies; a draft national CHC guideline is published.",
+	},
+	{
+		when: "2020",
+		title: "149 CHCs",
+		body: "PMAMP has set up 149 CHCs in 38 districts and 170 post-harvest centres in 57 districts.",
+	},
+	{
+		when: "2024–25",
+		title: "599 & growing",
+		body: "PMAMP's June 2024 review reports 599 CHCs; provinces now fund cooperative-run services too.",
+	},
+];
+
+const chcCounts = [
+	{
+		label: "2020",
+		value: 149,
+		display: "149",
+		note: "FAO review: 149 CHCs in 38 districts",
+		source: 1,
+	},
+	{
+		label: "2021",
+		value: 569,
+		display: "569",
+		note: "PMAMP presentation to CSISA, June 2021",
+		source: 5,
+	},
+	{
+		label: "Jun 2024",
+		value: 599,
+		display: "599",
+		note: "June 2024 PMAMP review, as reported by Amar Nepal (secondary)",
+		source: 6,
+	},
+];
+const chcMax = 600;
+
+const tractorUse = [
+	{
+		label: "2011/12",
+		value: 845000,
+		display: "845k",
+		note: "Agriculture census 2011/12",
+	},
+	{
+		label: "2021/22",
+		value: 1630000,
+		display: "1.63M",
+		note: "Agriculture census 2021/22",
+	},
+];
+const tractorMax = 1800000;
+
+const segments = [
+	{
+		title: "PMAMP & programme-funded CHCs",
+		body: "599 cooperative and farmer-group CHCs holding about NPR 292 crore of subsidised machinery, with reporting duties to their funders.",
+	},
+	{
+		title: "Private hire businesses",
+		body: "Registered CHCs with mixed fleets and hired operators; the segment most able to pay for software that cuts leakage.",
+	},
+	{
+		title: "Individual owner-operators",
+		body: "The 'messy middle' that delivers over 90% of Nepal's machinery services. One provider model serves a one-tractor owner and a 200-machine CHC.",
+	},
+	{
+		title: "Farmers, cooperatives & FPOs",
+		body: "Book an outcome ('till 3 kattha'), know when the machine comes, and get an SMS bill. Assisted and phone booking stay first-class.",
+	},
+	{
+		title: "Funders & local government",
+		body: "PMAMP units, provinces, municipalities, Krishi Gyan Kendras and donors who need utilisation and reach data from the CHCs they finance.",
+	},
+];
+
+const clients = [
+	{
+		tag: "Web console",
+		title: "For the office",
+		items: [
+			"Booking inbox and schedule board",
+			"Fleet, implements, documents and meters",
+			"Rate cards by hour, day, area or fixed price",
+			"Invoices, receipts, dues and operator cash",
+			"Reports on jobs, machines, drivers and revenue",
+		],
+	},
+	{
+		tag: "Provider app",
+		title: "For owners & operators",
+		items: [
+			"Owner mode: requests, quick job, bill, in a few screens",
+			"Operator mode: today's jobs, checklists, timers",
+			"Hour-meter photos and walked GPS field areas",
+			"Late entry by work report when there is no signal",
+			"Damage reports, papers to renew, meter readings",
+		],
+	},
+	{
+		tag: "Farmer app",
+		title: "For farmers",
+		items: [
+			"Find a CHC by name or nearby service area",
+			"See prices by machine and service",
+			"Request a booking and track its status",
+			"Bills, receipts and credit notes",
+			"Ratings, reviews and complaints",
+		],
+	},
+];
+
+const guarantees = [
+	{
+		k: "Zero double-booking",
+		v: "Enforced by database constraints, not by hoping two clerks talk.",
+	},
+	{
+		k: "Prices freeze at agreement",
+		v: "Every booking carries an immutable quote; the bill re-runs it on verified usage.",
+	},
+	{
+		k: "Append-only usage",
+		v: "Corrections supersede, never overwrite, so the evidence trail survives disputes.",
+	},
+	{
+		k: "Tenant isolation",
+		v: "Row-level security keeps every provider's data apart on a shared instance.",
+	},
+];
+
+const faoMap = [
+	{
+		problem: "No accounting; nothing set aside for repairs",
+		answer:
+			"Every job produces a bill, a receipt and a ledger of dues; revenue by machine and maintenance cost are standard reports.",
+	},
+	{
+		problem: "Scheduling done by the driver on the road",
+		answer:
+			"A schedule board with machine and operator allocations, working hours and blockouts; the office dispatches.",
+	},
+	{
+		problem: "Fuel, repair and unreported-job leakage",
+		answer:
+			"Meter photos, GPS area, completion codes and operator cash reconciliation tie money to recorded work.",
+	},
+	{
+		problem: "Maintenance skipped until breakdown",
+		answer:
+			"Meter readings, checklists and document-expiry alerts; usage-based maintenance plans follow in Phase 3.",
+	},
+	{
+		problem: "Prices too low, rules too rigid",
+		answer:
+			"Versioned rate cards with minimums, rounding, mobilisation and discounts; change prices from today without rewriting history.",
+	},
+	{
+		problem: "Farmers don't know the service exists",
+		answer:
+			"Farmer app, phone and walk-in booking, and SMS confirmations; a public listing comes from real fleets and calendars.",
+	},
+];
+
+const steps = [
+	{
+		n: "01",
+		title: "Book",
+		body: "Phone, walk-in, owner-created or farmer-app request. The quote is frozen at agreement.",
+	},
+	{
+		n: "02",
+		title: "Allocate",
+		body: "A specific machine, implement and operator are reserved; conflicts are impossible.",
+	},
+	{
+		n: "03",
+		title: "Dispatch & inspect",
+		body: "Pre-hire checklist with photos; the operator starts the job from the app.",
+	},
+	{
+		n: "04",
+		title: "Record usage",
+		body: "Timer, hour-meter photo, walked field area or manual entry, verified by the office.",
+	},
+	{
+		n: "05",
+		title: "Bill",
+		body: "The frozen quote re-runs on verified usage; invoice or receipt goes out as PDF and SMS.",
+	},
+	{
+		n: "06",
+		title: "Collect & report",
+		body: "Cash, wallet or bank receipts, partial payments and dues; reports roll up for funders.",
+	},
+];
+
+const builtModules = [
+	"Identity & phone OTP",
+	"Access & roles",
+	"Providers & branches",
+	"Reference data & local units",
+	"Fleet & implements",
+	"Workforce & operators",
+	"Offerings & pricing",
+	"Scheduling",
+	"Customers",
+	"Bookings",
+	"Fulfilment",
+	"Inspections",
+	"Usage evidence",
+	"Billing",
+	"Maintenance",
+	"Reports",
+	"Reviews",
+	"Farmers",
+	"Marketplace",
+	"Notifications",
+	"Files",
+	"Privacy & erasure",
+	"Platform & audit",
+];
+
+/* ------------------------------------------------------------------ */
+/* Business model, costs and financial plan                           */
+/* All prices and projections are proposals to validate in field      */
+/* discovery. FX assumptions: US$1 ≈ NPR 140, €1 ≈ NPR 160.          */
+/* ------------------------------------------------------------------ */
+const NPR_PER_USD = 140;
+const LAKH = 100_000;
+const CRORE = 10_000_000;
+// Money in Nepali units: lakh (1,00,000) and crore (1,00,00,000).
+const fmtUnit = (x: number) => String(Number(x.toFixed(2)));
+const npr = (v: number) => {
+	const a = Math.abs(v);
+	if (a >= CRORE) return `NPR ${fmtUnit(a / CRORE)} crore`;
+	if (a >= LAKH) return `NPR ${fmtUnit(a / LAKH)} lakh`;
+	return `NPR ${a.toLocaleString("en-IN")}`;
+};
+const usdK = (v: number) => `US$${Math.round(v / NPR_PER_USD / 1000)}k`;
+
+const plans = [
+	{
+		tag: "Farmers",
+		value: "NPR 0",
+		unit: "Always free",
+		who: "No one: farmers never pay",
+		body: "The farmer app, booking codes, SMS confirmations and receipts cost farmers nothing. Adoption must never depend on a farmer's wallet.",
+	},
+	{
+		tag: "Owner",
+		value: "NPR 0",
+		unit: "Free for individual owner-operators",
+		who: "No one: SMS at cost if used",
+		body: "Bookings, jobs, bills and dues on the phone, free. Owners who want texts sent buy SMS credits at cost. They are the supply side of the marketplace.",
+	},
+	{
+		tag: "CHC",
+		value: "NPR 1,000",
+		unit: "per machine per year",
+		who: "Private CHCs & hire businesses",
+		body: "Hosted console and apps, verified backups and support, with SMS at cost. Priced per machine, so a three-machine CHC pays NPR 3,000 a year.",
+		highlight: true,
+	},
+	{
+		tag: "Programme",
+		value: "NPR 30,000",
+		unit: "per CHC per year + NPR 25,000 onboarding",
+		who: "PMAMP, provinces, municipalities, donors",
+		body: "The funder pays for the CHCs it finances: hosting and SMS, on-site onboarding, business-development training and programme reports.",
+	},
+	{
+		tag: "Own instance",
+		value: "NPR 25 lakh",
+		unit: "setup + NPR 12 lakh a year support",
+		who: "A ministry or province that hosts itself",
+		body: "A dedicated instance in a government data centre or local cloud: installation, data residency, upgrades, IT-team training and an SLA.",
+	},
+	{
+		tag: "Marketplace",
+		value: "3%",
+		unit: "of booking value · from 2028",
+		who: "Providers receiving marketplace bookings",
+		body: "Charged only on bookings that come through discovery, invoiced to providers monthly. No funds held without a licensed payment partner.",
+	},
+];
+
+const valueCases = [
+	{
+		k: "For a CHC",
+		v: "A tractor billing NPR 1,800 an hour for 400 hours earns NPR 7.2 lakh a year. Recovering 5% of unbilled or leaked work is NPR 36,000: 36 times the NPR 1,000 plan.",
+	},
+	{
+		k: "For PMAMP",
+		v: "Covering all 599 PMAMP CHCs on the programme plan costs about NPR 1.8 crore a year: roughly 0.6% of the NPR 292 crore of machinery it protects.",
+	},
+	{
+		k: "For an owner",
+		v: "Free, so a one-tractor owner has no reason not to start. Every owner on the platform adds real supply to the marketplace, which is where we earn from them.",
+	},
+];
+
+const infraProfiles = [
+	{
+		k: "Minimal",
+		serves: "Pilot: up to 50 providers and 500 machines",
+		items: "1 VM (4 vCPU, 8 GB) · small staging VM · off-site backups",
+		month: 8_000,
+		perProvider: "≈ NPR 160",
+	},
+	{
+		k: "Standard",
+		serves: "A province: up to 2,000 providers and 20,000 machines",
+		items: "3–4 VMs · database replica · S3 storage · monitoring",
+		month: 50_000,
+		perProvider: "≈ NPR 25",
+	},
+	{
+		k: "HA",
+		serves: "A national operator or hosted service",
+		items: "Kubernetes · managed PostgreSQL · autoscaling",
+		month: 180_000,
+		perProvider: "< NPR 20",
+	},
+];
+
+const variableCosts = [
+	{
+		k: "SMS",
+		v: "NPR 0.5–1.4",
+		note: "Per message via NTC, Ncell or local gateways. We budget NPR 1.",
+		source: 11,
+	},
+	{
+		k: "SMS per job",
+		v: "≈ 5",
+		note: "Booking code, operator on the way, completion code, bill, receipt.",
+	},
+	{
+		k: "Push, email, maps",
+		v: "NPR 0",
+		note: "FCM push, SMTP free tiers, OpenStreetMap tiles with no per-request fees.",
+	},
+	{
+		k: "Google Play",
+		v: "US$25",
+		note: "One-time developer account covering both Android apps.",
+	},
+	{
+		k: "Online payments",
+		v: "As needed",
+		note: "Not needed for cash. Wallet gateways are added per requirement; their fees are paid by the provider that uses them.",
+	},
+];
+
+const unitEconomics = [
+	{ k: "Programme plan revenue", v: 30_000 },
+	{ k: "Hosting share (Standard profile)", v: -1_200 },
+	{ k: "SMS: 800 jobs × 5 × NPR 1", v: -4_000 },
+	{ k: "Support & refresher training", v: -6_000 },
+];
+const unitGross = unitEconomics.reduce((a, r) => a + r.v, 0);
+const unitMargin = Math.round((unitGross / unitEconomics[0].v) * 100);
+
+const year1 = [
+	{
+		k: "Founder & developer",
+		note: "Sankalpa Adhikari, NPR 50,000 a month",
+		v: 600_000,
+	},
+	{ k: "Field researcher", note: "NPR 20,000 a month", v: 240_000 },
+	{
+		k: "AI coding agent & dev tooling",
+		note: "One Claude plan at US$20 a month, Google Play US$25 once; GitHub free tier",
+		v: 20 * NPR_PER_USD * 12 + 25 * NPR_PER_USD,
+	},
+	{
+		k: "Infrastructure & SMS",
+		note: "Minimal profile plus pilot SMS",
+		v: 150_000,
+	},
+	{
+		k: "Field pilots & training",
+		note: "Travel, CHC workshops, operator training",
+		v: 600_000,
+	},
+	{ k: "Contingency", note: "About 10%", v: 172_900 },
+];
+const year1Total = year1.reduce((a, r) => a + r.v, 0);
+
+// After year one the team stays the same. Programme CHCs are run and
+// onboarded through local trainers, paid per CHC (NPR).
+const fixedPerYear = 600_000 + 240_000 + 20 * NPR_PER_USD * 12; // developer, researcher, US$20 plan
+const runPerChc = -unitEconomics.slice(1).reduce((a, r) => a + r.v, 0); // hosting + SMS + support
+const onboardingCostPerChc = 15_000;
+const yearCost = (chcs: number, newChcs: number, other: number) =>
+	Math.round(
+		((fixedPerYear +
+			chcs * runPerChc +
+			newChcs * onboardingCostPerChc +
+			other) *
+			1.1) /
+			LAKH,
+	); // +10% contingency, in lakh
+
+// NPR lakh. Revenue = programme plans + onboarding + private CHC plans + marketplace.
+const projection = [
+	{
+		year: "2027",
+		stage: "Pilot",
+		customers: "5 pilot CHCs (free) · 1 programme pilot of 20 CHCs",
+		revenue: 11, // 20 × 30,000 + 20 × 25,000
+		cost: year1Total / LAKH,
+	},
+	{
+		year: "2028",
+		stage: "First province",
+		customers: "150 programme CHCs · 40 private CHCs · 500 free owners",
+		revenue: 81, // 45 + 32.5 onboarding + 3.2 private
+		cost: yearCost(150, 130, 100_000),
+	},
+	{
+		year: "2029",
+		stage: "Scale & marketplace",
+		customers: "450 programme CHCs · 120 private CHCs · 3,000 free owners",
+		revenue: 238, // 135 + 75 onboarding + 9.6 private + 18 marketplace
+		cost: yearCost(450, 300, 300_000),
+	},
+];
+let running = 0;
+const projectionRows = projection.map((r) => {
+	const net = r.revenue - r.cost;
+	running += net;
+	return { ...r, net, cumulative: running };
+});
+const peakNeed = -Math.min(...projectionRows.map((r) => r.cumulative)) * LAKH;
+const breakEven = projectionRows.find((r) => r.net > 0);
+
+// NPR lakh
+const revenueMix2029 = [
+	{ k: "Programme plans & onboarding", v: 210 },
+	{ k: "Marketplace commission", v: 18 },
+	{ k: "Private CHC plans", v: 9.6 },
+];
+const revenueMixMax = Math.max(...revenueMix2029.map((r) => r.v));
+
+// NPR lakh, over 18 months
+const ASK = 24;
+const useOfFunds = [
+	{ k: "Developer & field researcher", v: 12.6 },
+	{ k: "Field pilots & training", v: 6 },
+	{ k: "Contingency", v: 2.56 },
+	{ k: "Infrastructure & SMS", v: 2.3 },
+	{ k: "AI coding agent & dev tooling", v: 0.54 },
+];
+
+const team = [
+	{
+		initials: "SA",
+		name: "Sankalpa Adhikari",
+		role: "Founder · Product & engineering lead",
+		body: "Designed Blueberry CHC's architecture and leads the build end to end: the domain model, the backend, the web console, both Android apps and the pilot partnerships.",
+		tags: [
+			"Architecture",
+			"Django & PostgreSQL",
+			"React & Expo",
+			"Field research",
+		],
+	},
+	{
+		initials: "AI",
+		name: "Claude",
+		role: "AI coding agent · by Anthropic",
+		body: "Pairs on code, tests, reviews and documentation across the backend, console and apps. Every change is reviewed and merged by a person, so a small team ships like a larger one.",
+		tags: ["Code & tests", "Reviews", "Docs", "Human-reviewed"],
+	},
+];
+
+const roadmap = [
+	{
+		when: "Now",
+		title: "Core built",
+		body: "23 backend modules, the web console, the provider app and the farmer app, in Nepali and English. In testing, pre-pilot.",
+	},
+	{
+		when: "Q1 2027",
+		title: "Field discovery & pilot live",
+		body: "Discovery with 3 CHCs, 5 owners and 10 farmers on pricing, payments, phones and signal; then 3–5 CHCs and about 10 owners run every booking, job and bill on the platform, from the spring wheat harvest through the monsoon paddy season.",
+	},
+	{
+		when: "H2 2027",
+		title: "Finance & programmes",
+		body: "Credit notes, receivable ageing, expenses and fuel logs, maintenance plans, subsidy lines and programme claims.",
+	},
+	{
+		when: "2028",
+		title: "Marketplace",
+		body: "Ranked discovery, requests to several providers, waitlists and live tracking. Online payments only where providers ask for them.",
+	},
+];
+
+const ecosystem = [
+	{
+		n: "01",
+		title: "Pilot partners",
+		sub: "Demand & paid cohorts",
+		items: [
+			"[3–5 CHCs in a Tarai paddy district]",
+			"[A women-led cooperative CHC]",
+			"[A private hire business with a mixed fleet]",
+			"[About 10 individual tractor and tiller owners]",
+		],
+	},
+	{
+		n: "02",
+		title: "Government & programmes",
+		sub: "Reporting & reference alignment",
+		items: [
+			"PMAMP project implementation units",
+			"CAIDMP and MoALD's agricultural mechanisation branch",
+			"Provincial ministries and Krishi Gyan Kendras",
+			"Municipalities funding machinery and CHCs",
+		],
+	},
+	{
+		n: "03",
+		title: "Donors & research",
+		sub: "Co-funding & evidence",
+		items: [
+			"FAO TCP and CHC business-development training",
+			"CIMMYT CSISA service-provider programmes",
+			"UN-CSAM regional mechanisation network",
+			"Research partners studying CHC performance",
+		],
+	},
+];
+
+const profiles = [
+	{
+		k: "Minimal",
+		for: "Pilot, one or two districts",
+		spec: "1 VM: 4 vCPU, 8 GB RAM, 100 GB SSD",
+	},
+	{
+		k: "Standard",
+		for: "A province",
+		spec: "3–4 VMs with a database replica and object storage",
+	},
+	{
+		k: "HA",
+		for: "A national operator or hosted service",
+		spec: "Kubernetes with autoscaling and managed PostgreSQL",
+	},
+];
+
+const risks = [
+	{
+		risk: "Pricing is too varied: bargaining, per-trip prices, payment in crop share",
+		answer:
+			"Rule engine plus negotiated prices and custom lines; field discovery before the pilot",
+	},
+	{
+		risk: "Operators don't use the app consistently",
+		answer:
+			"Three-tap job flows, office entry from paper job sheets, operator pay tied to recorded work",
+	},
+	{
+		risk: "Weak signal in the fields",
+		answer:
+			"Small retry-safe requests; work done offline is reported later with real times and reviewed",
+	},
+	{
+		risk: "Disputes over area and hours",
+		answer:
+			"GPS area, meter photos, farmer completion codes and an append-only correction trail",
+	},
+	{
+		risk: "OTP SMS fails or costs too much",
+		answer:
+			"Two SMS providers with failover and long sessions on personal devices",
+	},
+	{
+		risk: "Low farmer app adoption",
+		answer:
+			"Assisted booking, phone and walk-in channels, SMS confirmations, agent network",
+	},
+	{
+		risk: "Payment and data-protection regulation",
+		answer:
+			"Never hold funds without a licensed partner; consent and erasure built for the Privacy Act 2075",
+	},
+];
+---
+
+<PitchLayout
+  title="Blueberry CHC · Investor pitch | blueberrylabs"
+  description="An open-source operating system for agricultural machinery hire in Nepal: fleet, prices, bookings, jobs, usage evidence, bills and programme reports for Custom Hiring Centres."
+  image={coverImg}
+>
+  <!-- COVER ------------------------------------------------------- -->
+  <section
+    id="cover"
+    data-pitch-section
+    data-pitch-index={idx("cover")}
+    data-pitch-title="Blueberry CHC"
+    class="relative min-h-screen overflow-hidden bg-neutral-950 text-white"
+  >
+    <Image
+      src={coverImg}
+      alt="A farmer ploughing a flooded paddy field with a tractor in Chitwan, Nepal"
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-black/55"></div>
+
+    <div
+      class="relative z-10 flex min-h-screen flex-col justify-between gap-12 px-6 pt-32 pb-24 md:px-12"
+    >
+      <div class="space-y-8">
+        <p
+          class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/80 md:text-xs"
+        >
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          Investor pitch · Agricultural machinery hire
+        </p>
+        <h1
+          class="flex flex-col text-5xl font-light leading-none tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl"
+        >
+          <span>Machinery hire,</span>
+          <span class="ml-[8%] md:ml-[12%]">run like</span>
+          <span class="ml-[16%] md:ml-[24%]">a business.</span>
+        </h1>
+        <p class="max-w-xl text-base font-light leading-relaxed md:text-lg">
+          <span class="font-medium">Blueberry CHC</span> is an open-source operating
+          system for Custom Hiring Centres and machinery owners in Nepal: fleet, prices,
+          bookings, jobs, usage evidence, bills and programme reports in one place.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <dl
+          class="grid grid-cols-3 gap-4 font-mono text-[10px] uppercase tracking-widest md:text-xs lg:col-span-5"
+        >
+          <div class="space-y-1">
+            <dt class="text-white/50">Status</dt>
+            <dd>Confidential · Investor deck</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Prepared by</dt>
+            <dd>Sankalpa Adhikari · blueberrylabs</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-white/50">Edition</dt>
+            <dd>v1.0 · December 2026</dd>
+          </div>
+        </dl>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
+          {
+            [
+              { n: "01", t: "Provider console", d: "Bookings, schedule board, billing, reports" },
+              { n: "02", t: "Provider app", d: "Owner and operator modes on low-end Android" },
+              { n: "03", t: "Farmer app", d: "Find a CHC, book, track, pay, review" },
+            ].map((c) => (
+              <div class="rounded-2xl border border-white/15 bg-neutral-950/60 p-4 backdrop-blur-xl">
+                <p class="font-mono text-xs text-white/50">{c.n}</p>
+                <p class="mt-2 font-medium">{c.t}</p>
+                <p class="mt-1 text-xs leading-relaxed text-white/70">{c.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENTS ---------------------------------------------------- -->
+  <PitchSection
+    id="contents"
+    index={idx("contents")}
+    total={TOTAL}
+    eyebrow="Table of contents"
+    title="Contents"
+    lead="How Blueberry CHC turns subsidised machinery into a sustainable, measurable hire business."
+  >
+    <ol class="grid grid-cols-1 gap-x-8 md:grid-cols-2">
+      {
+        contents.map((c) => (
+          <li data-reveal>
+            <a
+              href={c.href}
+              class="group flex items-baseline gap-4 border-t border-black/20 py-4 transition-opacity hover:opacity-100 md:py-5"
+            >
+              <span class="font-mono text-sm text-black/50">{c.n}</span>
+              <span class="flex-1">
+                <span class="block text-lg md:text-xl">{c.title}</span>
+                <span class="block text-sm text-black/60">{c.desc}</span>
+              </span>
+              <Icon
+                name="heroicons:arrow-small-right-20-solid"
+                class="size-5 shrink-0 text-black/40 transition-transform group-hover:translate-x-1 group-hover:text-black"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- OVERVIEW ---------------------------------------------------- -->
+  <PitchSection
+    id="overview"
+    index={idx("overview")}
+    total={TOTAL}
+    eyebrow="Executive summary"
+    title="Overview"
+    lead="An operating system for machinery hire, built for Nepal's fields, phones and programmes."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div
+        class="space-y-5 text-base leading-relaxed text-black/80 md:text-lg lg:col-span-7"
+        data-reveal
+      >
+        <p>
+          Nepal has spent more than a decade funding Custom Hiring Centres. PMAMP
+          alone reports 599 of them, equipped with about NPR 292 crore of
+          machinery<sup class="font-mono text-xs text-black/50"><a href="#source-6">6</a></sup>.
+          Yet the FAO's review finds that many CHCs keep no accounts, let drivers
+          run dispatch, skip maintenance and price below cost, and that almost no
+          data exists on how they perform<sup class="font-mono text-xs text-black/50"><a href="#source-1">1</a></sup>.
+        </p>
+        <p>
+          Blueberry CHC gives a CHC, or a single tractor owner, the daily tools of
+          a real hire business: a fleet register, rate cards, a schedule board,
+          job records with evidence, bills, receipts and dues. Programme reports
+          fall out of that daily work.
+        </p>
+        <p>
+          The marketplace comes second. Discovery and farmer booking are layered
+          on top of data the core already produces, so every listing is backed by
+          a real fleet, a real calendar and a real price.
+        </p>
+      </div>
+
+      <div
+        class="rounded-2xl bg-background p-6 text-foreground md:p-8 lg:col-span-5"
+        data-reveal
+      >
+        <p
+          class="mb-4 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-foreground/60"
+        >
+          System at a glance
+        </p>
+        <dl class="divide-y divide-white/10">
+          {
+            glance.map((g) => (
+              <div class="grid grid-cols-3 gap-4 py-3">
+                <dt class="font-mono text-[10px] uppercase tracking-widest text-primary md:text-xs">
+                  {g.k}
+                </dt>
+                <dd class="col-span-2 text-sm leading-relaxed">{g.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- PROBLEMS ---------------------------------------------------- -->
+  <PitchSection
+    id="problems"
+    index={idx("problems")}
+    total={TOTAL}
+    eyebrow="Why CHCs stall"
+    title="Problems to solve"
+    lead="Subsidies buy the machines. What fails afterwards is management: the FAO's 2021 review of Nepal's CHCs lists the same six problems again and again."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        problems.map((p, i) => (
+          <article
+            class="flex flex-col gap-4 rounded-2xl bg-foreground p-6 text-black"
+            data-reveal
+          >
+            <span class="inline-flex size-10 items-center justify-center rounded-full border border-current text-lg">
+              {i + 1}
+            </span>
+            <h3 class="text-xl font-semibold lg:text-2xl">{p.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70 md:text-base">
+              {p.body}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <figure
+      class="mt-8 rounded-2xl bg-primary p-6 text-black md:p-10"
+      data-reveal
+    >
+      <blockquote class="text-xl leading-snug md:text-3xl">
+        “The key is better data availability and understanding of the issues
+        that CHCs face.”
+      </blockquote>
+      <figcaption
+        class="mt-4 font-mono text-[10px] uppercase tracking-widest text-black/70 md:text-xs"
+      >
+        FAO, Review of and recommendations for CHCs in Nepal, 2021
+        <sup><a href="#source-1">1</a></sup>
+      </figcaption>
+    </figure>
+  </PitchSection>
+
+  <!-- OBJECTIVE --------------------------------------------------- -->
+  <PitchSection
+    id="objective"
+    index={idx("objective")}
+    total={TOTAL}
+    eyebrow="Core mission"
+    title="Project objective"
+    lead="Replace whiteboards, notebooks and memory with records a CHC, its members and its funders can trust."
+  >
+    <p
+      class="mb-12 max-w-5xl text-2xl font-medium leading-snug md:text-4xl lg:text-5xl"
+      data-reveal
+    >
+      Make every subsidised machine in Nepal earn, get serviced on time and show
+      its impact, by giving its owner the tools of a real hire business.
+    </p>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        pillars.map((p) => (
+          <div class="space-y-3 border-t border-black/20 pt-4" data-reveal>
+            <p class="font-mono text-xs uppercase tracking-widest text-black/50">
+              {p.n} · {p.title}
+            </p>
+            <p class="leading-relaxed text-black/80">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- MARKET ------------------------------------------------------ -->
+  <PitchSection
+    id="market"
+    index={idx("market")}
+    total={TOTAL}
+    eyebrow="Market dynamics"
+    title="Nepal is mechanising fast"
+    lead="Farms are getting smaller and labour scarcer, so farmers hire machines rather than buy them. The 2021/22 agriculture census shows how quickly that has happened."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-7">
+        <PitchStat dark value="4.13M" label="Farm holdings" note="2021/22 census" source={[2, 3]} />
+        <PitchStat dark value="0.55 ha" label="Average holding" note="Down from 0.68 ha in 2011/12; parcels average 0.19 ha" source={3} />
+        <PitchStat dark value="117,991" label="Power tillers in operation" note="2021/22 census, as reported" source={4} />
+        <PitchStat dark value="~40%" label="Holdings using tractors" note="About 1.63M holdings, mostly by hiring" source={4} />
+        <PitchStat dark value=">90%" label="Services from informal SMEs" note="Tillage, harvesting and transport by individual providers" source={1} />
+        <PitchStat dark value="NPR 100 crore+" label="Provincial machinery subsidies" note="Up from NPR 25 crore in earlier DoA budgets" source={1} />
+      </div>
+
+      <figure class="lg:col-span-5" data-reveal>
+        <figcaption class="mb-1 text-lg font-medium">
+          Holdings using tractors
+        </figcaption>
+        <p class="mb-6 text-sm text-white/60">
+          Nearly doubled in ten years<sup class="font-mono text-xs"><a href="#source-4">4</a></sup>
+        </p>
+        <div class="space-y-4" role="list">
+          {
+            tractorUse.map((d) => (
+              <div class="group relative" role="listitem">
+                <div class="flex items-center gap-3">
+                  <span class="w-16 shrink-0 font-mono text-xs text-white/60">
+                    {d.label}
+                  </span>
+                  <div class="relative h-10 flex-1 border-l border-white/30">
+                    <div
+                      class="h-full rounded-r-[4px] bg-primary transition-[filter] group-hover:brightness-110"
+                      style={`width: ${(d.value / tractorMax) * 100}%`}
+                    />
+                  </div>
+                  <span class="w-14 shrink-0 text-right font-mono text-sm">
+                    {d.display}
+                  </span>
+                </div>
+                <span class="pointer-events-none absolute -top-8 left-20 z-10 whitespace-nowrap rounded-md bg-white px-2 py-1 text-xs text-black opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                  {d.note}: {d.value.toLocaleString("en-US")} holdings
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <table class="sr-only">
+          <caption>Holdings using tractors by census year</caption>
+          <tr><th>Census</th><th>Holdings</th></tr>
+          {tractorUse.map((d) => <tr><td>{d.label}</td><td>{d.value}</td></tr>)}
+        </table>
+      </figure>
+    </div>
+  </PitchSection>
+
+  <!-- CHCs IN NEPAL ----------------------------------------------- -->
+  <PitchSection
+    id="chcs-in-nepal"
+    index={idx("chcs-in-nepal")}
+    total={TOTAL}
+    eyebrow="Market dynamics"
+    title="CHCs in Nepal"
+    lead="Two decades of public money have built hundreds of CHCs. PMAMP is now the largest single programme establishing them, and provinces are adding their own."
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <figure class="lg:col-span-6" data-reveal>
+        <figcaption class="mb-1 text-lg font-medium">
+          CHCs established under PMAMP
+        </figcaption>
+        <p class="mb-6 text-sm text-black/60">
+          Counts from different reports; definitions may differ between them.
+        </p>
+        <div class="space-y-4" role="list">
+          {
+            chcCounts.map((d) => (
+              <div class="group relative" role="listitem">
+                <div class="flex items-center gap-3">
+                  <span class="w-20 shrink-0 font-mono text-xs text-black/60">
+                    {d.label}
+                  </span>
+                  <div class="relative h-10 flex-1 border-l border-black/30">
+                    <div
+                      class="h-full rounded-r-[4px] bg-background transition-opacity group-hover:opacity-85"
+                      style={`width: ${(d.value / chcMax) * 100}%`}
+                    />
+                  </div>
+                  <span class="w-12 shrink-0 text-right font-mono text-sm">
+                    {d.display}
+                    <sup class="text-[10px] text-black/50">
+                      <a href={`#source-${d.source}`}>{d.source}</a>
+                    </sup>
+                  </span>
+                </div>
+                <span class="pointer-events-none absolute -top-8 left-24 z-10 whitespace-nowrap rounded-md bg-background px-2 py-1 text-xs text-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                  {d.note}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <table class="sr-only">
+          <caption>CHCs established under PMAMP by year</caption>
+          <tr><th>Year</th><th>CHCs</th><th>Source</th></tr>
+          {chcCounts.map((d) => <tr><td>{d.label}</td><td>{d.value}</td><td>{d.note}</td></tr>)}
+        </table>
+
+        <div class="mt-10 grid grid-cols-2 gap-6">
+          <PitchStat value="170" label="Post-harvest centres" note="In 57 districts under PMAMP, 2020" source={1} />
+          <PitchStat value="NPR 292 crore" label="Machinery in PMAMP CHCs" note="June 2024 review (secondary)" source={6} />
+          <PitchStat value="16" label="DoAEngg centres still running" note="After the directorate closed" source={1} />
+          <PitchStat value="NPR 6 crore" label="Koshi Province, 2025" note="For cooperative-run machinery services" source={8} />
+        </div>
+      </figure>
+
+      <ol class="relative lg:col-span-6">
+        {
+          timeline.map((t) => (
+            <li class="grid grid-cols-[6rem_1fr] gap-4 border-t border-black/20 py-4 md:grid-cols-[8rem_1fr]" data-reveal>
+              <span class="font-mono text-xs uppercase tracking-widest text-black/60 md:text-sm">
+                {t.when}
+              </span>
+              <span>
+                <span class="block text-lg font-medium">{t.title}</span>
+                <span class="block text-sm leading-relaxed text-black/70">
+                  {t.body}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+        <li
+          class="border-t border-black/20 pt-4 text-sm text-black/60"
+          data-reveal
+        >
+          Hundreds more smaller farmer-group CHCs have been set up by provincial
+          Krishi Gyan Kendras and municipalities, which now rival PMAMP in
+          machinery subsidy spending<sup class="font-mono text-xs"><a href="#source-1">1</a></sup>.
+          Sources: FAO 2021<sup class="font-mono text-xs"><a href="#source-1">1</a></sup>,
+          Kathmandu Post<sup class="font-mono text-xs"><a href="#source-7">7</a>,<a href="#source-8">8</a></sup>.
+        </li>
+      </ol>
+    </div>
+  </PitchSection>
+
+  <!-- REGIONAL EVIDENCE ------------------------------------------- -->
+  <PitchSection
+    id="evidence"
+    index={idx("evidence")}
+    total={TOTAL}
+    eyebrow="Empirical evidence"
+    title="The region's lesson"
+    lead="India and China built tens of thousands of CHCs. The evidence on how many still work is thin, and where it exists it is sobering."
+  >
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-7">
+        <PitchStat value="40,000+" label="CHCs on India's FARMS app" note="With over 120,000 machines registered at launch" source={9} />
+        <PitchStat value="~22,000" label="CHCs set up in India in 10 years" note="Even at 400 ha a season each, about 9M of 160M ha" source={1} />
+        <PitchStat value="18 of 60" label="Surveyed CHCs not operating" note="Karnataka, three years after set-up (Lokesh et al., 2018)" source={1} />
+        <PitchStat value="95%" label="Of Asia's machinery services" note="Delivered by informal, unregistered providers" source={1} />
+      </div>
+      <div
+        class="flex flex-col justify-between gap-6 rounded-2xl bg-background p-6 text-foreground md:p-8 lg:col-span-5"
+        data-reveal
+      >
+        <p
+          class="font-mono text-xs uppercase tracking-widest text-foreground/60"
+        >
+          Key insight
+        </p>
+        <p class="text-2xl leading-snug md:text-3xl">
+          Subsidies build the shed. <span class="text-primary"
+            >Records keep it running.</span
+          >
+        </p>
+        <p class="text-sm leading-relaxed text-foreground/70">
+          The FAO finds NGO- and private-run CHCs outperform subsidy-formed
+          cooperatives, and that sustainable CHCs share a paid manager, basic
+          bookkeeping and someone accountable for servicing. Software can make
+          all three the default.
+        </p>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- TARGET AUDIENCE --------------------------------------------- -->
+  <PitchSection
+    id="audience"
+    index={idx("audience")}
+    total={TOTAL}
+    eyebrow="Customer segments"
+    title="Target audience"
+    lead="One provider model serves every shape of hire business, while farmers and funders get the visibility they lack today."
+  >
+    <ol>
+      {
+        segments.map((s, i) => (
+          <li
+            class="grid grid-cols-[3rem_1fr] gap-4 border-t border-black/20 py-5 last:border-b md:grid-cols-[4rem_20rem_1fr] md:items-baseline md:gap-8"
+            data-reveal
+          >
+            <span class="font-mono text-sm text-black/50">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span class="text-xl md:text-2xl">{s.title}</span>
+            <span class="col-start-2 text-sm leading-relaxed text-black/70 md:col-start-3 md:text-base">
+              {s.body}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- SOLUTION ---------------------------------------------------- -->
+  <PitchSection
+    id="solution"
+    index={idx("solution")}
+    total={TOTAL}
+    eyebrow="Product architecture"
+    title="Proposed solution"
+    lead="One operational core with three clients. Farmers buy outcomes ('till 3 kattha'); machines, implements and operators are the resources a provider allocates to deliver them."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {
+        clients.map((c, i) => (
+          <article
+            class="rounded-2xl border border-white/15 bg-neutral-950/60 p-6"
+            data-reveal
+          >
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-wider text-black">
+                {c.tag}
+              </span>
+              <span class="font-mono text-xs text-white/50">
+                0{i + 1} / 03
+              </span>
+            </div>
+            <h3 class="mt-4 text-2xl">{c.title}</h3>
+            <ul class="mt-4 space-y-2">
+              {c.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-white/80">
+                  <Icon
+                    name="heroicons:check-circle-20-solid"
+                    class="mt-0.5 size-4 shrink-0 text-primary"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        guarantees.map((g) => (
+          <div class="space-y-2 border-t border-white/15 pt-4" data-reveal>
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {g.k}
+            </p>
+            <p class="text-sm leading-relaxed text-white/70">{g.v}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-10 grid grid-cols-1 gap-6 rounded-2xl bg-primary p-6 text-black md:grid-cols-12 md:p-8"
+      data-reveal
+    >
+      <div class="space-y-2 md:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-black/60">
+          Payments · cash first
+        </p>
+        <p class="text-2xl leading-snug md:text-3xl">
+          Built for cash. Online payment when it's asked for.
+        </p>
+      </div>
+      <div class="space-y-3 text-sm leading-relaxed text-black/80 md:col-span-7 md:text-base">
+        <p>
+          Most hire customers in Nepal pay in cash, often on credit until
+          harvest. From day one the platform records cash, wallet and bank
+          receipts, partial payments, dues and the cash each operator collects,
+          and texts the farmer a receipt.
+        </p>
+        <p>
+          Online payment through Khalti, eSewa or ConnectIPS is added per
+          requirement, when a provider or programme asks for it. Providers
+          collect the money themselves, so the platform never holds farmers'
+          funds.
+        </p>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- FAO → RESPONSE ---------------------------------------------- -->
+  <PitchSection
+    id="fit"
+    index={idx("fit")}
+    total={TOTAL}
+    eyebrow="Problem–solution fit"
+    title="From FAO findings to features"
+    lead="Each problem the FAO review records has a matching default in the product."
+  >
+    <div class="overflow-hidden rounded-2xl border border-black/10">
+      <div
+        class="hidden grid-cols-2 bg-background px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground md:grid"
+      >
+        <span>FAO finding</span>
+        <span>What Blueberry CHC does</span>
+      </div>
+      {
+        faoMap.map((r) => (
+          <div
+            class="grid grid-cols-1 gap-2 border-t border-black/10 px-6 py-5 first-of-type:border-t-0 md:grid-cols-2 md:gap-8"
+            data-reveal
+          >
+            <p class="text-lg">{r.problem}</p>
+            <p class="flex items-start gap-2 text-sm leading-relaxed text-black/70 md:text-base">
+              <Icon
+                name="heroicons:arrow-long-right-20-solid"
+                class="mt-1 size-4 shrink-0 text-black/40"
+              />
+              <span>{r.answer}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- PROCESS ----------------------------------------------------- -->
+  <PitchSection
+    id="process"
+    index={idx("process")}
+    total={TOTAL}
+    eyebrow="End-to-end workflow"
+    title="Process"
+    lead="Six steps from a farmer's phone call to a paid bill. Commercial objects stay separate: request, booking, allocation, work order, usage, invoice and payment each keep their own history."
+  >
+    <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        steps.map((s) => (
+          <li
+            class="group flex flex-col gap-3 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-foreground"
+            data-reveal
+          >
+            <span class="font-mono text-4xl font-medium tracking-tight text-black/20 transition-colors group-hover:text-black">
+              {s.n}
+            </span>
+            <h3 class="text-xl font-semibold">{s.title}</h3>
+            <p class="text-sm leading-relaxed text-black/70">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- DELIVERABLES ---------------------------------------- -->
+  <PitchSection
+    id="deliverables"
+    index={idx("deliverables")}
+    total={TOTAL}
+    eyebrow="What we ship"
+    title="Deliverables"
+    lead="The core is built and in testing ahead of the pilot: one backend, one generated API client and three apps."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <div
+          class="flex items-center gap-2 border-b border-black/10 pb-3"
+        >
+          <span class="inline-block size-2 animate-pulse rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider">
+            Built today · {builtModules.length} modules
+          </span>
+        </div>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {
+            builtModules.map((m) => (
+              <li class="rounded-full border border-black/15 px-3 py-1 text-xs">
+                {m}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-sm leading-relaxed text-black/70">
+          Django and PostgreSQL/PostGIS backend, React web console and two Expo
+          Android apps sharing one generated API client and one set of Nepali and
+          English translations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-7">
+        <PitchStat value={String(builtModules.length)} label="Backend modules" note="Each a bounded context with its own public interface" />
+        <PitchStat value="3" label="Client apps" note="Web console, provider app, farmer app" />
+        <PitchStat value="2" label="Languages at launch" note="Nepali and English, with Bikram Sambat dates" />
+        <PitchStat value="1 VM" label="Minimal install" note="4 vCPU, 8 GB: enough for a one- or two-district pilot" />
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- BUSINESS MODEL -------------------------------------------------- -->
+  <PitchSection
+    id="business-model"
+    index={idx("business-model")}
+    total={TOTAL}
+    eyebrow="How we charge, and whom"
+    title="Business model"
+    lead="Farmers never pay. Whoever owns or funds the machine pays a small share of the value its records protect. The code stays open; we sell hosting, onboarding and support. Prices are proposals to test in field discovery."
+  >
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        plans.map((p) => (
+          <article
+            class:list={[
+              "flex flex-col gap-3 rounded-2xl p-6 text-black",
+              p.highlight ? "bg-primary" : "bg-foreground",
+            ]}
+            data-reveal
+          >
+            <p class="font-mono text-xs uppercase tracking-widest text-black/60">
+              {p.tag}
+            </p>
+            <p class="font-mono text-3xl font-medium tracking-tight">
+              {p.value}
+            </p>
+            <p class="text-sm font-medium">{p.unit}</p>
+            <p class="border-t border-black/10 pt-3 font-mono text-[10px] uppercase tracking-widest text-black/60">
+              Paid by · {p.who}
+            </p>
+            <p class="text-sm leading-relaxed text-black/70">{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        valueCases.map((v) => (
+          <div class="space-y-2 border-t border-black/20 pt-4" data-reveal>
+            <p class="font-mono text-xs uppercase tracking-widest text-black/50">
+              {v.k}
+            </p>
+            <p class="leading-relaxed text-black/80">{v.v}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p
+      class="mt-8 rounded-2xl bg-background px-6 py-4 text-xs uppercase tracking-wide text-foreground md:text-sm"
+      data-reveal
+    >
+      <span class="text-primary">Distribution multipliers</span> · PMAMP
+      units (one unit → dozens of CHCs) · Provincial ministries & Krishi Gyan
+      Kendras · Machinery dealers · Cooperative federations · FAO & CIMMYT
+      training programmes
+    </p>
+  </PitchSection>
+
+  <!-- INFRASTRUCTURE COSTS -------------------------------------------- -->
+  <PitchSection
+    id="infrastructure"
+    index={idx("infrastructure")}
+    total={TOTAL}
+    eyebrow="Cost of infrastructure"
+    title="Cheap to run, by design"
+    lead="One codebase on PostgreSQL: no message broker, no paid identity service and no per-request map fees. The whole pilot runs on one virtual machine; SMS is the largest variable cost."
+    tone="dark"
+  >
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="mb-4 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-white/60">
+          Hosting by deployment profile
+        </p>
+        <div class="divide-y divide-white/10">
+          {
+            infraProfiles.map((p) => (
+              <div class="grid grid-cols-1 gap-2 py-4 md:grid-cols-[7rem_1fr_9rem] md:gap-6">
+                <p class="text-2xl text-primary">{p.k}</p>
+                <div>
+                  <p class="text-sm">{p.serves}</p>
+                  <p class="mt-1 font-mono text-xs text-white/50">{p.items}</p>
+                </div>
+                <div class="md:text-right">
+                  <p class="font-mono text-lg">{npr(p.month)}</p>
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-white/50">
+                    a month · {p.perProvider} / provider
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-white/50">
+          Cloud VM prices from Hetzner's 2026 list (about €16–20 a month for 4
+          vCPU / 8 GB<sup class="font-mono"><a href="#source-10">10</a></sup>)
+          at €1 ≈ NPR 160, with headroom. A Nepali data centre, for data
+          residency, may cost 1.5–2× more.
+        </p>
+      </div>
+
+      <div class="space-y-6 lg:col-span-5">
+        <dl class="divide-y divide-white/10 rounded-2xl border border-white/15 bg-neutral-950/60 p-6" data-reveal>
+          <p class="pb-3 font-mono text-xs uppercase tracking-widest text-white/60">
+            Variable & one-time costs
+          </p>
+          {
+            variableCosts.map((c) => (
+              <div class="grid grid-cols-[8rem_1fr] gap-4 py-3">
+                <dt class="font-mono text-[10px] uppercase tracking-widest text-white/60 md:text-xs">
+                  {c.k}
+                </dt>
+                <dd>
+                  <span class="font-mono text-lg">
+                    {c.v}
+                    {c.source && (
+                      <sup class="text-[10px] text-white/50">
+                        <a href={`#source-${c.source}`}>{c.source}</a>
+                      </sup>
+                    )}
+                  </span>
+                  <span class="block text-xs leading-relaxed text-white/60">
+                    {c.note}
+                  </span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="rounded-2xl bg-primary p-6 text-black" data-reveal>
+          <p class="pb-3 font-mono text-xs uppercase tracking-widest text-black/60">
+            Unit economics · one programme CHC, one year
+          </p>
+          <dl class="divide-y divide-black/10">
+            {
+              unitEconomics.map((r) => (
+                <div class="flex items-baseline justify-between gap-4 py-2 text-sm">
+                  <dt>{r.k}</dt>
+                  <dd class="font-mono">
+                    {r.v < 0 ? "−" : ""}
+                    {npr(Math.abs(r.v))}
+                  </dd>
+                </div>
+              ))
+            }
+            <div class="flex items-baseline justify-between gap-4 pt-3">
+              <dt class="font-semibold">Gross profit</dt>
+              <dd class="font-mono text-xl font-medium">
+                {npr(unitGross)} · {unitMargin}%
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- FINANCIAL PLAN ---------------------------------------------------- -->
+  <PitchSection
+    id="financials"
+    index={idx("financials")}
+    total={TOTAL}
+    eyebrow="Financial plan"
+    title="Financial plan"
+    lead="A lean team working with an AI coding agent, pilot first, then one province at a time. Under the base scenario the business reaches annual break-even in its second year."
+  >
+    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      <PitchStat value={npr(year1Total)} label="Year-one budget" note={`≈ ${usdK(year1Total)} for 2027`} />
+      <PitchStat value={npr(peakNeed)} label="Peak funding need" note={`Cumulative burn, reached in ${projectionRows.find((r) => r.cumulative * LAKH === -peakNeed)?.year}`} />
+      <PitchStat value={breakEven?.year ?? "—"} label="Annual break-even" note={`Base scenario: ${breakEven?.customers.split(" · ")[0]}`} />
+      <PitchStat value={`${unitMargin}%`} label="Gross margin" note="Programme plan, after hosting, SMS and support" />
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="mb-2 text-lg font-medium">Year-one budget (2027)</p>
+        <div class="overflow-hidden rounded-2xl border border-black/10">
+          {
+            year1.map((r) => (
+              <div class="flex items-baseline justify-between gap-4 border-t border-black/10 px-5 py-3 first:border-t-0">
+                <div>
+                  <p class="text-sm font-medium">{r.k}</p>
+                  <p class="text-xs text-black/60">{r.note}</p>
+                </div>
+                <p class="shrink-0 font-mono text-sm">{npr(r.v)}</p>
+              </div>
+            ))
+          }
+          <div class="flex items-baseline justify-between gap-4 bg-background px-5 py-3 text-foreground">
+            <p class="text-sm font-semibold uppercase tracking-wide">Total</p>
+            <p class="font-mono">{npr(year1Total)}</p>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-black/50">
+          The founder takes a salary well below the Kathmandu rate for a software engineer<sup class="font-mono"><a href="#source-12">12</a></sup>.
+        </p>
+      </div>
+
+      <figure class="lg:col-span-5" data-reveal>
+        <figcaption class="mb-1 text-lg font-medium">
+          Use of funds · {npr(ASK * LAKH)}
+        </figcaption>
+        <p class="mb-6 text-sm text-black/60">
+          Over 18 months: the pilot and the first province.
+        </p>
+        <div class="space-y-3">
+          {
+            useOfFunds.map((u) => (
+              <div>
+                <div class="mb-1 flex items-baseline justify-between gap-4 text-sm">
+                  <span>{u.k}</span>
+                  <span class="font-mono text-black/70">
+                    {npr(u.v * LAKH)} · {Math.round((u.v / ASK) * 100)}%
+                  </span>
+                </div>
+                <div class="h-2 w-full border-l border-black/30">
+                  <div
+                    class="h-full rounded-r-[4px] bg-background"
+                    style={`width: ${(u.v / ASK) * 100}%`}
+                  />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </figure>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="overflow-x-auto lg:col-span-8" data-reveal>
+        <p class="mb-2 text-lg font-medium">Three-year projection · NPR lakh</p>
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr class="bg-background font-mono text-[10px] uppercase tracking-widest text-foreground md:text-xs">
+              <th class="rounded-l-xl px-4 py-3 font-normal">Year</th>
+              <th class="px-4 py-3 font-normal">Customers</th>
+              <th class="px-4 py-3 text-right font-normal">Revenue</th>
+              <th class="px-4 py-3 text-right font-normal">Costs</th>
+              <th class="px-4 py-3 text-right font-normal">Net</th>
+              <th class="rounded-r-xl px-4 py-3 text-right font-normal">Cumulative</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              projectionRows.map((r) => (
+                <tr class="border-b border-black/10 align-top">
+                  <td class="px-4 py-4">
+                    <span class="block font-mono">{r.year}</span>
+                    <span class="block text-xs text-black/60">{r.stage}</span>
+                  </td>
+                  <td class="px-4 py-4 text-black/70">{r.customers}</td>
+                  <td class="px-4 py-4 text-right font-mono">{fmtUnit(r.revenue)}</td>
+                  <td class="px-4 py-4 text-right font-mono">{fmtUnit(r.cost)}</td>
+                  <td class="px-4 py-4 text-right font-mono font-medium">
+                    {r.net < 0 ? "−" : "+"}
+                    {fmtUnit(Math.abs(r.net))}
+                  </td>
+                  <td class="px-4 py-4 text-right font-mono text-black/60">
+                    {r.cumulative < 0 ? "−" : "+"}
+                    {fmtUnit(Math.abs(r.cumulative))}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="lg:col-span-4" data-reveal>
+        <figcaption class="mb-1 text-lg font-medium">
+          Where 2029 revenue comes from
+        </figcaption>
+        <p class="mb-6 text-sm text-black/60">NPR lakh, base scenario</p>
+        <div class="space-y-3">
+          {
+            revenueMix2029.map((r) => (
+              <div>
+                <div class="mb-1 flex items-baseline justify-between gap-4 text-sm">
+                  <span>{r.k}</span>
+                  <span class="font-mono text-black/70">{fmtUnit(r.v)}</span>
+                </div>
+                <div class="h-2 w-full border-l border-black/30">
+                  <div
+                    class="h-full rounded-r-[4px] bg-background"
+                    style={`width: ${(r.v / revenueMixMax) * 100}%`}
+                  />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </figure>
+    </div>
+
+    <p class="mt-8 text-xs leading-relaxed text-black/50" data-reveal>
+      Assumptions: prices exclude VAT; US$1 ≈ NPR 140; a programme CHC runs
+      about 800 jobs a year; pilot CHCs are free in 2027; the team stays at one
+      developer and one field researcher; programme CHCs are supported and onboarded
+      through local trainers paid per CHC; owners are free and buy SMS at cost;
+      salaries exclude SSF; no legal, compliance or online-payment integration costs are budgeted yet, since payments are added per requirement. Donor or programme co-funding of the pilot
+      would reduce the funding need. All figures are a planning scenario, not a
+      forecast.
+    </p>
+  </PitchSection>
+
+  <!-- ROADMAP ----------------------------------------------------- -->
+  <PitchSection
+    id="roadmap"
+    index={idx("roadmap")}
+    total={TOTAL}
+    eyebrow="Execution roadmap"
+    title="Vision"
+    lead="Sequenced by the farming calendar: discovery and the pilot both happen in Q1 2027, so the pilot is live for the spring wheat harvest and proven before the monsoon paddy peak."
+    tone="dark"
+  >
+    <ol class="grid grid-cols-1 gap-4 md:grid-cols-4">
+      {
+        roadmap.map((r, i) => (
+          <li class="relative space-y-3 border-t-2 border-white/15 pt-4" data-reveal>
+            <span
+              class:list={[
+                "absolute -top-[7px] left-0 size-3 rounded-full",
+                i === 0 ? "bg-primary" : "bg-white/40",
+              ]}
+            />
+            <p class="font-mono text-xs uppercase tracking-widest text-primary">
+              {r.when}
+            </p>
+            <h3 class="text-xl">{r.title}</h3>
+            <p class="text-sm leading-relaxed text-white/70">{r.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PitchSection>
+
+  <!-- ECOSYSTEM --------------------------------------------------- -->
+  <PitchSection
+    id="ecosystem"
+    index={idx("ecosystem")}
+    total={TOTAL}
+    eyebrow="Go-to-market & alignment"
+    title="Ecosystem & partnerships"
+    lead="Three groups launch the pilot and carry adoption across districts."
+  >
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {
+        ecosystem.map((e) => (
+          <article class="rounded-2xl border border-black/10 p-6" data-reveal>
+            <p class="font-mono text-xs text-black/50">{e.n}</p>
+            <h3 class="mt-2 text-2xl">{e.title}</h3>
+            <p class="mt-1 font-mono text-[10px] uppercase tracking-widest text-black/60 md:text-xs">
+              {e.sub}
+            </p>
+            <ul class="mt-4 divide-y divide-black/10">
+              {e.items.map((item) => (
+                <li class="py-2 text-sm text-black/80">{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- OPEN SOURCE ------------------------------------------------- -->
+  <PitchSection
+    id="open-source"
+    index={idx("open-source")}
+    total={TOTAL}
+    eyebrow="Licensing & data sovereignty"
+    title="Open source & data governance"
+    lead="A ministry, a province or an NGO can run its own instance, keep its data in-country and never be locked in."
+  >
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div class="space-y-4" data-reveal>
+        {
+          [
+            { k: "Server & console", v: "AGPL-3.0: anyone hosting a modified version must publish it, so improvements flow back." },
+            { k: "Mobile apps & SDKs", v: "Apache-2.0: compatible with app stores and free to embed." },
+            { k: "Documentation", v: "CC BY 4.0." },
+            { k: "Contributions", v: "DCO sign-off, no CLA: nobody can take the project closed." },
+            { k: "Privacy", v: "Data minimisation, consent records, export and erasure, designed for Nepal's Privacy Act 2075." },
+          ].map((l) => (
+            <div class="grid grid-cols-3 gap-4 border-t border-black/20 pt-3">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-black/60 md:text-xs">
+                {l.k}
+              </span>
+              <span class="col-span-2 text-sm leading-relaxed">{l.v}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="rounded-2xl bg-background p-6 text-foreground md:p-8" data-reveal>
+        <p class="mb-4 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-widest text-foreground/60">
+          Self-hosting profiles
+        </p>
+        <dl class="divide-y divide-white/10">
+          {
+            profiles.map((p) => (
+              <div class="grid grid-cols-3 gap-4 py-4">
+                <dt class="text-xl text-primary">{p.k}</dt>
+                <dd class="col-span-2 space-y-1">
+                  <span class="block text-sm">{p.for}</span>
+                  <span class="block font-mono text-xs text-foreground/60">
+                    {p.spec}
+                  </span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </PitchSection>
+
+  <!-- TEAM ------------------------------------------------------------ -->
+  <PitchSection
+    id="team"
+    index={idx("team")}
+    total={TOTAL}
+    eyebrow="The people behind it"
+    title="Team"
+    lead="A small team that ships like a larger one: a founder who knows the domain, an AI coding agent that never tires of tests, and room for the people who will take it into the field."
+  >
+    <PitchTeam
+      members={team}
+      openBody="If idle machines, unbilled hours and farmers waiting for a harvester sound like a problem worth your time, we'd like to hear from you, whether you know CHCs, farm machinery, Android or the people who fund them."
+    />
+  </PitchSection>
+
+  <!-- RISKS ------------------------------------------------------- -->
+  <PitchSection
+    id="risks"
+    index={idx("risks")}
+    total={TOTAL}
+    eyebrow="Risk register"
+    title="Risks & mitigations"
+    lead="The riskiest unknowns are pricing variety, operator adoption and patchy signal. Field discovery exists to test them before the pilot scales."
+  >
+    <div class="overflow-hidden rounded-2xl border border-black/10">
+      <div
+        class="hidden grid-cols-2 bg-background px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground md:grid"
+      >
+        <span>Risk / open unknown</span>
+        <span>How Blueberry CHC handles it</span>
+      </div>
+      {
+        risks.map((r) => (
+          <div
+            class="grid grid-cols-1 gap-2 border-t border-black/10 px-6 py-4 first-of-type:border-t-0 md:grid-cols-2 md:gap-8"
+            data-reveal
+          >
+            <p class="font-medium">{r.risk}</p>
+            <p class="text-sm leading-relaxed text-black/70">{r.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </PitchSection>
+
+  <!-- THE ASK ----------------------------------------------------- -->
+  <section
+    id="ask"
+    data-pitch-section
+    data-pitch-index={idx("ask")}
+    data-pitch-title="The ask"
+    class="relative mx-4 mt-24 scroll-mt-24 overflow-hidden rounded-2xl bg-neutral-950 text-white"
+  >
+    <Image
+      src={askImg}
+      alt="A small combine harvester unloading grain in a harvested field"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 flex min-h-[80vh] flex-col justify-between gap-12 p-6 md:p-12">
+      <div
+        class="flex items-center justify-between border-t border-white/15 pt-4 font-mono text-[10px] uppercase tracking-widest text-white/70 md:text-xs"
+      >
+        <span class="inline-flex items-center gap-2">
+          <span class="inline-block size-2 rounded-full bg-primary"></span>
+          The ask · Seed / Phase 1 financing
+        </span>
+        <span>{idx("ask")} / {TOTAL}</span>
+      </div>
+
+      <div class="space-y-8" data-reveal>
+        <h2
+          class="text-6xl font-light leading-none tracking-tighter md:text-8xl lg:text-9xl"
+        >
+          Thank you.
+        </h2>
+        <p class="max-w-3xl text-lg font-light leading-relaxed md:text-2xl">
+          Raising <span class="font-medium text-primary"
+            >{usdK(ASK * LAKH)} (≈ {npr(ASK * LAKH)})</span
+          > over 18 months to take Blueberry CHC from built to proven: field
+          discovery and a live pilot in Q1 2027, a first province in 2028, reaching annual break-even in {breakEven?.year}.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <p class="max-w-md text-sm leading-relaxed text-white/80">
+          One record serves the owner, the operator, the farmer and the funder:
+          the machine earns, gets serviced and shows its impact.
+        </p>
+        <a
+          href="/contacts"
+          class="group inline-flex w-fit items-center gap-3 rounded-full bg-primary py-1.5 pr-1.5 pl-5 text-base text-black transition-all hover:brightness-110"
+        >
+          <span>Talk to blueberrylabs</span>
+          <span
+            class="flex size-8 items-center justify-center rounded-full bg-white text-black transition-transform group-hover:translate-x-0.5"
+          >
+            <Icon class="size-5" name="heroicons:arrow-up-right-20-solid" />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES ----------------------------------------------------------- -->
+  <section id="sources" class="mt-16 px-4">
+    <div class="space-y-2 border-t border-black/10 pt-4">
+      <h2 class="font-mono text-xs uppercase tracking-widest text-black/60">
+        Sources
+      </h2>
+      <ol class="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
+        {
+          sources.map((s) => (
+            <li id={`source-${s.n}`} class="flex scroll-mt-24 gap-3 text-xs leading-relaxed text-black/70">
+              <span class="font-mono text-black/50">{s.n}</span>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-black hover:underline"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="pt-2 text-xs text-black/50">
+        Census figures 2–4 are taken from the NSO report and press coverage of it.
+        The June 2024 PMAMP count (6) comes from a secondary source and should be
+        checked against the PMAMP review before external use. Product scope and
+        roadmap follow the Blueberry CHC architecture & technology strategy
+        (November 2026).
+      </p>
+      <PitchPhotoCredits credits={photoCredits} />
+    </div>
+  </section>
+</PitchLayout>

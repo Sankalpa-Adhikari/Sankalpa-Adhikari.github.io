@@ -1,0 +1,60 @@
+---
+/**
+ * Layout for product pitch pages: the normal site chrome plus the
+ * floating section counter and a light fade-up on [data-reveal] items.
+ */
+import PitchProgress from "@/components/pitch/pitch-progress.astro";
+import PageLayout from "@/layout/PageLayout.astro";
+
+interface Props {
+	title: string;
+	description: string;
+	image?: ImageMetadata;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  image={image}
+  dataPagefindIgnore="all"
+>
+  <main class="pb-16">
+    <slot />
+  </main>
+  <PitchProgress />
+</PageLayout>
+
+<script>
+  import { gsap, ScrollTrigger } from "@/utils/gsap-init";
+
+  let ctx: gsap.Context | undefined;
+
+  function initReveal() {
+    ctx?.revert();
+    const items = gsap.utils.toArray<HTMLElement>("[data-reveal]");
+    if (items.length === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    ctx = gsap.context(() => {
+      gsap.set(items, { opacity: 0, y: 32 });
+      ScrollTrigger.batch(items, {
+        start: "top 90%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.06,
+            ease: "power3.out",
+          }),
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initReveal);
+  document.addEventListener("astro:before-swap", () => ctx?.revert());
+</script>
