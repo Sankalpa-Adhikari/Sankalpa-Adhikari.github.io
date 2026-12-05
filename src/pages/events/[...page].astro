@@ -22,7 +22,7 @@ const { page } = Astro.props;
 
 <PageLayout
   title="blueberrylabs | Events"
-  description={"Description"}
+  description="Upcoming events, workshops and demos from Blueberry Labs."
   dataPagefindIgnore="all"
 >
   <section class="w-full overflow-hidden px-4 mt-28">
@@ -32,7 +32,7 @@ const { page } = Astro.props;
         <p
           class="text-sm md:text-base text-black/80 lg:max-w-lg normal-case leading-relaxed"
         >
-          Insights, experiments, and ongoing thoughts from our research process.
+          Workshops, demos and talks from Blueberry Labs.
         </p>
       </div>
     </div>
@@ -41,6 +41,17 @@ const { page } = Astro.props;
         page.data.map((item) => (
           <Events event={{ ...item.data, href: `/events/${item.id}` }} />
         ))
+      }
+      {
+        page.data.length === 0 && (
+          <p class="border-t border-black/20 py-12 text-sm text-black/60 md:text-base">
+            No upcoming events right now. Check back soon, or{" "}
+            <a href="/contacts" class="border-b border-black/30 hover:border-black">
+              get in touch
+            </a>{" "}
+            to hear about the next one.
+          </p>
+        )
       }
     </div>
   </section>

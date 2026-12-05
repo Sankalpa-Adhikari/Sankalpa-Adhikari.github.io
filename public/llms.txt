@@ -1,0 +1,21 @@
+# Blueberry Labs
+
+> Blueberry Labs builds open-source software and applied research for Nepal's farms, cooperatives and agri-businesses. Office: Butwal, Rupandehi, Lumbini Province, Nepal.
+
+## Products
+
+- [Blueberry CHC](/products/blueberry-chc): an open-source operating system for Custom Hiring Centres and machinery owners: bookings, scheduling, billing and maintenance, with web, provider and farmer apps.
+- [INATrace](/products/inatrace): open-source traceability from farm plot to buyer, with order placement and EUDR due diligence. Blueberry Labs contributes to INATrace V3 in the Linux Foundation's AgStack community.
+- [AgCom](/products/agcom): compliance for Nepal's agricultural trade: dated rules by HS code, renewals on the Bikram Sambat calendar, NepalGAP and pre-validated export dossiers.
+
+## Research and writing
+
+- [Publications](/publications): papers co-authored by the team.
+- [Case studies](/case-studies): how the products work in practice.
+- [Field notes](/field-notes): short updates from field work and development.
+
+## Company
+
+- [Careers](/careers)
+- [Contact](/contacts)
+- [Photo credits](/credits)

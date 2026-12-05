@@ -34,6 +34,12 @@ import { Icon } from "astro-icon/components";
         class="w-full h-full border-0"
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
         allowfullscreen></iframe>
+      <img
+        id="dialog-image"
+        src=""
+        alt=""
+        class="hidden w-full h-full object-cover"
+      />
     </div>
 
     <div
@@ -54,6 +60,14 @@ import { Icon } from "astro-icon/components";
           class="text-sm text-background/70 normal-case leading-relaxed md:pt-8"
         >
         </p>
+        <a
+          id="dialog-link"
+          href="#"
+          class="hidden w-fit items-center gap-2 border-b border-black/30 pb-0.5 text-sm font-medium hover:border-black transition-colors"
+        >
+          <span id="dialog-link-label">Read more</span>
+          <Icon name="heroicons:arrow-up-right-20-solid" class="size-3.5" />
+        </a>
       </div>
     </div>
   </div>

@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import PageLayout from "@/layout/PageLayout.astro";
+
+const products = (await getCollection("products")).sort((a, b) =>
+  a.data.index.localeCompare(b.data.index, undefined, { numeric: true }),
+);
+const total = String(products.length).padStart(2, "0");
+---
+
+<PageLayout
+  title="Products | blueberrylabs"
+  description="Open-source software from blueberrylabs for Nepal's farms, cooperatives and agri-businesses: machinery hire, traceability and trade compliance."
+  dataPagefindIgnore="all"
+>
+  <section class="mt-28 w-full px-4">
+    <div class="mb-8 space-y-1">
+      <h1 class="text-4xl capitalize tracking-wide md:text-6xl lg:text-7xl">
+        Products
+      </h1>
+      <p
+        class="text-sm leading-relaxed text-black/80 md:text-base lg:max-w-lg"
+      >
+        Open-source software for Nepal's farms, cooperatives and
+        agri-businesses: from hiring a tractor to tracing a harvest and clearing
+        it at the border.
+      </p>
+    </div>
+
+    <ul class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {
+        products.map(({ id, data }) => (
+          <li>
+            <a
+              href={`/products/${id}`}
+              class="group relative block h-[32rem] overflow-hidden rounded-2xl bg-neutral-900 text-white"
+            >
+              <Image
+                src={data.media[0]}
+                alt=""
+                width={1200}
+                height={800}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-black/50" />
+
+              <div class="relative z-10 flex h-full flex-col justify-between p-6">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-white/70">
+                    {data.index} / {total}
+                  </span>
+                  <span class="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-wider text-black">
+                    {data.tag}
+                  </span>
+                </div>
+
+                <div class="space-y-4">
+                  <h2 class="text-3xl font-medium tracking-tight md:text-4xl">
+                    {data.name}
+                  </h2>
+                  <p class="text-sm leading-relaxed text-white/80">
+                    {data.title}
+                  </p>
+                  <div class="grid grid-cols-2 gap-3">
+                    {data.stats.slice(0, 2).map((s) => (
+                      <div class="rounded-lg border border-white/5 bg-white/5 p-2.5">
+                        <span class="block text-[10px] font-medium uppercase tracking-wider text-white/50">
+                          {s.label}
+                        </span>
+                        <span class="mt-0.5 block text-sm font-semibold">
+                          {s.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 py-1.5 pr-1.5 pl-5 text-sm backdrop-blur-md transition-all group-hover:bg-white group-hover:text-black">
+                    <span>Explore {data.name}</span>
+                    <span class="flex size-8 items-center justify-center rounded-full bg-white text-black transition-colors group-hover:bg-black group-hover:text-white">
+                      <Icon
+                        class="size-5"
+                        name="heroicons:arrow-small-right-20-solid"
+                      />
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</PageLayout>

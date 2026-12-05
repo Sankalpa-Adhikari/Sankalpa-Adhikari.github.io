@@ -23,7 +23,7 @@ const { page } = Astro.props;
 
 <PageLayout
   title="blueberrylabs | Field Notes"
-  description={"Description"}
+  description="Short notes from Blueberry Labs' field work and product development."
   dataPagefindIgnore="all"
 >
   <field-notes-grid>
@@ -56,6 +56,9 @@ const { page } = Astro.props;
                 data-date={slide.date}
                 data-desc={slide.desc}
                 data-embed={slide.embedUrl}
+                data-image={slide.image.src}
+                data-link={slide.link}
+                data-link-label={slide.linkLabel}
                 class="w-full group relative flex flex-col gap-4 cursor-pointer select-none"
               >
                 <div class="relative w-full aspect-4/5 overflow-hidden rounded-md bg-background/5 transition-transform duration-500 ease-out group-hover:scale-[0.97]">
@@ -70,7 +73,10 @@ const { page } = Astro.props;
                   />
 
                   <div class="absolute bottom-4 left-4 flex size-8 items-center justify-center rounded-full bg-background/40 text-white transition-colors duration-300 group-hover:bg-primary group-hover:text-black z-10 shadow-sm pointer-events-none">
-                    <Icon name="heroicons:play-solid" class="size-4 ml-1" />
+                    <Icon
+                  name={slide.embedUrl ? "heroicons:play-solid" : "heroicons:document-text-solid"}
+                  class:list={["size-4", slide.embedUrl && "ml-1"]}
+                />
                   </div>
                 </div>
 
@@ -140,13 +146,11 @@ const { page } = Astro.props;
 </PageLayout>
 
 <script>
+  import { fillFieldNoteDialog } from "@/components/field-notes/fill-dialog";
   class FieldNotesGrid extends HTMLElement {
     private cards: NodeListOf<HTMLElement> | null = null;
     private dialogEl: HTMLElement | null = null;
     private dialogIframe: HTMLIFrameElement | null = null;
-    private dialogTitle: HTMLElement | null = null;
-    private dialogDate: HTMLElement | null = null;
-    private dialogDesc: HTMLElement | null = null;
     private dialogClose: HTMLButtonElement | null = null;
     private dialogBackdrop: HTMLElement | null = null;
 
@@ -163,9 +167,6 @@ const { page } = Astro.props;
       this.dialogEl = this.querySelector<HTMLElement>("#field-notes-dialog");
       this.dialogIframe =
         this.querySelector<HTMLIFrameElement>("#dialog-iframe");
-      this.dialogTitle = this.querySelector<HTMLElement>("#dialog-title");
-      this.dialogDate = this.querySelector<HTMLElement>("#dialog-date");
-      this.dialogDesc = this.querySelector<HTMLElement>("#dialog-desc");
       this.dialogClose = this.querySelector<HTMLButtonElement>("#dialog-close");
       this.dialogBackdrop = this.querySelector<HTMLElement>("#dialog-backdrop");
 
@@ -190,12 +191,7 @@ const { page } = Astro.props;
 
     handleCardClick(e: MouseEvent) {
       const card = e.currentTarget as HTMLElement;
-      const { title, date, desc, embed } = card.dataset;
-
-      if (this.dialogIframe) this.dialogIframe.src = embed || "";
-      if (this.dialogTitle) this.dialogTitle.textContent = title || "";
-      if (this.dialogDate) this.dialogDate.textContent = date || "";
-      if (this.dialogDesc) this.dialogDesc.textContent = desc || "";
+      if (this.dialogEl) fillFieldNoteDialog(this.dialogEl, card.dataset);
 
       this.dialogEl?.classList.remove("hidden");
       this.dialogEl?.classList.add("flex");

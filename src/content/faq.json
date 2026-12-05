@@ -1,27 +1,32 @@
 [
-  {
-    "id": "1",
-    "question": "Where is your research facility located?",
-    "answer": "Our operations and research facility are based in Rasnalu-3, Gokulganga Rural Municipality of Ramechhap District, Nepal, where we utilize our 150-hectare land for agricultural research and development."
-  },
-  {
-    "id": "2",
-    "question": "How do you support local farmers?",
-    "answer": "We support farmers by providing direct consultancy, technical training, and disseminating modern technological know-how. By cutting down intermediaries, we help farmers get fair value for their produce while creating a self-reliant agricultural ecosystem."
-  },
-  {
-    "id": "3",
-    "question": "What specific areas of agriculture do you research?",
-    "answer": "We conduct comprehensive research on crop productivity, modern agricultural technologies, processing, animal production, and the commercial feasibility of various agri-industries in the context of Nepal."
-  },
-  {
-    "id": "4",
-    "question": "Who can partner with Blueberry Labs?",
-    "answer": "We actively seek to partner with value chain actors, local farmers, agricultural enthusiasts, researchers, and government stakeholders who share our vision of creating an equitable and modernized agricultural industry."
-  },
-  {
-    "id": "5",
-    "question": "Do you offer opportunities for youth in agriculture?",
-    "answer": "Yes, a core part of our mission is to encourage youth entrepreneurship and rural development. We provide training and hands-on experiences to help young professionals build sustainable careers in the agri-industry."
-  }
+	{
+		"id": "1",
+		"question": "Where are you based?",
+		"answer": "Our office is in Butwal, Rupandehi, in Lumbini Province, Nepal. Our pilots and field work take us to farms, cooperatives and Custom Hiring Centres across the country."
+	},
+	{
+		"id": "2",
+		"question": "What does Blueberry Labs build?",
+		"answer": "We build open-source software for Nepal's agriculture: Blueberry CHC for machinery hire, INATrace for farm-to-buyer traceability and EUDR due diligence, and AgCom for agri-trade compliance. Each one works in Nepali and English and fits local units and the Bikram Sambat calendar."
+	},
+	{
+		"id": "3",
+		"question": "Is your software open source?",
+		"answer": "Yes. Blueberry CHC's server is AGPL-3.0 and its apps are Apache-2.0. INATrace is MPL-2.0 and governed in the Linux Foundation's AgStack community, where we contribute to V3. Organisations can self-host and keep full ownership of their data."
+	},
+	{
+		"id": "4",
+		"question": "What research do you do?",
+		"answer": "We take part in applied field research that informs what we build. For example, we co-authored a 2025 CIMMYT and IWMI working paper testing whether Chameleon soil moisture sensors adopted by farmers increase irrigation intensity and yields."
+	},
+	{
+		"id": "5",
+		"question": "Who can partner with Blueberry Labs?",
+		"answer": "Cooperatives, Custom Hiring Centres, machinery owners, exporters, researchers, local government and development programmes. If you want to pilot one of our products or work with us on research, get in touch through our contact page."
+	},
+	{
+		"id": "6",
+		"question": "When can we start a pilot?",
+		"answer": "Pilots for Blueberry CHC and INATrace in Nepal are planned from the first quarter of 2027, and AgCom's first phase goes live with design partners at the same time. Contact us to take part."
+	}
 ]

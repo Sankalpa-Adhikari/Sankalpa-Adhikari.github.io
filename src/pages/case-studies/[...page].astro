@@ -4,11 +4,12 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import PageLayout from "@/layout/PageLayout.astro";
+import { byDateDesc } from "@/utils/sort-by-date";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const caseStudies = await getCollection("case-studies");
 
-  return paginate(caseStudies, {
+  return paginate(caseStudies.sort(byDateDesc), {
     pageSize: 6,
   });
 }) satisfies GetStaticPaths;

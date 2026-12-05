@@ -1,35 +1,41 @@
 ---
 import { Image } from "astro:assets";
+import cardamomPlant from "@/assets/images/gallery/cardamom-plant.jpg";
+import joyOfPlantation from "@/assets/images/gallery/joy-of-plantation.jpg";
+import plantingPaddyRamechhap from "@/assets/images/gallery/planting-paddy-ramechhap.jpg";
+import riceFieldPokhara from "@/assets/images/gallery/rice-field-pokhara.jpg";
+import threshingWheatLumbini from "@/assets/images/gallery/threshing-wheat-lumbini.jpg";
+import tractorChitwan from "@/assets/images/gallery/tractor-chitwan.jpg";
 
 const navItems = [
   {
     title: "Home",
-    image: "https://picsum.photos/id/58/600/1000",
+    image: riceFieldPokhara,
     href: "/",
   },
   {
+    title: "Products",
+    image: tractorChitwan,
+    href: "/products",
+  },
+  {
     title: "Publications",
-    image: "https://picsum.photos/id/59/600/1000",
+    image: cardamomPlant,
     href: "/publications",
   },
   {
     title: "Events",
-    image: "https://picsum.photos/id/59/600/1000",
+    image: joyOfPlantation,
     href: "/events",
   },
   {
     title: "Careers",
-    image: "https://picsum.photos/id/59/600/1000",
+    image: plantingPaddyRamechhap,
     href: "/careers",
   },
   {
-    title: "Blog",
-    image: "https://picsum.photos/id/59/600/1000",
-    href: "/articles",
-  },
-  {
     title: "Media",
-    image: "https://picsum.photos/id/59/600/1000",
+    image: threshingWheatLumbini,
     href: "/media",
   },
 ];
@@ -50,7 +56,8 @@ const navItems = [
             <Image
               src={item.image}
               alt={item.title}
-              inferSize
+              width={144}
+              height={144}
               class="w-18 h-18 max-w-none object-cover"
             />
           </div>

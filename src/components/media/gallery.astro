@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 
 const bgColors = [
   "#1e88a2",
@@ -13,17 +14,16 @@ const bgColors = [
 ];
 const aspects = ["4 / 5", "3 / 4"];
 
-const data = Array.from({ length: 200 }, (_, i) => {
-  const index = i + 1;
-  return {
-    id: `slide-${index}`,
-    index,
-    title: `Inspire Vol. ${index}`,
-    image: `https://picsum.photos/seed/gallery-${index}/800/1000`,
-    bgColor: bgColors[i % bgColors.length],
-    aspect: aspects[i % aspects.length],
-  };
-});
+const photos = await getCollection("photos");
+
+const data = photos.map((photo, i) => ({
+  id: photo.id,
+  index: i + 1,
+  title: photo.data.caption,
+  image: photo.data.image,
+  bgColor: bgColors[i % bgColors.length],
+  aspect: aspects[i % aspects.length],
+}));
 ---
 
 <div
@@ -69,6 +69,13 @@ const data = Array.from({ length: 200 }, (_, i) => {
       ))
     }
   </div>
+
+  <a
+    href="/credits"
+    class="absolute right-4 top-24 z-30 text-xs uppercase tracking-wider text-gray-500 underline-offset-4 hover:text-black hover:underline"
+  >
+    Photo credits
+  </a>
 
   <div class="absolute bottom-0 left-0 w-full h-32 z-20 pointer-events-auto">
     <canvas id="sticks-canvas" class="w-full h-full block"></canvas>

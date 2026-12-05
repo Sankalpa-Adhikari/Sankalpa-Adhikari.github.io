@@ -1,56 +1,32 @@
 [
-  {
-    "id": "1",
-    "num": "01",
-    "date": "Aug 2026",
-    "title": "Field Testing Edge AI Vision",
-    "desc": "Benchmarking our lightweight object detection model under direct sunlight. Spotting early leaf rust spores with zero cloud latency.",
-    "image": "../assets/images/field-notes/384-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  },
-  {
-    "id": "2",
-    "num": "02",
-    "date": "Jul 2026",
-    "title": "Sub-Meter Canopy Mapping",
-    "desc": "Fusing satellite imagery with low-altitude drone multispectral scans to flag hidden drip-irrigation leaks before stress shows.",
-    "image": "../assets/images/field-notes/1063-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  },
-  {
-    "id": "3",
-    "num": "03",
-    "date": "Jun 2026",
-    "title": "Targeted Robotic Weeding",
-    "desc": "Testing our vision-guided nozzle array at 10 mph—pinpoint herbicide micro-dosing that bypasses crops completely.",
-    "image": "../assets/images/field-notes/38-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  },
-  {
-    "id": "4",
-    "num": "04",
-    "date": "May 2026",
-    "title": "3D LiDAR Canopy Reconstruction",
-    "desc": "Building automated digital twins of trial plots to track daily growth rates and leaf surface metrics for plant breeders.",
-    "image": "../assets/images/field-notes/449-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  },
-  {
-    "id": "5",
-    "num": "05",
-    "date": "Apr 2026",
-    "title": "Automating Smart Valve Control",
-    "desc": "Connecting subterranean moisture arrays directly to solenoid valves to stop over-watering and cut runoff by 35%.",
-    "image": "../assets/images/field-notes/244-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  },
-  {
-    "id": "6",
-    "num": "06",
-    "date": "Mar 2026",
-    "title": "Tractor-to-Cloud Telemetry",
-    "desc": "Interfacing mixed-fleet ISOBUS feeds directly into our GIS pipeline for real-time fuel efficiency and yield rate heatmaps.",
-    "image": "../assets/images/field-notes/558-600x800.jpg",
-    "embedUrl": "https://www.youtube.com/embed/Oextk-If8HQ"
-  }
+	{
+		"id": "1",
+		"num": "01",
+		"title": "Where INATrace Goes Next in Nepal",
+		"date": "Dec 2026",
+		"desc": "After the V3 beta, the plan is a Nepal pilot in Q1 2027: coffee first, then tea and large cardamom. Cooperatives and one exporter will map plots, record deliveries and ship with a GeoJSON dossier ready for EUDR.",
+		"image": "../assets/images/pitch/agcom/kanyam-tea-road-ilam.jpg",
+		"link": "/products/inatrace",
+		"linkLabel": "About INATrace"
+	},
+	{
+		"id": "2",
+		"num": "02",
+		"title": "Plot Data You Can Trust",
+		"date": "Dec 2026",
+		"desc": "EUDR needs the geolocation of every plot behind a shipment. For INATrace V3 we are adding GeoJSON validation, correct hectare areas and FAO GeoID resolution when farmers are imported, so a dossier holds up with buyers.",
+		"image": "../assets/images/pitch/agcom/kanyam-tea-garden-ilam.jpg",
+		"link": "/case-studies/inatrace-open-traceability-for-eudr",
+		"linkLabel": "Read the case study"
+	},
+	{
+		"id": "3",
+		"num": "03",
+		"title": "Joining INATrace V3",
+		"date": "Sep 2026",
+		"desc": "We started contributing to INATrace, the open-source traceability platform from GIZ now hosted in the Linux Foundation's AgStack: a new React web app, backend hardening, tests and documentation, all upstream.",
+		"image": "../assets/images/pitch/inatrace/inatrace-landing.jpg",
+		"link": "https://github.com/INATrace",
+		"linkLabel": "INATrace on GitHub"
+	}
 ]

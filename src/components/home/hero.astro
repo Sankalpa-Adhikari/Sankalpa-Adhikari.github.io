@@ -1,11 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import img176 from "@/assets/images/hero/176-800x600.jpg";
-import img263 from "@/assets/images/hero/263-800x600.jpg";
-import img347 from "@/assets/images/hero/347-1920x1080.jpg";
-import img525 from "@/assets/images/hero/525-800x600.jpg";
-import img860 from "@/assets/images/hero/860-800x600.jpg";
+import imgPlanting from "@/assets/images/gallery/planting-paddy-ramechhap.jpg";
+import imgOxen from "@/assets/images/gallery/plough-and-oxen.jpg";
+import imgHero from "@/assets/images/gallery/rice-kathmandu-valley.jpg";
+import imgTea from "@/assets/images/gallery/tea-picking-ilam.jpg";
+import imgTractor from "@/assets/images/gallery/tractor-chitwan.jpg";
 ---
 
 <section
@@ -23,9 +23,9 @@ import img860 from "@/assets/images/hero/860-800x600.jpg";
           class="grid-img-left opacity-0 overflow-hidden rounded-xl md:rounded-2xl shadow-2xl h-24 sm:h-40 md:h-56 border border-white/10 pointer-events-auto"
         >
           <Image
-            src={img860}
+            src={imgOxen}
             inferSize
-            alt="Agricultural Research"
+            alt="A farmer ploughing with oxen in Nepal"
             class="w-full h-full object-cover"
           />
         </div>
@@ -33,9 +33,9 @@ import img860 from "@/assets/images/hero/860-800x600.jpg";
           class="grid-img-left opacity-0 overflow-hidden rounded-xl md:rounded-2xl shadow-2xl h-24 sm:h-40 md:h-56 border border-white/10 pointer-events-auto"
         >
           <Image
-            src={img176}
+            src={imgTea}
             inferSize
-            alt="Local Farmers"
+            alt="Women picking tea in Ilam"
             class="w-full h-full object-cover"
           />
         </div>
@@ -52,9 +52,9 @@ import img860 from "@/assets/images/hero/860-800x600.jpg";
           class="grid-img-right opacity-0 overflow-hidden rounded-xl md:rounded-2xl shadow-2xl h-20 sm:h-32 md:h-44 border border-white/10 pointer-events-auto"
         >
           <Image
-            src={img263}
+            src={imgTractor}
             inferSize
-            alt="Crop Innovation"
+            alt="A tractor ploughing a paddy field in Chitwan"
             class="w-full h-full object-cover"
           />
         </div>
@@ -62,9 +62,9 @@ import img860 from "@/assets/images/hero/860-800x600.jpg";
           class="grid-img-right opacity-0 overflow-hidden rounded-xl md:rounded-2xl shadow-2xl h-20 sm:h-32 md:h-44 border border-white/10 pointer-events-auto"
         >
           <Image
-            src={img525}
+            src={imgPlanting}
             inferSize
-            alt="Sustainable Practices"
+            alt="Farmers planting paddy in Ramechhap"
             class="w-full h-full object-cover"
           />
         </div>
@@ -91,9 +91,9 @@ import img860 from "@/assets/images/hero/860-800x600.jpg";
     >
       <div class="relative w-full h-full flex items-center justify-center">
         <Image
-          src={img347}
+          src={imgHero}
           inferSize
-          alt="Main Hero Image"
+          alt="Golden rice fields in the Kathmandu Valley"
           class="w-full h-full object-cover"
         />
 

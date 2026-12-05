@@ -1,0 +1,302 @@
+[
+	{
+		"id": "farming-in-nepal",
+		"image": "../assets/images/gallery/farming-in-nepal.jpg",
+		"caption": "Farming in Nepal",
+		"title": "Farming in Nepal",
+		"author": "Adman Payne",
+		"page": "https://commons.wikimedia.org/wiki/File:Farming_in_Nepal.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "rice-field-dolakha",
+		"image": "../assets/images/gallery/rice-field-dolakha.jpg",
+		"caption": "Rice fields, Dolakha",
+		"title": "Rice field of Nepal",
+		"author": "Shantiram Subedi",
+		"page": "https://commons.wikimedia.org/wiki/File:Rice_field_of_Nepal.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "rice-farming-ilam",
+		"image": "../assets/images/gallery/rice-farming-ilam.jpg",
+		"caption": "Rice farming, Ilam",
+		"title": "Rice farming at ilam",
+		"author": "Hari gurung77",
+		"page": "https://commons.wikimedia.org/wiki/File:Rice_farming_at_ilam.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "paddy-fields-bahundanda",
+		"image": "../assets/images/gallery/paddy-fields-bahundanda.jpg",
+		"caption": "Paddy fields, Bahundanda",
+		"title": "Paddy fields Bahundanda Nepal",
+		"author": "Till Niermann",
+		"page": "https://commons.wikimedia.org/wiki/File:Paddy_fields_Bahundanda_Nepal.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+	},
+	{
+		"id": "rice-terraces-annapurna",
+		"image": "../assets/images/gallery/rice-terraces-annapurna.jpg",
+		"caption": "Rice terraces, Annapurna",
+		"title": "Rice terraces in Annapurna region - panoramio (1)",
+		"author": "Maris Teteris",
+		"page": "https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Annapurna_region_-_panoramio_(1).jpg",
+		"license": "CC BY 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+	},
+	{
+		"id": "terraced-farms-himalayas",
+		"image": "../assets/images/gallery/terraced-farms-himalayas.jpg",
+		"caption": "Terraced farms, Mardi Himal",
+		"title": "Terraced farms in the Himalayas",
+		"author": "Kate Bathurst",
+		"page": "https://commons.wikimedia.org/wiki/File:Terraced_farms_in_the_Himalayas.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "plough-and-oxen",
+		"image": "../assets/images/gallery/plough-and-oxen.jpg",
+		"caption": "Ploughing with oxen",
+		"title": "A farmer with traditional plough and oxes, on a rainy day - panoramio",
+		"author": "Omar AV",
+		"page": "https://commons.wikimedia.org/wiki/File:A_farmer_with_traditional_plough_and_oxes,_on_a_rainy_day_-_panoramio.jpg",
+		"license": "CC BY 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+	},
+	{
+		"id": "paddy-planting-taudaha",
+		"image": "../assets/images/gallery/paddy-planting-taudaha.jpg",
+		"caption": "Paddy planting, Taudaha",
+		"title": "Farmers Busy on Field near Taudaha, Kathmandu",
+		"author": "Saroj Pandey",
+		"page": "https://commons.wikimedia.org/wiki/File:Farmers_Busy_on_Field_near_Taudaha,_Kathmandu.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+	},
+	{
+		"id": "farmers-returning-syangja",
+		"image": "../assets/images/gallery/farmers-returning-syangja.jpg",
+		"caption": "Farmers returning home, Syangja",
+		"title": "Farmers returning home from the field, Syangi district, Nepa",
+		"author": "researchin2use",
+		"page": "https://commons.wikimedia.org/wiki/File:Farmers_returning_home_from_the_field,_Syangi_district,_Nepa.jpg",
+		"license": "CC BY 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+	},
+	{
+		"id": "farmers-paddy-field",
+		"image": "../assets/images/gallery/farmers-paddy-field.jpg",
+		"caption": "Farmers in a paddy field",
+		"title": "Village life , Farmers on paddy (rice) field - panoramio",
+		"author": "Omar AV",
+		"page": "https://commons.wikimedia.org/wiki/File:Village_life_,_Farmers_on_paddy_(rice)_field_-_panoramio.jpg",
+		"license": "CC BY 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+	},
+	{
+		"id": "joy-of-plantation",
+		"image": "../assets/images/gallery/joy-of-plantation.jpg",
+		"caption": "Planting season songs",
+		"title": "Joy of Plantation",
+		"author": "Wikimedman",
+		"page": "https://commons.wikimedia.org/wiki/File:Joy_of_Plantation.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "planting-paddy-ramechhap",
+		"image": "../assets/images/gallery/planting-paddy-ramechhap.jpg",
+		"caption": "Planting paddy, Ramechhap",
+		"title": "Planting Paddy Nepal",
+		"author": "Krish Dulal",
+		"page": "https://commons.wikimedia.org/wiki/File:Planting_Paddy_Nepal.jpg",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+	},
+	{
+		"id": "rice-planting-tanahun",
+		"image": "../assets/images/gallery/rice-planting-tanahun.jpg",
+		"caption": "Rice planting, Tanahun",
+		"title": "Rice Plantation on a Traditional Sustainable Way in Tanahun, Nepal",
+		"author": "Vijaythapa333",
+		"page": "https://commons.wikimedia.org/wiki/File:Rice_Plantation_on_a_Traditional_Sustainable_Way_in_Tanahun,_Nepal.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "rice-field-pokhara",
+		"image": "../assets/images/gallery/rice-field-pokhara.jpg",
+		"caption": "Rice field below Machhapuchhre",
+		"title": "Pokhara-Nepal",
+		"author": "ChillionaireRohitgiri",
+		"page": "https://commons.wikimedia.org/wiki/File:Pokhara-Nepal.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "rice-kathmandu-valley",
+		"image": "../assets/images/gallery/rice-kathmandu-valley.jpg",
+		"caption": "Golden rice, Kathmandu Valley",
+		"title": "Rice field in kathmandu valley",
+		"author": "Pranish subedi",
+		"page": "https://commons.wikimedia.org/wiki/File:Rice_field_in_kathmandu_valley.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "rice-harvest",
+		"image": "../assets/images/gallery/rice-harvest.jpg",
+		"caption": "Rice harvest drying",
+		"title": "Harvest of rice",
+		"author": "Arkcal12",
+		"page": "https://commons.wikimedia.org/wiki/File:Harvest_of_rice.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "tea-garden-ilam",
+		"image": "../assets/images/gallery/tea-garden-ilam.jpg",
+		"caption": "Tea garden, Ilam",
+		"title": "Ilam tea garden",
+		"author": "Pravinchapagain",
+		"page": "https://commons.wikimedia.org/wiki/File:Ilam_tea_garden.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "tea-picking-ilam",
+		"image": "../assets/images/gallery/tea-picking-ilam.jpg",
+		"caption": "Picking tea, Ilam",
+		"title": "Picking organic tea in Tea Garden of Ilam",
+		"author": "Bibekkunwar7",
+		"page": "https://commons.wikimedia.org/wiki/File:Picking_organic_tea_in_Tea_Garden_of_Ilam.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "tea-garden-panitar",
+		"image": "../assets/images/gallery/tea-garden-panitar.jpg",
+		"caption": "Panitar tea garden",
+		"title": "Panitar Tea Garden in the lap of Himalayas",
+		"author": "Dreamplexx",
+		"page": "https://commons.wikimedia.org/wiki/File:Panitar_Tea_Garden_in_the_lap_of_Himalayas.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "cardamom-plant",
+		"image": "../assets/images/gallery/cardamom-plant.jpg",
+		"caption": "Large cardamom plant, Godavari",
+		"title": "Alaichi",
+		"author": "Janak Bhatta",
+		"page": "https://commons.wikimedia.org/wiki/File:Alaichi.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "large-cardamom",
+		"image": "../assets/images/gallery/large-cardamom.jpg",
+		"caption": "Large cardamom",
+		"title": "Cardamom Large",
+		"author": "Miansari66",
+		"page": "https://commons.wikimedia.org/wiki/File:Cardamom_Large.JPG",
+		"license": "Public domain",
+		"licenseUrl": ""
+	},
+	{
+		"id": "tractor-chitwan",
+		"image": "../assets/images/gallery/tractor-chitwan.jpg",
+		"caption": "Tractor ploughing, Chitwan",
+		"title": "Farmer manish",
+		"author": "Manisamg",
+		"page": "https://commons.wikimedia.org/wiki/File:Farmer_manish.JPG",
+		"license": "CC BY-SA 3.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+	},
+	{
+		"id": "wheat-farming",
+		"image": "../assets/images/gallery/wheat-farming.jpg",
+		"caption": "Wheat harvest",
+		"title": "Wheat farming in Nepal",
+		"author": "Kakapoudel7",
+		"page": "https://commons.wikimedia.org/wiki/File:Wheat_farming_in_Nepal.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "threshing-wheat-lumbini",
+		"image": "../assets/images/gallery/threshing-wheat-lumbini.jpg",
+		"caption": "Threshing wheat near Lumbini",
+		"title": "Threshing Wheat after Winter Harvest - Outside Lumbini - Terai - Nepal (13845541433)",
+		"author": "Adam Jones from Kelowna, BC, Canada",
+		"page": "https://commons.wikimedia.org/wiki/File:Threshing_Wheat_after_Winter_Harvest_-_Outside_Lumbini_-_Terai_-_Nepal_(13845541433).jpg",
+		"license": "CC BY-SA 2.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+	},
+	{
+		"id": "threshing-wheat",
+		"image": "../assets/images/gallery/threshing-wheat.jpg",
+		"caption": "Threshing wheat by hand",
+		"title": "Weizendreschen in Nepal",
+		"author": "Rüdiger Wenzel",
+		"page": "https://commons.wikimedia.org/wiki/File:Weizendreschen_in_Nepal.JPG",
+		"license": "CC BY-SA 3.0 de",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+	},
+	{
+		"id": "mustard-pokhara",
+		"image": "../assets/images/gallery/mustard-pokhara.jpg",
+		"caption": "Mustard field, Pokhara",
+		"title": "Chill evening from Mustard field Pokhara",
+		"author": "Chillionaire rohit",
+		"page": "https://commons.wikimedia.org/wiki/File:Chill_evening_from_Mustard_field_Pokhara.jpg",
+		"license": "CC0",
+		"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+	},
+	{
+		"id": "mustard-raniban",
+		"image": "../assets/images/gallery/mustard-raniban.jpg",
+		"caption": "Mustard fields, Raniban",
+		"title": "Mustard Raniban Gandaki Nepal Feb13 DSC 1733",
+		"author": "Timothy A. Gonsalves",
+		"page": "https://commons.wikimedia.org/wiki/File:Mustard_Raniban_Gandaki_Nepal_Feb13_DSC_1733.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "mountain-canal-baitadi",
+		"image": "../assets/images/gallery/mountain-canal-baitadi.jpg",
+		"caption": "Irrigation canal, Baitadi",
+		"title": "Small canal in the mountains",
+		"author": "Nirajan pant",
+		"page": "https://commons.wikimedia.org/wiki/File:Small_canal_in_the_mountains.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "laxmanghat-dam",
+		"image": "../assets/images/gallery/laxmanghat-dam.jpg",
+		"caption": "Laxmanghat irrigation dam, Kapilvastu",
+		"title": "Laxmanghat Dam Laxmanghat Kapilbastu Lumbini Zone Nepal Rajesh Dhungana (12)",
+		"author": "Rajesh Dhungana",
+		"page": "https://commons.wikimedia.org/wiki/File:Laxmanghat_Dam_Laxmanghat_Kapilbastu_Lumbini_Zone_Nepal_Rajesh_Dhungana_(12).jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	},
+	{
+		"id": "nepali-farmer",
+		"image": "../assets/images/gallery/nepali-farmer.jpg",
+		"caption": "Watching the field in the rain",
+		"title": "A Nepali Farmer",
+		"author": "asoqpathak",
+		"page": "https://commons.wikimedia.org/wiki/File:A_Nepali_Farmer.jpg",
+		"license": "CC BY-SA 4.0",
+		"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+	}
+]

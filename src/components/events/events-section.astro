@@ -10,6 +10,8 @@ const data = eventsEntries.map((entry) => ({
 }));
 ---
 
+{
+  data.length > 0 && (
 <section class="w-full overflow-hidden px-4 mt-16">
   <div class="flex flex-row flex-nowrap items-center justify-between mb-8">
     <div class="space-y-1">
@@ -17,7 +19,7 @@ const data = eventsEntries.map((entry) => ({
       <p
         class="text-sm md:text-base text-black/80 lg:max-w-lg normal-case leading-relaxed"
       >
-        Insights, experiments, and ongoing thoughts from our research process.
+        Workshops, demos and talks from Blueberry Labs.
       </p>
     </div>
     <a href="/events" class="capitalize hover:underline text-sm md:text-base">
@@ -28,3 +30,5 @@ const data = eventsEntries.map((entry) => ({
     {data.map((item) => <Events event={item} />)}
   </div>
 </section>
+  )
+}

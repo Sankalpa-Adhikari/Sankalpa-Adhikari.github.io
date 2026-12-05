@@ -1,0 +1,168 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import PageLayout from "@/layout/PageLayout.astro";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const others = (await getCollection("products"))
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => a.data.index.localeCompare(b.data.index));
+---
+
+<PageLayout
+  title={`${data.name} | Products | blueberrylabs`}
+  description={data.description}
+  dataPagefindIgnore="all"
+>
+  <section
+    class="relative flex min-h-[80vh] w-full items-end overflow-hidden bg-neutral-900 text-white"
+  >
+    <Image
+      src={data.media[0]}
+      alt=""
+      width={1920}
+      height={1080}
+      loading="eager"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div
+      class="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/30"
+    >
+    </div>
+
+    <div class="relative z-10 w-full px-4 pb-12 pt-32 md:px-8 md:pb-16">
+      <a
+        href="/products"
+        class="mb-6 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+      >
+        <Icon name="heroicons:arrow-left-circle-solid" class="size-4" />
+        All products
+      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <span
+          class="rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-wider text-black"
+        >
+          {data.tag}
+        </span>
+        <span class="font-mono text-xs uppercase tracking-widest text-white/70">
+          {data.status}
+        </span>
+      </div>
+      <h1
+        class="mt-4 text-5xl font-medium tracking-tight md:text-7xl lg:text-8xl"
+      >
+        {data.name}
+      </h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-white/85 md:text-2xl">
+        {data.title}
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="grid w-full grid-cols-1 gap-12 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-12"
+  >
+    <aside class="lg:col-span-4">
+      <div class="space-y-8 lg:sticky lg:top-28">
+        <div class="grid grid-cols-2 gap-3">
+          {
+            data.stats.map((s) => (
+              <div class="rounded-lg border border-black/10 p-3">
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-black/50">
+                  {s.label}
+                </span>
+                <span class="mt-1 block text-lg font-semibold">{s.value}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <ul class="space-y-2 border-t border-black/10 pt-6">
+          {
+            data.highlights.map((h) => (
+              <li class="flex items-start gap-2 text-sm text-black/80">
+                <Icon
+                  name="heroicons:check-circle-20-solid"
+                  class="mt-0.5 size-4 shrink-0 text-emerald-600"
+                />
+                <span>{h}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex flex-wrap gap-3 border-t border-black/10 pt-6">
+          <a
+            href="/contacts"
+            class="group inline-flex items-center gap-3 rounded-full bg-primary py-1.5 pl-5 pr-1.5 text-sm text-black"
+          >
+            <span>Talk to us</span>
+            <span
+              class="flex size-8 items-center justify-center rounded-full bg-white text-black"
+            >
+              <Icon class="size-5" name="heroicons:arrow-up-right-20-solid" />
+            </span>
+          </a>
+          {
+            data.pitch && (
+              <a
+                href={data.pitch}
+                class="inline-flex items-center gap-2 rounded-full border border-black/20 px-5 py-2.5 text-sm transition-colors hover:bg-black hover:text-white"
+              >
+                View the pitch deck
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </aside>
+
+    <article
+      class="prose max-w-none text-black/80 lg:col-span-8 lg:text-lg [&>h2:first-child]:mt-0"
+    >
+      <Content />
+    </article>
+  </section>
+
+  <section class="w-full border-t border-black/20 px-4 py-12 md:px-8">
+    <h2 class="mb-6 text-2xl tracking-wide md:text-4xl">More products</h2>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {
+        others.map(({ id, data: o }) => (
+          <a
+            href={`/products/${id}`}
+            class="group relative block h-64 overflow-hidden rounded-xl bg-neutral-900 text-white"
+          >
+            <Image
+              src={o.media[0]}
+              alt=""
+              width={1200}
+              height={600}
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-black/55" />
+            <div class="relative z-10 flex h-full flex-col justify-end gap-2 p-6">
+              <span class="w-fit rounded-full bg-primary px-3 py-1 text-xs font-medium uppercase tracking-wider text-black">
+                {o.tag}
+              </span>
+              <h3 class="text-2xl font-medium md:text-3xl">{o.name}</h3>
+              <p class="text-sm text-white/80 line-clamp-2">{o.title}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</PageLayout>

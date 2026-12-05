@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import askImg from "@/assets/images/gallery/tea-garden-ilam.jpg";
 import agstackLogo from "@/assets/images/pitch/inatrace/agstack.png";
 import bmzLogo from "@/assets/images/pitch/inatrace/bmz.jpg";
 import gizLogo from "@/assets/images/pitch/inatrace/giz.jpg";
@@ -8,7 +9,9 @@ import inaLogo from "@/assets/images/pitch/inatrace/ina.jpg";
 import coverImg from "@/assets/images/pitch/inatrace/inatrace-landing.jpg";
 import inatraceLogo from "@/assets/images/pitch/inatrace/inatrace-logo.png";
 import lfLogo from "@/assets/images/pitch/inatrace/linux-foundation.svg";
-import askImg from "@/assets/images/services/525-1920x1080.jpg";
+import PitchPhotoCredits, {
+	type PhotoCredit,
+} from "@/components/pitch/pitch-photo-credits.astro";
 import PitchSection from "@/components/pitch/pitch-section.astro";
 import PitchStat from "@/components/pitch/pitch-stat.astro";
 import PitchTeam, { type Member } from "@/components/pitch/pitch-team.astro";
@@ -164,6 +167,16 @@ const sources: Source[] = [
 	},
 ];
 const sup = (n: number) => `#source-${n}`;
+
+const photoCredits: PhotoCredit[] = [
+	{
+		title: "Ilam tea garden",
+		author: "Pravinchapagain",
+		page: "https://commons.wikimedia.org/wiki/File:Ilam_tea_garden.jpg",
+		license: "CC BY-SA 4.0",
+		licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+	},
+];
 
 /* ------------------------------------------------------------------ */
 /* Slide content                                                      */
@@ -1905,7 +1918,7 @@ const risks = [
   >
     <Image
       src={askImg}
-      alt="Farmland"
+      alt="Tea garden in Ilam, Nepal"
       class="absolute inset-0 h-full w-full object-cover"
     />
     <div class="absolute inset-0 bg-black/60"></div>
@@ -1989,6 +2002,7 @@ const risks = [
         and governance, not to imply endorsement of Blueberry Labs. Product
         features are taken from the INATrace source code and documentation.
       </p>
+      <PitchPhotoCredits credits={photoCredits} />
     </div>
   </section>
 </PitchLayout>

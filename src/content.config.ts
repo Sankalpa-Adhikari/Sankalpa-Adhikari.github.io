@@ -19,7 +19,9 @@ const fieldNotesCollection = defineCollection({
 			title: z.string(),
 			desc: z.string(),
 			image: image(),
-			embedUrl: z.string(),
+			embedUrl: z.string().optional(),
+			link: z.string().optional(),
+			linkLabel: z.string().optional(),
 		}),
 });
 
@@ -64,14 +66,17 @@ const caseStudiesCollection = defineCollection({
 			subtitle: z.string(),
 		}),
 });
-const servicesCollection = defineCollection({
-	loader: file("src/content/services.json"),
+const productsCollection = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/products" }),
 	schema: ({ image }) =>
 		z.object({
 			index: z.string(),
+			name: z.string(),
 			tag: z.string(),
 			title: z.string(),
-			link: z.string(),
+			description: z.string(),
+			status: z.string(),
+			pitch: z.string().optional(),
 			media: z.array(image()),
 			metricsImage: image(),
 			stats: z.array(
@@ -85,13 +90,29 @@ const servicesCollection = defineCollection({
 });
 const teamCollection = defineCollection({
 	loader: file("src/content/team.json"),
-	schema: z.object({
-		firstName: z.string(),
-		lastName: z.string(),
-		role: z.string(),
-		tag: z.string(),
-		src: z.string(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			firstName: z.string(),
+			lastName: z.string(),
+			role: z.string(),
+			tag: z.string(),
+			/** Portrait photo; without one the card shows initials. */
+			src: image().optional(),
+		}),
+});
+// Openly licensed photos (Wikimedia Commons), credited on /credits.
+const photosCollection = defineCollection({
+	loader: file("src/content/photos.json"),
+	schema: ({ image }) =>
+		z.object({
+			image: image(),
+			caption: z.string(),
+			title: z.string(),
+			author: z.string(),
+			page: z.string(),
+			license: z.string(),
+			licenseUrl: z.string(),
+		}),
 });
 export const collections = {
 	faqs: faqsCollection,
@@ -100,6 +121,7 @@ export const collections = {
 	events: eventsCollection,
 	openings: openingsCollection,
 	"case-studies": caseStudiesCollection,
-	services: servicesCollection,
+	products: productsCollection,
 	team: teamCollection,
+	photos: photosCollection,
 };
